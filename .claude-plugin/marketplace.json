@@ -1,0 +1,11 @@
+{
+  "name": "awesome-agent-gamedev",
+  "owner": { "name": "anhermon" },
+  "plugins": [
+    {
+      "name": "gamedev-resources",
+      "source": "./",
+      "description": "Licence-checked tools, MCP servers, agent skills, assets, and design references for building a commercial game."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+# Awesome Agent Game Dev [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+
+> Tools, MCP servers, agent skills, assets, services, and design references for building a game with an AI agent, every one of them checked to be usable in a **commercial** game.
+
+For coding agents (and the people steering them) that are about to start a game or are in the middle of one. It covers the whole pipeline: engines and the MCP servers that let an agent drive them, game design (balancing, combat, game feel, level design), systems (physics, AI, procedural generation, networking), 2D and 3D art, animation and motion capture, generative AI, audio, narrative, localisation, accessibility, testing, profiling, and shipping.
+
+**The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
+
+**{{TOTAL}} entries** ({{FREE}} free, {{PAID}} paid) · **{{DECLINED}} researched and declined** · terms last read {{CHECKED}} · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+
+Each line reads: `name - what it does. licence · commercial conditions.`
+
+## For agents
+
+- One file with everything: [`llms.txt`](llms.txt). Structured: [`data/entries.json`](data/entries.json).
+- Filter from a clone: `python3 scripts/query.py --kind mcp --search godot`, `--group audio --tier free`, `--sections`.
+- As a Claude Code plugin: `/plugin marketplace add anhermon/awesome-agent-gamedev`, then `/plugin install gamedev-resources@awesome-agent-gamedev`. Its skill queries the data on demand.
+- How to choose, in order: [AGENTS.md](AGENTS.md).
+
+## Where to start
+
+| You want to | Start with |
+| --- | --- |
+| Pick an engine an agent can drive end to end | [Game engines](#game-engines) (Godot, Unity, Unreal) or a [code-first framework](#code-first-frameworks-and-web-engines) for an all-text build |
+| Let the agent edit scenes, run the game, and read logs | [MCP servers for engines and editors](#mcp-servers-for-engines-and-editors) for your engine, plus [LLM-ready documentation](#llm-ready-documentation) |
+| Give the agent game-dev workflows | [Agent skills, plugins, and rules](#agent-skills-plugins-and-rules) |
+| Get placeholder art that can ship | CC0 packs under [2D assets](#2d-assets-icons-and-fonts) and [3D models, materials, and HDRIs](#3d-models-materials-and-hdris) |
+| Generate art, models, or sound for a commercial game | [Generative AI](#generative-ai): read each entry's minimum plan, then Steam's AI disclosure in [Distribution](#build-cicd-and-distribution) |
+| Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation) |
+| Balance numbers, drop rates, or an economy | [Balancing and economy](#balancing-and-economy) and the simulation recipe below |
+| Make combat and movement feel good | [Combat, movement, and game feel](#combat-movement-and-game-feel), [Physics](#physics) |
+| Write NPC behaviour | [Game AI and pathfinding](#game-ai-and-pathfinding) |
+| Add sound and music | [Audio tools and middleware](#audio-tools-and-middleware), [Sound effects and music libraries](#sound-effects-and-music-libraries) |
+| Test and play-test automatically | [Testing and automation](#testing-and-automation) |
+| Build in CI and ship to stores | [Build, CI/CD, and distribution](#build-cicd-and-distribution) |
+
+## Recipes
+
+Patterns from a production game built by several coding agents in Godot, using tools on this list. They suit agents because each turns a judgement call into a command with an exit code.
+
+**Balance by simulation, not by feel.** Keep every balance number in data files, write bot policies that play the game headlessly (an aggressive kiter, a defensive turtle, a random floor), and run thousands of seeded games per variant with JSON patches over the data. Write the targets before the sweep (win-rate bands per bot, a ceiling on deaths per wave), compare each candidate against an empty-patch baseline on the same seeds, include one deliberately broken patch as a positive control, and confirm the winner on fresh seeds.
+
+**Make the simulation deterministic and replay it in CI.** Run the game logic on a fixed tick with a seeded RNG and no engine time or input calls, hash the state at the end of each run, and record inputs. A replay test that prints OK or MISMATCH catches desyncs, makes bugs reproducible from a seed, and is what makes lockstep or rollback multiplayer possible later.
+
+**Gate every imported model against a contract.** Run Blender headless (`blender -b -P audit.py`) over each `.glb` to check scale, normals, ground contact, floating parts, UVs, triangle budget, and named sockets against a small JSON contract, then generate LODs with gltfpack and render a turntable still for review. Generated meshes (from an image-to-3D service) and hand-made ones go through the same gate.
+
+**Keep a credits manifest and test it.** One `CREDITS.json` per asset folder records each shipped file's source, author, licence, and edit. A test fails the build when a file has no entry or a licence outside the allowed set (for example CC0, MIT, CC BY with credit), and the credits screen is generated from the same file. For AI-generated files, record the service, plan, prompt, and date.
+
+**Check the look with numbers.** Capture frames from a fixed seed and camera, measure the art-direction targets that matter (share of deep-dark pixels, warm light around the action, contrast in key areas), and fail the check when a change drifts out of the bands. It catches lighting regressions that unit tests cannot.
+
+**Build sound effects by layering, then match loudness.** Layer a transient, a body, and a tail from CC0 recordings, pitch for weight, normalise each category to a target loudness (EBU R128 / LUFS via ffmpeg's `loudnorm` or pyloudnorm) with a peak limit, and record each layer's source in the credits manifest.
+
+**Profile against a fixed scenario and diff refs.** Profile the same seeded late-game scenario on two git refs and produce differential flamegraphs (what grew, what shrank) before claiming a performance win.

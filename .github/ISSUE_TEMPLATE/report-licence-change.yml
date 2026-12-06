@@ -1,0 +1,17 @@
+name: Report a licence or terms change
+description: An entry's terms changed, or it no longer allows commercial use
+labels: [licence]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry name
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: Link the current terms and quote the relevant sentence.
+    validations:
+      required: true

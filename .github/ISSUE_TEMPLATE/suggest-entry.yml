@@ -1,0 +1,30 @@
+name: Suggest an entry
+description: Propose a tool, asset source, MCP server, skill, service, or reference
+labels: [suggestion]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Canonical link
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: Your relationship to the project
+      options: [None, Maintainer or contributor, Employee of the vendor, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What it does for a game developer
+    validations:
+      required: true
+  - type: textarea
+    id: commercial
+    attributes:
+      label: Commercial-use terms
+      description: Link the licence or terms page and quote the sentence that allows commercial use. Say whether the free tier allows it.
+    validations:
+      required: true

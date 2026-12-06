@@ -1,0 +1,10 @@
+{
+  "name": "gamedev-resources",
+  "version": "0.1.0",
+  "description": "Licence-checked tools, MCP servers, agent skills, assets, and design references for building a commercial game.",
+  "author": { "name": "anhermon" },
+  "homepage": "https://github.com/anhermon/awesome-agent-gamedev",
+  "repository": "https://github.com/anhermon/awesome-agent-gamedev",
+  "license": "MIT",
+  "keywords": ["gamedev", "game-design", "mcp", "assets", "licensing"]
+}

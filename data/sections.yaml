@@ -1,0 +1,269 @@
+# Ordered sections, grouped by domain. Groups render as ## headings and
+# sections as ### headings in README.md; each section is split into Free and
+# Paid. Add a section here before adding entries that point at it.
+
+# --- Agent tooling ---------------------------------------------------------
+- id: mcp-engines
+  group: Agent tooling
+  title: MCP servers for engines and editors
+  intro: >-
+    Let an agent drive a running editor: create scenes and nodes, edit
+    scripts, run the game, and read the console. Most need an editor plugin
+    plus a local MCP server; check the transport and the editor version each
+    one supports before you wire it into a harness.
+- id: mcp-assets
+  group: Agent tooling
+  title: MCP servers for assets and content
+  intro: >-
+    MCP servers that create or fetch art, models, and audio. The server's
+    licence is not the output's licence: the commercial terms below are for
+    what it produces, and several are only commercial on a paid plan.
+- id: agent-skills
+  group: Agent tooling
+  title: Agent skills, plugins, and rules
+  intro: >-
+    Skills, Claude Code plugins, subagent packs, and editor rules that give a
+    coding agent game-specific knowledge or workflows.
+- id: llm-docs
+  group: Agent tooling
+  title: LLM-ready documentation
+  intro: >-
+    Engine and API documentation published in a form an agent can load
+    directly (llms.txt, Markdown exports, docs MCP servers), so it codes
+    against the version you use rather than its training data.
+
+# --- Engines and frameworks ------------------------------------------------
+- id: engines
+  group: Engines and frameworks
+  title: Game engines
+  intro: >-
+    Full engines with an editor. Royalties and revenue caps are listed with
+    each entry; none of them stops you shipping a commercial game.
+- id: frameworks
+  group: Engines and frameworks
+  title: Code-first frameworks and web engines
+  intro: >-
+    Libraries and engines you drive from code, often the easiest for an agent
+    because everything is text and the build is a single command.
+
+# --- Game design -----------------------------------------------------------
+- id: design-fundamentals
+  group: Game design
+  title: Design fundamentals
+  intro: >-
+    Books, essays, and talks on why games work. Free-to-read sources first.
+- id: balancing
+  group: Game design
+  title: Balancing and economy
+  intro: >-
+    Tuning numbers, curves, drop rates, economies, and matchmaking, and the
+    tools for simulating them before players do.
+- id: combat-feel
+  group: Game design
+  title: Combat, movement, and game feel
+  intro: >-
+    Hitboxes, frame data, hit-stop, coyote time, camera, and the other small
+    systems that decide whether an action feels good.
+- id: level-design
+  group: Game design
+  title: Level design
+  intro: >-
+    References and editors for laying out spaces, encounters, and pacing.
+
+# --- Systems programming ---------------------------------------------------
+- id: physics
+  group: Systems
+  title: Physics
+  intro: >-
+    Physics engines and the articles on using them well (fixed timesteps,
+    character controllers, determinism).
+- id: game-ai
+  group: Systems
+  title: Game AI and pathfinding
+  intro: >-
+    Behaviour trees, state machines, utility AI, GOAP, navigation meshes, and
+    steering for non-player characters.
+- id: procgen
+  group: Systems
+  title: Procedural generation
+  intro: >-
+    Noise, wave function collapse, dungeon and terrain generation, and the
+    theory behind them.
+- id: networking
+  group: Systems
+  title: Networking and multiplayer
+  intro: >-
+    Transport libraries, high-level netcode, rollback, and dedicated game
+    servers.
+- id: backend
+  group: Systems
+  title: Backend, LiveOps, and analytics
+  intro: >-
+    Accounts, leaderboards, cloud saves, remote config, and player analytics.
+
+# --- 2D art ----------------------------------------------------------------
+- id: art-2d-tools
+  group: 2D art
+  title: Pixel art and 2D tools
+  intro: >-
+    Sprite editors, painting and vector tools, and palettes. The tool's
+    licence never limits the art you make with it unless noted.
+- id: animation-2d
+  group: 2D art
+  title: 2D animation
+  intro: >-
+    Skeletal and frame-by-frame animation tools and their runtimes. Check the
+    runtime licence, not only the editor licence, before you ship.
+- id: tilemaps
+  group: 2D art
+  title: Tilemaps, level editors, and sprite packing
+  intro: >-
+    Editors that output level data your engine imports, and atlas packers.
+- id: assets-2d
+  group: 2D art
+  title: 2D assets, icons, and fonts
+  intro: >-
+    Sprites, tilesets, icons, UI kits, and fonts whose licence covers
+    commercial games. Marketplaces whose items carry mixed licences
+    (including non-commercial ones) are in DECLINED.md.
+- id: ui
+  group: 2D art
+  title: Game UI and UX
+  intro: >-
+    UI frameworks, kits, and reference galleries for menus and HUDs.
+- id: vfx-shaders
+  group: 2D art
+  title: VFX, particles, and shaders
+  intro: >-
+    Particle editors, shader libraries, and shader learning resources.
+
+# --- 3D art ----------------------------------------------------------------
+- id: art-3d-tools
+  group: 3D art
+  title: 3D modeling, sculpting, and texturing
+  intro: >-
+    Modeling, voxel, sculpting, texturing, and mesh-optimisation tools.
+- id: assets-3d
+  group: 3D art
+  title: 3D models, materials, and HDRIs
+  intro: >-
+    Models, PBR materials, and environment maps with commercial-safe
+    licences, and marketplaces with a single standard commercial licence.
+- id: animation-3d
+  group: 3D art
+  title: 3D animation, rigging, and motion capture
+  intro: >-
+    Auto-rigging, keyframe and physics-assisted animation, video and suit
+    motion capture, and mocap libraries.
+- id: characters
+  group: 3D art
+  title: Characters and avatars
+  intro: >-
+    Character creators and base meshes. Several restrict export or engine use;
+    the terms are spelled out per entry.
+- id: terrain
+  group: 3D art
+  title: Terrain and environments
+  intro: >-
+    Terrain generators, heightmap tools, and engine terrain plugins.
+
+# --- Generative AI ---------------------------------------------------------
+- id: genai-image
+  group: Generative AI
+  title: Image and sprite generation
+  intro: >-
+    Hosted image and sprite generators. Commercial rights often depend on the
+    plan; the minimum plan is named per entry. Steam requires you to disclose
+    AI-generated content (see Distribution).
+- id: genai-3d
+  group: Generative AI
+  title: 3D model and texture generation
+  intro: >-
+    Text- and image-to-3D services and texture generators, with the plan
+    that grants commercial rights.
+- id: genai-models
+  group: Generative AI
+  title: Open models to self-host
+  intro: >-
+    Image, 3D, and speech models whose weights you may use commercially.
+    Revenue caps and acceptable-use policies are noted; models with
+    non-commercial or territorial restrictions are in DECLINED.md.
+- id: genai-audio
+  group: Generative AI
+  title: Voice, sound effect, and music generation
+  intro: >-
+    Text-to-speech, voice design, SFX, and music generators, with the plan
+    that grants commercial rights.
+- id: genai-animation
+  group: Generative AI
+  title: Motion generation
+  intro: >-
+    Text- or video-to-motion services producing animation clips for rigs.
+- id: npc-ai
+  group: Generative AI
+  title: In-game LLMs and conversational NPCs
+  intro: >-
+    Runtimes for running language models inside a game, and hosted NPC
+    platforms. The model's licence applies on top of the runtime's.
+
+# --- Audio -----------------------------------------------------------------
+- id: audio-tools
+  group: Audio
+  title: Audio tools and middleware
+  intro: >-
+    Editors, DAWs, retro SFX synthesizers, trackers, middleware, and audio
+    libraries.
+- id: audio-assets
+  group: Audio
+  title: Sound effects and music libraries
+  intro: >-
+    Libraries whose licence covers use in a commercial game.
+
+# --- Narrative and localisation -------------------------------------------
+- id: narrative
+  group: Narrative, localisation, and accessibility
+  title: Narrative and dialogue
+  intro: >-
+    Branching-dialogue languages, editors, and engine plugins.
+- id: localization
+  group: Narrative, localisation, and accessibility
+  title: Localisation
+  intro: >-
+    Translation platforms, engine localisation systems, and font coverage.
+- id: accessibility
+  group: Narrative, localisation, and accessibility
+  title: Accessibility
+  intro: >-
+    Guidelines and references for making a game playable by more people.
+
+# --- Quality ---------------------------------------------------------------
+- id: testing
+  group: Testing and quality
+  title: Testing and automation
+  intro: >-
+    Unit and integration test frameworks per engine, UI automation that an
+    agent can drive, and automated playtesting.
+- id: crash-reporting
+  group: Testing and quality
+  title: Crash reporting and playtesting
+  intro: >-
+    Crash and error capture, and services for running playtests.
+- id: profiling
+  group: Testing and quality
+  title: Performance and profiling
+  intro: >-
+    CPU, GPU, and memory profilers and frame debuggers.
+
+# --- Shipping --------------------------------------------------------------
+- id: ci-distribution
+  group: Build and ship
+  title: Build, CI/CD, and distribution
+  intro: >-
+    Headless builds in CI, store uploads, and the platform documentation you
+    need to release.
+- id: production
+  group: Build and ship
+  title: Version control and production
+  intro: >-
+    Version control that copes with large binary assets, planning tools, and
+    design-document templates.
