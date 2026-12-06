@@ -1,3 +1,5 @@
 # Havok's pricing page returns a response lychee's HTTP client rejects as malformed;
 # it loads fine in browsers and curl (verified 2026-12-06).
 ^https://www\.havok\.com/pricing/?$
+# ftc.gov answers 404 to automated clients, even for its home page (checked 2026-12-06).
+^https://www\.ftc\.gov/

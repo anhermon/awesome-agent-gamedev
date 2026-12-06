@@ -21,6 +21,8 @@ Each line reads: `name - what it does. licence · commercial conditions.`
 
 | You want to | Start with |
 | --- | --- |
+| Plan the game before building it | [Planning, design documents, and prototyping](#planning-design-documents-and-prototyping) |
+| Start from a working project instead of a blank one | [Starter templates and example games](#starter-templates-and-example-games) |
 | Pick an engine an agent can drive end to end | [Game engines](#game-engines) (Godot, Unity, Unreal) or a [code-first framework](#code-first-frameworks-and-web-engines) for an all-text build |
 | Let the agent edit scenes, run the game, and read logs | [MCP servers for engines and editors](#mcp-servers-for-engines-and-editors) for your engine, plus [LLM-ready documentation](#llm-ready-documentation) |
 | Give the agent game-dev workflows | [Agent skills, plugins, and rules](#agent-skills-plugins-and-rules) |
@@ -29,10 +31,13 @@ Each line reads: `name - what it does. licence · commercial conditions.`
 | Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation) |
 | Balance numbers, drop rates, or an economy | [Balancing and economy](#balancing-and-economy) and the simulation recipe below |
 | Make combat and movement feel good | [Combat, movement, and game feel](#combat-movement-and-game-feel), [Physics](#physics) |
+| Reuse inventory, dialogue, save, quest, or state-machine code | [Reusable gameplay systems and addons](#reusable-gameplay-systems-and-addons) |
 | Write NPC behaviour | [Game AI and pathfinding](#game-ai-and-pathfinding) |
 | Add sound and music | [Audio tools and middleware](#audio-tools-and-middleware), [Sound effects and music libraries](#sound-effects-and-music-libraries) |
 | Test and play-test automatically | [Testing and automation](#testing-and-automation) |
-| Build in CI and ship to stores | [Build, CI/CD, and distribution](#build-cicd-and-distribution) |
+| Build in CI and ship to stores | [Build, CI/CD, and distribution](#build-cicd-and-distribution), then [Platforms, porting, and storefronts](#platforms-porting-and-storefronts) |
+| Make a trailer, store page, and press kit | [Marketing, trailers, and store pages](#marketing-trailers-and-store-pages), [Video generation](#video-generation-for-trailers-and-cutscenes), [Community, press, and influencers](#community-press-and-influencers) |
+| Earn money from the game | [Monetization, ads, and in-app purchases](#monetization-ads-and-in-app-purchases), then [Legal, ratings, funding, and business](#legal-ratings-funding-and-business) |
 
 ## Recipes
 

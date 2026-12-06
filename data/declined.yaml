@@ -1,3 +1,13 @@
+- name: 3D Gaussian Splatting (Inria reference)
+  url: https://github.com/graphdeco-inria/gaussian-splatting
+  date: '2026-12-06'
+  reason: non-commercial (Inria/MPII research licence)
+  evidence_url: https://raw.githubusercontent.com/graphdeco-inria/gaussian-splatting/main/LICENSE.md
+- name: A* Pathfinding Project (free version)
+  url: https://arongranberg.com/astar/download
+  date: '2026-12-06'
+  reason: 'Stale: free version 4.2.17 last updated 2021-11-06 (Pro already listed).'
+  evidence_url: https://arongranberg.com/astar/download
 - name: Airtest
   url: https://github.com/AirtestProject/Airtest
   date: '2026-12-06'
@@ -8,11 +18,47 @@
   date: '2026-12-06'
   reason: 'Not maintained / too small: MIT, but only 3 commits, all on 2026-03-28, nothing since; 1 star.'
   evidence_url: https://github.com/alexcmd/godot-toolkit
+- name: Android GPU Inspector
+  url: https://github.com/google/agi
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-02-03.'
+  evidence_url: https://github.com/google/agi
+- name: applesnort/godot-autosim
+  url: https://github.com/applesnort/godot-autosim
+  date: '2026-12-06'
+  reason: Entire history on one day (2026-04-06).
+  evidence_url: https://github.com/applesnort/godot-autosim
+- name: AppLovin MAX Unity Plugin (GitHub repo)
+  url: https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin
+  date: '2026-12-06'
+  reason: Repo is only a demo app with no LICENSE; the plugin itself is distributed from AppLovin's docs. See AppLovin MAX
+    service entry instead.
+  evidence_url: https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin
+- name: arielshad/3d-asset-server
+  url: https://github.com/arielshad/3d-asset-server
+  date: '2026-12-06'
+  reason: Aggregates Sketchfab and CGTrader, mixed licences.
+  evidence_url: https://github.com/arielshad/3d-asset-server
 - name: AudioCraft / MusicGen / AudioGen
   url: https://github.com/facebookresearch/audiocraft
   date: '2026-12-06'
   reason: Model weights are CC-BY-NC 4.0 (the code is MIT); also no commit since 2025-03.
   evidence_url: https://github.com/facebookresearch/audiocraft/blob/main/LICENSE_weights
+- name: AudioLDM / AudioLDM2
+  url: https://github.com/haoheliu/AudioLDM2
+  date: '2026-12-06'
+  reason: Repo LICENSE is CC BY-NC-SA 4.0; also no commit since 2024-09.
+  evidence_url: https://github.com/haoheliu/AudioLDM2/blob/main/LICENSE
+- name: BAAI-Agents/Cradle
+  url: https://github.com/BAAI-Agents/Cradle
+  date: '2026-12-06'
+  reason: Last commit 2024-11-07, over 12 months.
+  evidence_url: https://github.com/BAAI-Agents/Cradle
+- name: backroll-rs
+  url: https://github.com/HouraiTeahouse/backroll-rs
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2022.'
+  evidence_url: https://github.com/HouraiTeahouse/backroll-rs
 - name: Bandai Namco Research Motion Dataset
   url: https://github.com/BandaiNamcoResearchInc/Bandai-Namco-Research-Motiondataset
   date: '2026-12-06'
@@ -29,22 +75,82 @@
   reason: 'Non-commercial confirmed from the site''s own text: ''Commercial use of this content is not allowed under the RemArc
     license.'' Commercial licences go through Pro Sound Effects.'
   evidence_url: https://sound-effects.bbcrewind.co.uk/licensing
+- name: better-godot-mcp
+  url: https://github.com/n24q02m/better-godot-mcp
+  date: '2026-12-06'
+  reason: Archived 2026-09-13.
+  evidence_url: https://github.com/n24q02m/better-godot-mcp
+- name: bevy_rapier
+  url: https://github.com/dimforge/bevy_rapier
+  date: '2026-12-06'
+  reason: 'Repo now only a README: the plugin moved into the main Rapier repository, which is already listed.'
+  evidence_url: https://raw.githubusercontent.com/dimforge/bevy_rapier/HEAD/README.md
 - name: Bfxr
   url: https://github.com/increpare/bfxr
   date: '2026-12-06'
   reason: No commit in 12 months (last 2025-04-17); web tool still works but fails maintenance rule.
   evidence_url: https://github.com/increpare/bfxr
+- name: bluebirdback/godot-cursorrules
+  url: https://github.com/bluebirdback/godot-cursorrules
+  date: '2026-12-06'
+  reason: Last commit 2025-03-25, over 12 months.
+  evidence_url: https://github.com/bluebirdback/godot-cursorrules
+- name: BONES-SEED dataset
+  url: https://huggingface.co/datasets/bones-studio/seed
+  date: '2026-12-06'
+  reason: Rights only for academic users or startups under $1M revenue; redistribution of raw data prohibited.
+  evidence_url: https://huggingface.co/datasets/bones-studio/seed
+- name: Bonzomatic
+  url: https://github.com/Gargaj/Bonzomatic
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-02-18).
+  evidence_url: https://github.com/Gargaj/Bonzomatic
+- name: Bosca Ceoil Blue
+  url: https://github.com/YuriSizov/boscaceoil-blue
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-04-07); MIT. Original Bosca Ceoil repo gone.
+  evidence_url: https://github.com/YuriSizov/boscaceoil-blue
+- name: boshyxd/robloxstudio-mcp
+  url: https://github.com/boshyxd/robloxstudio-mcp
+  date: '2026-12-06'
+  reason: Superseded; author points to the Chrrxs fork (included).
+  evidence_url: https://github.com/boshyxd/robloxstudio-mcp
 - name: bradypp/godot-mcp
   url: https://github.com/bradypp/godot-mcp
   date: '2026-12-06'
   reason: No commit in 12 months (last 2025-05-31).
   evidence_url: https://github.com/bradypp/godot-mcp
+- name: BRIA RMBG-2.0
+  url: https://huggingface.co/briaai/RMBG-2.0
+  date: '2026-12-06'
+  reason: non-commercial weights (commercial needs a BRIA agreement)
+  evidence_url: https://huggingface.co/briaai/RMBG-2.0
+- name: cannon-es
+  url: https://github.com/pmndrs/cannon-es
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-01-06, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/pmndrs/cannon-es
+- name: ChadAragorn/defold-mcp
+  url: https://github.com/ChadAragorn/defold-mcp
+  date: '2026-12-06'
+  reason: Last commit 2025-04-27, 3 commits.
+  evidence_url: https://github.com/ChadAragorn/defold-mcp
 - name: Charisma.ai
   url: https://charisma.ai
   date: '2026-12-06'
   reason: 'Pivoted: charisma.ai redirects to charismatic.studio, an AI film/animation production studio with no self-serve
     game platform or published licence.'
   evidence_url: https://www.charismatic.studio/
+- name: CharMorph
+  url: https://github.com/Upliner/CharMorph
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-10-10).
+  evidence_url: https://github.com/Upliner/CharMorph
+- name: ChatTTS
+  url: https://github.com/2noise/ChatTTS
+  date: '2026-12-06'
+  reason: Code AGPL-3.0 but model weights are CC BY-NC 4.0 (Hugging Face tag).
+  evidence_url: https://huggingface.co/2Noise/ChatTTS
 - name: ChipTone
   url: https://sfbgames.itch.io/chiptone
   date: '2026-12-06'
@@ -61,18 +167,48 @@
   date: '2026-12-06'
   reason: 'Non-commercial: ''neither this project''s code nor any derivative code may be used for commercial purposes or resale.'''
   evidence_url: https://github.com/DaxianLee/cocos-mcp-server/blob/main/README.EN.md
+- name: CogVideoX
+  url: https://github.com/zai-org/CogVideo
+  date: '2026-12-06'
+  reason: 'requires written permission: commercial use needs registration and has a cap of 1M visits/month'
+  evidence_url: https://huggingface.co/zai-org/CogVideoX-5b
+- name: Color Oracle
+  url: https://colororacle.org/
+  date: '2026-12-06'
+  reason: 'Stale: latest version 1.3 dated May 5, 2018; site last updated Jan 2020.'
+  evidence_url: https://colororacle.org/
+- name: Colorblindly
+  url: https://github.com/oftheheadland/Colorblindly
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-04-30.'
+  evidence_url: https://github.com/oftheheadland/Colorblindly
 - name: Coqui XTTS (coqui-ai/TTS)
   url: https://github.com/coqui-ai/TTS
   date: '2026-12-06'
   reason: XTTS weights are under the Coqui Public Model License (non-commercial). The original repo has had no commit since
     2024-02 and the company has shut down. The idiap fork's code is MPL-2.0 but XTTS weights stay non-commercial.
   evidence_url: https://coqui.ai/cpml
+- name: creator-hian/claude-code-plugins
+  url: https://github.com/creator-hian/claude-code-plugins
+  date: '2026-12-06'
+  reason: No licence file.
+  evidence_url: https://github.com/creator-hian/claude-code-plugins
 - name: Creature (Kestrel Moon)
   url: https://www.kestrelmoon.com/creature/creature2D.html
   date: '2026-12-06'
   reason: 'stale: the product page footer reads ''Copyright © Kestrel Moon Studios ... 2019''; no evidence of updates in the
     last 12 months.'
   evidence_url: https://www.kestrelmoon.com/creature/creature2D.html
+- name: crony-io/2d-assets-mcp
+  url: https://github.com/crony-io/2d-assets-mcp
+  date: '2026-12-06'
+  reason: Six-day history.
+  evidence_url: https://github.com/crony-io/2d-assets-mcp
+- name: cryptorabea/claude_unity_dev_plugin
+  url: https://github.com/cryptorabea/claude_unity_dev_plugin
+  date: '2026-12-06'
+  reason: Single commit, no licence.
+  evidence_url: https://github.com/cryptorabea/claude_unity_dev_plugin
 - name: CSM (Cube)
   url: https://www.csm.ai
   date: '2026-12-06'
@@ -80,12 +216,52 @@
   reason: Common Sense Machines was acquired by Google (team joined DeepMind, Jan 2026). csm.ai, 3d.csm.ai, api.csm.ai and
     docs.csm.ai are all unreachable (proxy connect_unreachable) on 2026-12-06. Treat as shut down/pivoted.
   evidence_url: https://www.csm.ai/pricing
+- name: DeemosTech/rodin-api-mcp
+  url: https://github.com/DeemosTech/rodin-api-mcp
+  date: '2026-12-06'
+  reason: Last commit 2025-04; superseded by hosted Hyper3D MCP.
+  evidence_url: https://github.com/DeemosTech/rodin-api-mcp
+- name: DeepBump
+  url: https://github.com/HugoTini/DeepBump
+  date: '2026-12-06'
+  reason: 'stale: last commit 2025-03-17'
+  evidence_url: https://github.com/HugoTini/DeepBump
+- name: defold/extension-poco
+  url: https://github.com/defold/extension-poco
+  date: '2026-12-06'
+  reason: Last commit 2025-09-09, over 12 months.
+  evidence_url: https://github.com/defold/extension-poco
+- name: Depth Anything V2 Large
+  url: https://huggingface.co/depth-anything/Depth-Anything-V2-Large
+  date: '2026-12-06'
+  reason: non-commercial (CC-BY-NC-4.0)
+  evidence_url: https://huggingface.co/depth-anything/Depth-Anything-V2-Large
+- name: Dev-Gom/claude-code-marketplace
+  url: https://github.com/Dev-Gom/claude-code-marketplace
+  date: '2026-12-06'
+  reason: Last commit 2026-01-18; within window but low activity, cut to keep list under 90.
+  evidence_url: https://github.com/Dev-Gom/claude-code-marketplace
 - name: DragonBones
   url: https://github.com/DragonBones/DragonBonesJS
   date: '2026-12-06'
   reason: 'dead/stale: the editor is no longer maintained, and the main JS runtime''s last commit was 2025-05-24 (>12 months).
     The C# runtime saw a commit on 2026-05-08, but the ecosystem is effectively abandoned.'
   evidence_url: https://github.com/DragonBones/DragonBonesJS
+- name: drgost1/robloxstudio-mcp
+  url: https://github.com/drgost1/robloxstudio-mcp
+  date: '2026-12-06'
+  reason: Another fork of the superseded server; Chrrxs fork is the maintained one.
+  evidence_url: https://github.com/drgost1/robloxstudio-mcp
+- name: dstn2000/claude-unreal-engine-skill
+  url: https://github.com/dstn2000/claude-unreal-engine-skill
+  date: '2026-12-06'
+  reason: Single commit, no licence.
+  evidence_url: https://github.com/dstn2000/claude-unreal-engine-skill
+- name: edhahn/agent-skills (ue5-gamedev)
+  url: https://github.com/edhahn/agent-skills
+  date: '2026-12-06'
+  reason: Only 4 commits.
+  evidence_url: https://github.com/edhahn/agent-skills
 - name: ee0pdt/Godot-MCP
   url: https://github.com/ee0pdt/Godot-MCP
   date: '2026-12-06'
@@ -96,6 +272,11 @@
   date: '2026-12-06'
   reason: Deprecated in favor of the hosted MCP server (listed instead).
   evidence_url: https://github.com/elevenlabs/elevenlabs-mcp/blob/main/README.md
+- name: evonar543/ASSETMCP
+  url: https://github.com/evonar543/ASSETMCP
+  date: '2026-12-06'
+  reason: One-week history.
+  evidence_url: https://github.com/evonar543/ASSETMCP
 - name: F5-TTS
   url: https://github.com/SWivid/F5-TTS
   date: '2026-12-06'
@@ -111,6 +292,11 @@
   date: '2026-12-06'
   reason: 'no commit in 12 months: last commit 2024-10-21; inferno (included) is the maintained port with diff support'
   evidence_url: https://github.com/brendangregg/FlameGraph
+- name: Fluid Behavior Tree
+  url: https://github.com/ashblue/fluid-behavior-tree
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-02-02, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/ashblue/fluid-behavior-tree
 - name: FLUX.1 Kontext [dev]
   url: https://bfl.ai/blog/flux-1-kontext-dev
   date: '2026-12-06'
@@ -121,6 +307,21 @@
   date: '2026-12-06'
   reason: The model card states it is under the FLUX.1 [dev] Non-Commercial License.
   evidence_url: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev
+- name: FLUX.2 dev / FLUX.2 klein 9B
+  url: https://huggingface.co/black-forest-labs/FLUX.2-dev
+  date: '2026-12-06'
+  reason: non-commercial licence
+  evidence_url: https://huggingface.co/black-forest-labs/FLUX.2-dev
+- name: Fooocus
+  url: https://github.com/lllyasviel/Fooocus
+  date: '2026-12-06'
+  reason: 'stale: last commit 2025-09-02'
+  evidence_url: https://github.com/lllyasviel/Fooocus
+- name: FramePack
+  url: https://github.com/lllyasviel/FramePack
+  date: '2026-12-06'
+  reason: 'territorial: uses HunyuanVideo weights (licence excludes EU/UK/South Korea)'
+  evidence_url: https://github.com/lllyasviel/FramePack
 - name: Free Music Archive
   url: https://freemusicarchive.org/
   date: '2026-12-06'
@@ -132,31 +333,129 @@
   date: '2026-12-06'
   reason: 'Stale: last commit 2025-01-16.'
   evidence_url: https://github.com/snozbot/fungus
+- name: Gamalytic
+  url: https://gamalytic.com/
+  date: '2026-12-06'
+  reason: 'requires written permission: ToS forbids using the services/content for any revenue-generating endeavor or commercial
+    enterprise unless specifically approved, and data is internal-only.'
+  evidence_url: https://gamalytic.com/tos
+- name: Game asset finder MCPs (itch/OpenGameArt aggregators)
+  url: https://github.com/search?q=game+asset+mcp
+  date: '2026-12-06'
+  reason: Aggregate itch.io, OpenGameArt and Freesound results with mixed licences and no commercial filter.
+  evidence_url: https://github.com/search?q=game+asset+mcp
 - name: GameMaker MCP Server (darkw3bb)
   url: https://github.com/darkw3bb/GameMaker-MCP-Server
   date: '2026-12-06'
   reason: Single-day project (all commits 2025-10-28), not maintained; no viable GameMaker MCP found.
   evidence_url: https://github.com/darkw3bb/GameMaker-MCP-Server
+- name: gamestudio-subagents (pamirtuna / thomasphillips3 fork)
+  url: https://github.com/pamirtuna/gamestudio-subagents
+  date: '2026-12-06'
+  reason: Original last commit 2025-08-24; fork has 10 commits; stale.
+  evidence_url: https://github.com/pamirtuna/gamestudio-subagents
+- name: GDD templates without licence (TheLazyHatGuy/GDDMarkdownTemplate, deformhead/SGDD)
+  url: https://github.com/TheLazyHatGuy/GDDMarkdownTemplate
+  date: '2026-12-06'
+  reason: No LICENSE file; reuse rights unclear.
+  evidence_url: https://github.com/deformhead/SGDD
 - name: gdx-ai (libGDX)
   url: https://github.com/libgdx/gdx-ai
   date: '2026-12-06'
   reason: 'Unmaintained: last commit 2024-10-01 (>12 months).'
   evidence_url: https://github.com/libgdx/gdx-ai
+- name: Gemini CLI game-engine extensions
+  url: https://geminicli.com/extensions/
+  date: '2026-12-06'
+  reason: No official or maintained Godot/Unity/Unreal Gemini CLI extension found; Agent Skills repos above work in Gemini
+    CLI.
+  evidence_url: https://geminicli.com/extensions/
 - name: GGPO
   url: https://github.com/pond3r/ggpo
   date: '2026-12-06'
   reason: 'Stale: last commit 2019-11-07 (MIT, but no commits in 12+ months); use GGRS or engine-native rollback instead.'
   evidence_url: https://github.com/pond3r/ggpo
+- name: Godot 4 3D Third Person Controller (GDQuest)
+  url: https://github.com/gdquest-demos/godot-4-3d-third-person-controller
+  date: '2026-12-06'
+  reason: Art assets are CC BY-NC-SA 4.0 (non-commercial); code is MIT but the template as shipped is not commercially usable.
+  evidence_url: https://raw.githubusercontent.com/gdquest-demos/godot-4-3d-third-person-controller/HEAD/LICENSE
 - name: Godot AI Assistant Hub
   url: https://github.com/FlamxGames/godot-ai-assistant-hub
   date: '2026-12-06'
   reason: README declares 'This project is currently unmaintained.'
   evidence_url: https://github.com/FlamxGames/godot-ai-assistant-hub/blob/main/README.md
+- name: Godot Input Helper
+  url: https://github.com/nathanhoad/godot_input_helper
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-06-08, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/nathanhoad/godot_input_helper
+- name: Godot Jolt (GDExtension)
+  url: https://github.com/godot-jolt/godot-jolt
+  date: '2026-12-06'
+  reason: 'End-of-life style notice: README says the extension is in maintenance mode (bug fixes only) since Jolt became built
+    into Godot 4.4; Jolt itself is already listed.'
+  evidence_url: https://raw.githubusercontent.com/godot-jolt/godot-jolt/HEAD/README.md
+- name: Godot Scene Manager (maktoobgar)
+  url: https://github.com/maktoobgar/scene_manager
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-07-06, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/maktoobgar/scene_manager
+- name: godot-accessibility
+  url: https://github.com/lightsoutgames/godot-accessibility
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2020.'
+  evidence_url: https://github.com/lightsoutgames/godot-accessibility
+- name: godot-box2d
+  url: https://github.com/appsinacup/godot-box2d
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-06-29.'
+  evidence_url: https://github.com/appsinacup/godot-box2d
+- name: godot-constraint-solving (WFC)
+  url: https://github.com/AlexeyBond/godot-constraint-solving
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-05-13, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/AlexeyBond/godot-constraint-solving
+- name: godot-debug-menu
+  url: https://github.com/godot-extended-libraries/godot-debug-menu
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-11-19 (just over 12 months).'
+  evidence_url: https://github.com/godot-extended-libraries/godot-debug-menu
+- name: godot-ldtk-importer
+  url: https://github.com/heygleeson/godot-ldtk-importer
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-02-02); MIT.
+  evidence_url: https://github.com/heygleeson/godot-ldtk-importer
+- name: godot-llm
+  url: https://github.com/Adriankhl/godot-llm
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-06).
+  evidence_url: https://github.com/Adriankhl/godot-llm
+- name: godot-psx-style-demo
+  url: https://github.com/MenacingMecha/godot-psx-style-demo
+  date: '2026-12-06'
+  reason: 'stale: last commit 2023-09-14'
+  evidence_url: https://github.com/MenacingMecha/godot-psx-style-demo
+- name: Godot-Shader-Lib
+  url: https://github.com/DigvijaysinhGohil/Godot-Shader-Lib
+  date: '2026-12-06'
+  reason: 'stale: last commit 2024-09-29 (>12 months)'
+  evidence_url: https://github.com/DigvijaysinhGohil/Godot-Shader-Lib
+- name: Google Veo via Gemini API
+  url: https://ai.google.dev/gemini-api/docs/video
+  date: '2026-12-06'
+  reason: discontinued on Gemini API (preview shut down 2026-10-22; replaced by Gemini Omni Flash)
+  evidence_url: https://ai.google.dev/gemini-api/docs/video
 - name: googlefonts/noto-fonts (legacy repo)
   url: https://github.com/googlefonts/noto-fonts
   date: '2026-12-06'
   reason: 'Stale: last commit 2023-01-25; superseded by github.com/notofonts.'
   evidence_url: https://github.com/googlefonts/noto-fonts
+- name: GPT4All
+  url: https://github.com/nomic-ai/gpt4all
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-05-27).
+  evidence_url: https://github.com/nomic-ai/gpt4all
 - name: GraphicsGale
   url: https://graphicsgale.com/us/
   date: '2026-12-06'
@@ -168,6 +467,16 @@
   date: '2026-12-06'
   reason: 'Dead: acquired by Fireworks AI (March 2026) and exited game hosting, customers migrated to Nitrado GameFabric.'
   evidence_url: https://gamesbeat.com/hathora-acquired-will-exit-game-infrastructure-biz-and-hand-over-customers-to-nitrado/
+- name: heightmapper
+  url: https://github.com/tangrams/heightmapper
+  date: '2026-12-06'
+  reason: 'stale: last commit 2024-07-23'
+  evidence_url: https://github.com/tangrams/heightmapper
+- name: hesreallyhim/awesome-claude-code
+  url: https://github.com/hesreallyhim/awesome-claude-code
+  date: '2026-12-06'
+  reason: CC-BY-NC-ND-4.0 (non-commercial).
+  evidence_url: https://github.com/hesreallyhim/awesome-claude-code
 - name: HiDream-I1
   url: https://github.com/HiDream-ai/HiDream-I1
   date: '2026-12-06'
@@ -178,6 +487,18 @@
   date: '2026-12-06'
   reason: 'Dead: DNS for higherorderfun.com does not resolve.'
   evidence_url: http://higherorderfun.com/blog/2012/05/20/the-guide-to-implementing-2d-platformers/
+- name: Hiro (Heroic Labs)
+  url: https://github.com/heroiclabs/hiro
+  date: '2026-12-06'
+  reason: 'Licence unclear: repo interfaces are Apache-2.0 but setup requires a separately licensed hiro.bin and licence key
+    obtained by contacting Heroic Labs; no published terms.'
+  evidence_url: https://github.com/heroiclabs/hiro
+- name: Hume (Octave TTS / EVI)
+  url: https://www.hume.ai
+  date: '2026-12-06'
+  reason: 'No longer offered: hume.ai and dev.hume.ai list only Audio Decision/Expression/feedback APIs, no TTS or EVI; third-party
+    reports say Hume TTS shut down.'
+  evidence_url: https://dev.hume.ai/docs/text-to-speech-tts/overview
 - name: Hunyuan3D 2.0 / 2.1
   url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1
   date: '2026-12-06'
@@ -188,23 +509,103 @@
   date: '2026-12-06'
   reason: 'Territorial ban: ''THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA''.'
   evidence_url: https://github.com/Tencent-Hunyuan/Hunyuan3D-2/blob/main/LICENSE
+- name: Hunyuan3D-Omni
+  url: https://github.com/Tencent-Hunyuan/Hunyuan3D-Omni
+  date: '2026-12-06'
+  reason: territorial (EU/UK/South Korea excluded)
+  evidence_url: https://github.com/Tencent-Hunyuan/Hunyuan3D-Omni
+- name: HunyuanImage 2.1/3.0
+  url: https://github.com/Tencent-Hunyuan/HunyuanImage-3.0
+  date: '2026-12-06'
+  reason: territorial (EU/UK/South Korea excluded)
+  evidence_url: https://github.com/Tencent-Hunyuan/HunyuanImage-3.0
+- name: HunyuanVideo / HunyuanVideo-1.5
+  url: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5
+  date: '2026-12-06'
+  reason: territorial (EU/UK/South Korea excluded)
+  evidence_url: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5
+- name: HY-Motion 1.0 (Tencent)
+  url: https://github.com/Tencent-Hunyuan/HY-Motion-1.0
+  date: '2026-12-06'
+  reason: 'Territorial ban: licence does not apply in EU, UK and South Korea.'
+  evidence_url: https://github.com/Tencent-Hunyuan/HY-Motion-1.0/blob/main/LICENSE
+- name: imgui-godot
+  url: https://github.com/pkdawson/imgui-godot
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-04-23); MIT.
+  evidence_url: https://github.com/pkdawson/imgui-godot
+- name: inkgd (ink for GDScript)
+  url: https://github.com/ephread/inkgd
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2023-12-08). GodotInk (C#) included instead.
+  evidence_url: https://github.com/ephread/inkgd
+- name: Inochi Creator
+  url: https://github.com/Inochi2D/inochi-creator
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-03-12); nijigenerate fork listed instead. BSD-2 otherwise.
+  evidence_url: https://github.com/Inochi2D/inochi-creator
+- name: Instant Meshes
+  url: https://github.com/wjakob/instant-meshes
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2019-11-03 (BSD-style licence). Blender''s built-in QuadriFlow remesher covers the use case.'
+  evidence_url: https://github.com/wjakob/instant-meshes
+- name: itch-publish action
+  url: https://github.com/KikimoraGames/itch-publish
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2021-08-04, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/KikimoraGames/itch-publish
 - name: itch.io asset store (general)
   url: https://itch.io/game-assets
   date: '2026-12-06'
   reason: mixed licences per creator, including NC and personal-use-only; no reliable commercial-only filter. Individual packs
     may be fine; check each pack page.
   evidence_url: https://itch.io/game-assets
+- name: jadonbp/studioforge
+  url: https://github.com/jadonbp/studioforge
+  date: '2026-12-06'
+  reason: Fork of the superseded Roblox server.
+  evidence_url: https://github.com/jadonbp/studioforge
+- name: jame581/skillsmith
+  url: https://github.com/jame581/skillsmith
+  date: '2026-12-06'
+  reason: Marketplace wrapper without licence file; GodotPrompter itself included.
+  evidence_url: https://github.com/jame581/skillsmith
+- name: jbcom/game-asset-mcp
+  url: https://github.com/jbcom/game-asset-mcp
+  date: '2026-12-06'
+  reason: Only 6 commits.
+  evidence_url: https://github.com/jbcom/game-asset-mcp
 - name: Jeff Orkin GOAP page
   url: https://alumni.media.mit.edu/~jorkin/goap.html
   date: '2026-12-06'
   reason: 'Dead link: HTTP 404 on 2026-12-06 (jorkin.com/goap.html also 404). The F.E.A.R. GOAP papers survive only as third-party
     mirrors; the GOAP library (crashkonijn) is already included.'
   evidence_url: https://alumni.media.mit.edu/~jorkin/goap.html
+- name: Jeffreytsai1004/maya-mcp-server
+  url: https://github.com/Jeffreytsai1004/maya-mcp-server
+  date: '2026-12-06'
+  reason: Redundant with better-maintained Maya MCPs (last commit 2026-05-01); omitted for brevity.
+  evidence_url: https://github.com/Jeffreytsai1004/maya-mcp-server
+- name: jmperez127/fmod-mcp
+  url: https://github.com/jmperez127/fmod-mcp
+  date: '2026-12-06'
+  reason: Could not be cloned or verified.
+  evidence_url: https://github.com/jmperez127/fmod-mcp
+- name: johnkimdw/freesound-mcp-server
+  url: https://github.com/johnkimdw/freesound-mcp-server
+  date: '2026-12-06'
+  reason: Stale, and Freesound mixes CC-BY-NC with commercial licences.
+  evidence_url: https://github.com/johnkimdw/freesound-mcp-server
 - name: justinpbarnett/unity-mcp
   url: https://github.com/justinpbarnett/unity-mcp
   date: '2026-12-06'
   reason: 'Duplicate: URL redirects to CoplayDev/unity-mcp (same HEAD), listed under that name.'
   evidence_url: https://github.com/CoplayDev/unity-mcp
+- name: jwang47/substance-painter-mcp
+  url: https://github.com/jwang47/substance-painter-mcp
+  date: '2026-12-06'
+  reason: Single-day history.
+  evidence_url: https://github.com/jwang47/substance-painter-mcp
 - name: KeeVeeG/godot-mcp
   url: https://github.com/KeeVeeG/godot-mcp
   date: '2026-12-06'
@@ -217,17 +618,82 @@
   reason: Mixed per-model licenses incl. CC-BY-NC, CC-BY-NC-SA, Adobe Stock, Poser EULA (see LICENSES/); only per-model README
     filtering and intended as test assets, not game content.
   evidence_url: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/LICENSES
+- name: Kinetix
+  url: https://www.kinetix.tech
+  date: '2026-12-06'
+  reason: No self-serve product; only research models and partner integrations.
+  evidence_url: https://www.kinetix.tech
+- name: Kolors
+  url: https://github.com/Kwai-Kolors/Kolors
+  date: '2026-12-06'
+  reason: 'requires written permission: questionnaire registration needed for commercial use'
+  evidence_url: https://github.com/Kwai-Kolors/Kolors
+- name: krafton-ai/Orak
+  url: https://github.com/krafton-ai/Orak
+  date: '2026-12-06'
+  reason: Last commit 2025-06-17; benchmark only.
+  evidence_url: https://github.com/krafton-ai/Orak
 - name: kvick-games/UnrealMCP
   url: https://github.com/kvick-games/UnrealMCP
   date: '2026-12-06'
   reason: No commit in 12 months (last 2025-06-21).
   evidence_url: https://github.com/kvick-games/UnrealMCP
+- name: Lars Doucet (Fortress of Doors)
+  url: https://www.fortressofdoors.com/
+  date: '2026-12-06'
+  reason: 'Judgement: blog now mostly land economics/AI; game-economy articles are older and not a focused resource.'
+  evidence_url: https://www.fortressofdoors.com/
+- name: Lemon Squeezy
+  url: https://www.lemonsqueezy.com
+  date: '2026-12-06'
+  reason: 'End-of-life: no longer accepting new sign-ups, shutting down 2027-03-31.'
+  evidence_url: https://www.lemonsqueezy.com/pricing
+- name: letsagents/aseprite-mcp
+  url: https://github.com/letsagents/aseprite-mcp
+  date: '2026-12-06'
+  reason: Single commit.
+  evidence_url: https://github.com/letsagents/aseprite-mcp
+- name: lightblink/cocos-creator-local-mcp
+  url: https://github.com/lightblink/cocos-creator-local-mcp
+  date: '2026-12-06'
+  reason: Single-day history.
+  evidence_url: https://github.com/lightblink/cocos-creator-local-mcp
+- name: lilklon/UEBlueprintMCP
+  url: https://github.com/lilklon/UEBlueprintMCP
+  date: '2026-12-06'
+  reason: No licence file.
+  evidence_url: https://github.com/lilklon/UEBlueprintMCP
+- name: lindenmayer
+  url: https://github.com/nylki/lindenmayer
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-07-03, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/nylki/lindenmayer
+- name: linnn-nb/wwise-mcp
+  url: https://github.com/linnn-nb/wwise-mcp
+  date: '2026-12-06'
+  reason: Single-day history.
+  evidence_url: https://github.com/linnn-nb/wwise-mcp
 - name: Llama 4 / Llama 3.2 Vision
   url: https://www.llama.com/llama4/use-policy/
   date: '2026-12-06'
   reason: 'Territorial restriction: the use policy withholds multimodal-model rights from EU-domiciled individuals and companies
     whose principal place of business is in the EU. Text-only Llama 3.1 is included instead.'
   evidence_url: https://www.llama.com/llama4/use-policy/
+- name: Llama Guard 4
+  url: https://huggingface.co/meta-llama/Llama-Guard-4-12B
+  date: '2026-12-06'
+  reason: 'Llama 4 multimodal licence: territorial restriction for EU entities (same as declined Llama 4).'
+  evidence_url: https://www.llama.com/llama4/use-policy/
+- name: lmgame-org/GamingAgent
+  url: https://github.com/lmgame-org/GamingAgent
+  date: '2026-12-06'
+  reason: Last commit 2025-09-11, over 12 months; benchmark rather than QA tool.
+  evidence_url: https://github.com/lmgame-org/GamingAgent
+- name: Lospec Pixel Editor
+  url: https://github.com/lospec/pixel-editor
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-06-29 (GPL-3.0).'
+  evidence_url: https://github.com/lospec/pixel-editor
 - name: Luma Genie (3D)
   url: https://lumalabs.ai/genie
   date: '2026-12-06'
@@ -245,49 +711,184 @@
   date: '2026-12-06'
   reason: 'Unmaintained: last commit 2024-06-26 (>12 months); use MPFB instead.'
   evidence_url: https://github.com/makehumancommunity/makehuman
+- name: MakeHuman core assets
+  url: https://static.makehumancommunity.org/about/license.html
+  date: '2026-12-06'
+  reason: covered by existing MPFB entry (core assets CC0); not duplicated
+  evidence_url: https://static.makehumancommunity.org/about/license.html
+- name: maryfellowes/krita-mcp
+  url: https://github.com/maryfellowes/krita-mcp
+  date: '2026-12-06'
+  reason: Could not be cloned or verified; dcc-mcp-krita covers Krita.
+  evidence_url: https://github.com/maryfellowes/krita-mcp
+- name: mcp-server-stability-ai
+  url: https://github.com/tadasant/mcp-server-stability-ai
+  date: '2026-12-06'
+  reason: Last commit 2025-06-24; no official Stability AI MCP found.
+  evidence_url: https://github.com/tadasant/mcp-server-stability-ai
+- name: microui
+  url: https://github.com/rxi/microui
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-08-13); MIT.
+  evidence_url: https://github.com/rxi/microui
+- name: Miro / FigJam / Trello / Linear / Notion GDD templates
+  url: https://miro.com
+  date: '2026-12-06'
+  reason: 'Out of scope: generic productivity tools (brief says skip generic); Notion template galleries are mixed-licence.'
+  evidence_url: https://miro.com
 - name: Mixkit stock music
   url: https://mixkit.co/free-stock-music/
   date: '2026-12-06'
   reason: Mixkit free music licence excludes video games (SFX licence included separately).
   evidence_url: https://mixkit.co/license/modal/musicFree/
+- name: mkdevkit/godot-mcp
+  url: https://github.com/mkdevkit/godot-mcp
+  date: '2026-12-06'
+  reason: Only 4 commits; too thin to recommend.
+  evidence_url: https://github.com/mkdevkit/godot-mcp
+- name: MMAudio
+  url: https://github.com/hkchengrex/MMAudio
+  date: '2026-12-06'
+  reason: Code MIT but the video-to-audio model weights are tagged cc-by-nc-4.0 on Hugging Face.
+  evidence_url: https://huggingface.co/hkchengrex/MMAudio
 - name: MoMask / MotionGPT (HumanML3D-trained text-to-motion)
   url: https://github.com/EricGuo5513/momask-codes
   date: '2026-12-06'
   reason: The code is MIT, but the weights are trained on HumanML3D, derived from AMASS, whose licence forbids training networks
     for commercial use. Outputs use the SMPL body model (non-commercial). MoMask is also stale (2024-09).
   evidence_url: https://amass.is.tue.mpg.de/license.html
+- name: moonvent/steamproject_mcp
+  url: https://github.com/moonvent/steamproject_mcp
+  date: '2026-12-06'
+  reason: First commit 2026-10-27, under 8 weeks old.
+  evidence_url: https://github.com/moonvent/steamproject_mcp
+- name: Narrat fork PinkPenguin418/narrat-engine
+  url: https://github.com/PinkPenguin418/narrat-engine
+  date: '2026-12-06'
+  reason: Stale fork (last 2025-01-18); canonical liana-p/narrat-engine included.
+  evidence_url: https://github.com/PinkPenguin418/narrat-engine
+- name: natepiano/bevy_brp_mcp
+  url: https://github.com/natepiano/bevy_brp_mcp
+  date: '2026-12-06'
+  reason: Archived/last commit 2025-06; bevy_brp already listed.
+  evidence_url: https://github.com/natepiano/bevy_brp_mcp
+- name: nerfstudio
+  url: https://github.com/nerfstudio-project/nerfstudio
+  date: '2026-12-06'
+  reason: 'stale: last commit 2025-07-28'
+  evidence_url: https://github.com/nerfstudio-project/nerfstudio
+- name: noise-rs
+  url: https://github.com/Razaekel/noise-rs
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-02-13, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/Razaekel/noise-rs
+- name: nuskey8/godot-docs-mcp
+  url: https://github.com/nuskey8
+  date: '2026-12-06'
+  reason: Last commit 2025-10-02, over 12 months.
+  evidence_url: https://github.com/nuskey8
+- name: Oculus Lipsync
+  url: https://developers.meta.com/horizon/downloads/package/oculus-lipsync-unity/
+  date: '2026-12-06'
+  reason: 'Dead: last release v29 dated 2021-05-24.'
+  evidence_url: https://developers.meta.com/horizon/downloads/package/oculus-lipsync-unity/
+- name: Odin 2
+  url: https://github.com/TheWaveWarden/odin2
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-05-30); GPL-3.0.
+  evidence_url: https://github.com/TheWaveWarden/odin2
 - name: Ogmo Editor 3
   url: https://github.com/ogmo-editor-3/OgmoEditor3-CE
   date: '2026-12-06'
   reason: 'stale: last commit 2022-01-19 (>12 months)'
   evidence_url: https://github.com/ogmo-editor-3/OgmoEditor3-CE
+- name: Open Match (v1)
+  url: https://github.com/googleforgames/open-match
+  date: '2026-12-06'
+  reason: Stale since 2024-07-10; superseded by Open Match 2 (included).
+  evidence_url: https://github.com/googleforgames/open-match
+- name: OpenAI Sora
+  url: https://openai.com/sora
+  date: '2026-12-06'
+  reason: discontinued (app and API shutdown announced 2026-03-24)
+  evidence_url: https://www.axios.com/2026/03/24/openai-discontinue-sora-video-app
+- name: OpenAudio S1-mini (Fish Audio)
+  url: https://huggingface.co/fishaudio/openaudio-s1-mini
+  date: '2026-12-06'
+  reason: Weights tagged cc-by-nc-sa-4.0; the newer fish-speech Community License models are listed instead.
+  evidence_url: https://huggingface.co/fishaudio/openaudio-s1-mini
 - name: OpenGameArt
   url: https://opengameart.org/
   date: '2026-12-06'
   reason: mixed per-asset licences; the brief excludes it. LPC content is covered via the LPC generator repo, which has per-file
     credits.
   evidence_url: https://opengameart.org/
+- name: OpenSimplex2
+  url: https://github.com/KdotJPG/OpenSimplex2
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-01-29, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/KdotJPG/OpenSimplex2
 - name: Optick
   url: https://github.com/bombomby/optick
   date: '2026-12-06'
   reason: 'Stale: last commit 2022-07-08.'
   evidence_url: https://github.com/bombomby/optick
+- name: OtakuSquirrel/houdini-mcp
+  url: https://github.com/OtakuSquirrel/houdini-mcp
+  date: '2026-12-06'
+  reason: Six-day history ending 2026-03-09; abandoned dump.
+  evidence_url: https://github.com/OtakuSquirrel/houdini-mcp
 - name: PathFinding.js
   url: https://github.com/qiao/PathFinding.js
   date: '2026-12-06'
   reason: 'Unmaintained: last commit 2023-07-16; also no LICENSE file at repo root in checkout.'
   evidence_url: https://github.com/qiao/PathFinding.js
+- name: PatrickPalmer/MayaMCP
+  url: https://github.com/PatrickPalmer/MayaMCP
+  date: '2026-12-06'
+  reason: Last commit 2025-05-12, over 12 months.
+  evidence_url: https://github.com/PatrickPalmer/MayaMCP
+- name: PengLx/TiledMCP
+  url: https://github.com/PengLx/TiledMCP
+  date: '2026-12-06'
+  reason: No licence file; one-week dump. Use dcc-mcp-tiled instead.
+  evidence_url: https://github.com/PengLx/TiledMCP
+- name: Petah/gamemaker-mcp
+  url: https://github.com/Petah/gamemaker-mcp
+  date: '2026-12-06'
+  reason: Last commit 2025-09-14, over 12 months.
+  evidence_url: https://github.com/Petah/gamemaker-mcp
+- name: phaserjs/editor-mcp-server
+  url: https://github.com/phaserjs/editor-mcp-server
+  date: '2026-12-06'
+  reason: Last commit 2025-09-19, over 12 months.
+  evidence_url: https://github.com/phaserjs/editor-mcp-server
+- name: Pixel FX Designer
+  url: https://codemanu.itch.io/particle-fx-designer
+  date: '2026-12-06'
+  reason: Last devlog/release v1.1.8.0 on 2024-04-26 (>12 months); page also states no output licence terms.
+  evidence_url: https://codemanu.itch.io/particle-fx-designer
 - name: PixelLab MCP
   url: https://www.pixellab.ai/mcp
   date: '2026-12-06'
   rule: Q2
   reason: The MCP server's repository had no commit for 483 days at review time. The PixelLab service itself is listed under
     Image and sprite generation.
+- name: Play.ht
+  url: https://play.ht
+  date: '2026-12-06'
+  reason: 'Dead: team acqui-hired by Meta (July 2025) and the service shut down at end of 2025.'
+  evidence_url: https://www.stork.ai/blog/playht-alternatives-2026.md
 - name: Poco (AirtestProject)
   url: https://github.com/AirtestProject/Poco
   date: '2026-12-06'
   reason: 'Unmaintained: last commit 2024-01-08 (>12 months). Apache-2.0 otherwise.'
   evidence_url: https://github.com/AirtestProject/Poco
+- name: poisson-disk-sampling
+  url: https://github.com/kchapelier/poisson-disk-sampling
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2022-06-05, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/kchapelier/poisson-disk-sampling
 - name: Poly (withpoly) texture generator
   url: https://withpoly.com
   date: '2026-12-06'
@@ -298,6 +899,16 @@
   date: '2026-12-06'
   reason: 'no commit in 12 months: last commit 2024-11-13; presskit.html (included) is the maintained re-implementation'
   evidence_url: https://dopresskit.com/
+- name: PyTexturePacker
+  url: https://github.com/wo1fsea/PyTexturePacker
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-02-14; MIT.'
+  evidence_url: https://github.com/wo1fsea/PyTexturePacker
+- name: quodsoler/unreal-engine-skills
+  url: https://github.com/quodsoler/unreal-engine-skills
+  date: '2026-12-06'
+  reason: Only 2 commits.
+  evidence_url: https://github.com/quodsoler/unreal-engine-skills
 - name: Qwen Image 2.1 / 2.1 Turbo
   url: https://huggingface.co/Qwen/Qwen-Image-2.1
   date: '2026-12-06'
@@ -308,21 +919,68 @@
   date: '2026-12-06'
   reason: 'Dead: core tech acquired by Autodesk; web portal closed July 6, 2026.'
   evidence_url: https://www.cgchannel.com/?p=175200
+- name: RainLib/spine-pipeline-mcp
+  url: https://github.com/RainLib/spine-pipeline-mcp
+  date: '2026-12-06'
+  reason: Single-day history 2026-11-15; too new.
+  evidence_url: https://github.com/RainLib/spine-pipeline-mcp
+- name: RainLib/Spine2d-mcp
+  url: https://github.com/RainLib/Spine2d-mcp
+  date: '2026-12-06'
+  reason: Single-day history from 2026-11-15; too new. No viable Spine MCP found.
+  evidence_url: https://github.com/RainLib/Spine2d-mcp
 - name: ramenvr/autopilot (open-source game tester)
   url: https://github.com/ramenvr/autopilot
   date: '2026-12-06'
   reason: Under 8 weeks old (first commit 2026-10-29). Apache-2.0; revisit in 2027.
   evidence_url: https://github.com/ramenvr/autopilot
+- name: Randroids-Dojo/Godot-Claude-Skills
+  url: https://github.com/Randroids-Dojo/Godot-Claude-Skills
+  date: '2026-12-06'
+  reason: Deprecated by its author; skill moved to Randroids-Dojo/skills (included).
+  evidence_url: https://github.com/Randroids-Dojo/Godot-Claude-Skills
+- name: raveenb/fal-mcp-server
+  url: https://github.com/raveenb/fal-mcp-server
+  date: '2026-12-06'
+  reason: Community server superseded by fal's official hosted MCP.
+  evidence_url: https://github.com/raveenb/fal-mcp-server
+- name: ReactPhysics3D
+  url: https://github.com/DanielChappuis/reactphysics3d
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-01-09, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/DanielChappuis/reactphysics3d
 - name: Ready Player Me
   url: https://readyplayer.me
   date: '2026-12-06'
   reason: 'Dead: acquired by Netflix Dec 2025, services wound down Jan 31, 2026.'
   evidence_url: https://techcrunch.com/2025/12/19/netflix-acquires-gaming-avatar-maker-ready-player-me/
+- name: Real-ESRGAN
+  url: https://github.com/xinntao/Real-ESRGAN
+  date: '2026-12-06'
+  reason: 'stale: last commit 2024-04-03'
+  evidence_url: https://github.com/xinntao/Real-ESRGAN
+- name: Remotery
+  url: https://github.com/Celtoys/Remotery
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-08-28.'
+  evidence_url: https://github.com/Celtoys/Remotery
 - name: Replica Studios
   url: https://replicastudios.com
   date: '2026-12-06'
   reason: Shut down on 2025-06-30.
   evidence_url: https://multilingual.com/replica-studios-shutdown-2025/
+- name: Replicate MCP
+  url: https://mcp.replicate.com
+  date: '2026-12-06'
+  reason: Mixed-licence model marketplace; output rights subject to each model's third-party terms with no commercial-only
+    filter.
+  evidence_url: https://replicate.com/terms
+- name: Resemble AI (voice generation)
+  url: https://www.resemble.ai
+  date: '2026-12-06'
+  reason: 'Pivoted: site now sells only deepfake detection, watermarking and identity products; changelog lists ''Voice Design
+    removed'' (2026-09-28). Its open Chatterbox model is listed separately.'
+  evidence_url: https://www.resemble.ai/changelogs/voice-design-removed
 - name: Resonance Audio
   url: https://github.com/resonance-audio/resonance-audio
   date: '2026-12-06'
@@ -333,6 +991,21 @@
   date: '2026-12-06'
   reason: 'Superseded: development moved to OHF-Voice/piper1-gpl (included).'
   evidence_url: https://github.com/OHF-Voice/piper1-gpl
+- name: Rhubarb Lip Sync
+  url: https://github.com/DanielSWolf/rhubarb-lip-sync
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-04-03); MIT, still usable but stale.
+  evidence_url: https://github.com/DanielSWolf/rhubarb-lip-sync
+- name: rkdfx/aseprite-mcp
+  url: https://github.com/rkdfx/aseprite-mcp
+  date: '2026-12-06'
+  reason: Only 8 commits; superseded by more active servers.
+  evidence_url: https://github.com/rkdfx/aseprite-mcp
+- name: RN0000/polyhaven-mcp
+  url: https://github.com/RN0000/polyhaven-mcp
+  date: '2026-12-06'
+  reason: Single-day history.
+  evidence_url: https://github.com/RN0000/polyhaven-mcp
 - name: Roblox studio-rust-mcp-server
   url: https://github.com/Roblox/studio-rust-mcp-server
   date: '2026-12-06'
@@ -350,23 +1023,56 @@
   reason: 'Left out: the site is © 2023 with no update since the 2020 tutorial, and states no licence for its code. Still
     readable as a reference.'
   evidence_url: https://rogueliketutorials.com/
+- name: rot.js
+  url: https://github.com/ondras/rot.js
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-11-13, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/ondras/rot.js
 - name: runreal/unreal-mcp
   url: https://github.com/runreal/unreal-mcp
   date: '2026-12-06'
   reason: No commit in 12 months (last 2025-06-06).
   evidence_url: https://github.com/runreal/unreal-mcp
-- name: Scenario
-  url: https://www.scenario.com
+- name: Saqoosha/unity-docs-mcp
+  url: https://github.com/Saqoosha/unity-docs-mcp
   date: '2026-12-06'
-  rule: C1/C4
-  reason: Evidence article now 404; Scenario help center has no replacement commercial-use article and scenario.com ToS/pricing
-    sit behind a Vercel bot checkpoint (429). Unverified from a primary source; re-check when reachable.
-  evidence_url: https://help.scenario.com/en/articles/commercial-use-licenses-of-scenario-platform-models
+  reason: Last commit 2025-06-20, over 12 months.
+  evidence_url: https://github.com/Saqoosha/unity-docs-mcp
+- name: Scan the World (MyMiniFactory)
+  url: https://www.myminifactory.com/scantheworld
+  date: '2026-12-06'
+  reason: per-object licences, many CC-BY-NC; site bot-walled (403); no commercial-only filter
+  evidence_url: https://www.myminifactory.com/pages/object-licensing
+- name: scoyoc5 unity/godot-ai-agent-rules
+  url: https://github.com/scoyoc5/godot-ai-agent-rules
+  date: '2026-12-06'
+  reason: First commit 2026-10-16, under 8 weeks old.
+  evidence_url: https://github.com/scoyoc5/godot-ai-agent-rules
+- name: SculptGL
+  url: https://github.com/stephomi/sculptgl
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2023-09-16 (MIT).'
+  evidence_url: https://github.com/stephomi/sculptgl
+- name: sfizz
+  url: https://github.com/sfztools/sfizz
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-03-17); BSD-2.
+  evidence_url: https://github.com/sfztools/sfizz
 - name: sfxr (original)
   url: https://github.com/grimfang4/sfxr
   date: '2026-12-06'
   reason: 'Stale: last commit 2015-03-18; use jsfxr/rFXGen instead.'
   evidence_url: https://github.com/grimfang4/sfxr
+- name: SHADERed
+  url: https://github.com/dfranx/SHADERed
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2021-10-25 (MIT).'
+  evidence_url: https://github.com/dfranx/SHADERed
+- name: simplex-noise.js
+  url: https://github.com/jwagner/simplex-noise.js
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-07-26, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/jwagner/simplex-noise.js
 - name: Sketchfab (via blender-mcp / PlayCanvas Store)
   url: https://sketchfab.com
   date: '2026-12-06'
@@ -378,22 +1084,53 @@
   date: '2026-12-06'
   reason: 'Stale: last commit 2024-08-13 (zlib licence otherwise fine).'
   evidence_url: https://github.com/jarikomppa/soloud
+- name: Soundful
+  url: https://soundful.com
+  date: '2026-12-06'
+  reason: 'Dead/pivoted: homepage says ''Soundful Studio will no longer be available to the public.'''
+  evidence_url: https://soundful.com/
 - name: SPAR3D
   url: https://github.com/Stability-AI/stable-point-aware-3d
   date: '2026-12-06'
   reason: No commit since 2025-05-05 (>12 months). Licence (Stability Community) would otherwise be OK.
   evidence_url: https://github.com/Stability-AI/stable-point-aware-3d/blob/main/LICENSE.md
+- name: Spatial Gardener (Godot)
+  url: https://github.com/dreadpon/godot_spatial_gardener
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-03-05); MIT. ProtonScatter listed instead.
+  evidence_url: https://github.com/dreadpon/godot_spatial_gardener
 - name: Spriter Pro / Spriter 2
   url: https://brashmonkey.com/
   date: '2026-12-06'
   reason: 'stale/vapor: the site still sells ''Pre-order Spriter 2 and get Spriter Pro now for free'', with Spriter 2 retail
     price ''not yet decided''. Spriter Pro is not actively developed.'
   evidence_url: https://brashmonkey.com/
+- name: spritesmith (npm)
+  url: https://github.com/twolfson/spritesmith
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-10-23); MIT.
+  evidence_url: https://github.com/twolfson/spritesmith
 - name: Stable Fast 3D (SF3D)
   url: https://github.com/Stability-AI/stable-fast-3d
   date: '2026-12-06'
   reason: No commit since 2025-01-22 (>12 months). Licence (Stability Community, <$1M revenue) would otherwise be OK.
   evidence_url: https://github.com/Stability-AI/stable-fast-3d/blob/main/LICENSE.md
+- name: stats.js
+  url: https://github.com/mrdoob/stats.js
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-10-11, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/mrdoob/stats.js
+- name: steamworks.js
+  url: https://github.com/ceifa/steamworks.js
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-09-07, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/ceifa/steamworks.js
+- name: Strudel
+  url: https://codeberg.org/uzu/strudel
+  date: '2026-12-06'
+  reason: 'Judgement: AGPL software is fine, but the default sample banks have separate per-bank licences (README points to
+    dough-samples), so output from defaults is not reliably commercial-safe. Also moved off GitHub in 2025.'
+  evidence_url: https://codeberg.org/uzu/strudel
 - name: Substance 3D Painter (Steam perpetual edition)
   url: https://store.steampowered.com/app/2718190/
   date: '2026-12-06'
@@ -401,16 +1138,66 @@
     which reportedly has a USD 10k revenue cap for companies. The 2024 Steam edition is delisted. Use the subscription plan,
     which is listed.'
   evidence_url: https://community.adobe.com/questions-59/substance-3d-painter-steam-2026-perpetual-business-license-1653334
+- name: sunerpy/godot-mcp
+  url: https://github.com/sunerpy/godot-mcp
+  date: '2026-12-06'
+  reason: First commit 2026-10-12, under 8 weeks old.
+  evidence_url: https://github.com/sunerpy/godot-mcp
+- name: T2M-GPT / MotionDiffuse / MDM
+  url: https://github.com/GuyTevet/motion-diffusion-model
+  date: '2026-12-06'
+  reason: Trained on HumanML3D/AMASS/SMPL, non-commercial data; stale.
+  evidence_url: https://github.com/GuyTevet/motion-diffusion-model
+- name: Tango / Tango 2 (declare-lab)
+  url: https://github.com/declare-lab/tango
+  date: '2026-12-06'
+  reason: Repo LICENSE is CC BY-NC-ND 4.0.
+  evidence_url: https://github.com/declare-lab/tango/blob/master/LICENSE.md
+- name: TexTools for Blender
+  url: https://github.com/SavMartin/TexTools-Blender
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-12-02); GPL licence fine otherwise.
+  evidence_url: https://github.com/SavMartin/TexTools-Blender
 - name: Tiled / LDtk / Three.js editor MCP servers
   url: https://github.com/search?q=ldtk+mcp
   date: '2026-12-06'
   reason: None found that are maintained and >= 8 weeks old.
   evidence_url: https://github.com/search?q=ldtk+mcp
+- name: TMHSDigital/Steam-Cursor-Plugin
+  url: https://github.com/TMHSDigital/Steam-Cursor-Plugin
+  date: '2026-12-06'
+  reason: CC BY-NC-ND licence (non-commercial).
+  evidence_url: https://github.com/TMHSDigital/Steam-Cursor-Plugin
+- name: TMHSDigital/Unity-Developer-Tools
+  url: https://github.com/TMHSDigital/Unity-Developer-Tools
+  date: '2026-12-06'
+  reason: CC-BY-NC-ND-4.0 (non-commercial).
+  evidence_url: https://github.com/TMHSDigital/Unity-Developer-Tools
+- name: Tolk
+  url: https://github.com/ndarilek/tolk
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-06-08.'
+  evidence_url: https://github.com/ndarilek/tolk
+- name: Tolk (screen reader abstraction)
+  url: https://github.com/dkager/tolk
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-06-08); LGPL. SRAL included instead.
+  evidence_url: https://github.com/dkager/tolk
+- name: Tracery
+  url: https://github.com/galaxykate/tracery
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-11-03, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/galaxykate/tracery
 - name: Tripo MCP (VAST-AI-Research/tripo-mcp)
   url: https://github.com/VAST-AI-Research/tripo-mcp
   date: '2026-12-06'
   reason: No commit in 12 months (last 2025-04-14); alpha.
   evidence_url: https://github.com/VAST-AI-Research/tripo-mcp
+- name: Tripo-Studio-MCP
+  url: https://github.com/Tripo-Developer/Tripo-Studio-MCP
+  date: '2026-12-06'
+  reason: First commit 2026-11-16, under 8 weeks old.
+  evidence_url: https://github.com/Tripo-Developer/Tripo-Studio-MCP
 - name: TripoSG
   url: https://github.com/VAST-AI-Research/TripoSG
   date: '2026-12-06'
@@ -422,6 +1209,11 @@
   reason: 'Brand/patent: Microsoft permits TrueSkill only for Xbox Live games or non-commercial projects; also no commit since
     2023-05. Use OpenSkill instead.'
   evidence_url: https://github.com/sublee/trueskill/blob/master/LICENSE
+- name: Tweego
+  url: https://github.com/tmedwards/tweego
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2021-02-16 (BSD-2). Extwee (listed) is the maintained Twee compiler.'
+  evidence_url: https://github.com/tmedwards/tweego
 - name: Udio
   url: https://www.udio.com
   date: '2026-12-06'
@@ -433,6 +1225,12 @@
   date: '2026-12-06'
   reason: Deprecated; replaced by Unity CLI MCP mode (listed).
   evidence_url: https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli
+- name: Unity docs llms.txt / Godot, Bevy, raylib llms.txt
+  url: https://docs.godotengine.org/llms.txt
+  date: '2026-12-06'
+  reason: No official llms.txt published (404) for Godot, Bevy, raylib or Unity docs as of 2026-12-06; offline dumps listed
+    instead.
+  evidence_url: https://docs.godotengine.org/llms.txt
 - name: Unity in-editor AI assistant / generators (beta)
   url: https://unity.com/features/ai
   date: '2026-12-06'
@@ -445,25 +1243,119 @@
   reason: 'End-of-life confirmed by Unity: direct support ended 2026-03-31, and the software is licensed to Rocket Science
     Group.'
   evidence_url: https://docs.unity.com/en-us/multiplay-hosting
+- name: Unity Open Project 1 (Chop Chop)
+  url: https://github.com/Unity-Technologies/open-project-1
+  date: '2026-12-06'
+  reason: Repository unavailable (clone fails); project was discontinued by Unity.
+  evidence_url: https://github.com/Unity-Technologies/open-project-1
 - name: Unity Spark
   url: https://unity.com/spark
   date: '2026-12-06'
   reason: Closed beta, personal use only per Spark Additional Terms.
   evidence_url: https://unity.com/legal/unity/spark-additional-terms
+- name: Unity VFX Graph Samples
+  url: https://github.com/Unity-Technologies/VisualEffectGraph-Samples
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2024-11-19); Unity Companion License.
+  evidence_url: https://github.com/Unity-Technologies/VisualEffectGraph-Samples
+- name: Unity VFX Graph Samples / Unity Toon Shader
+  url: https://github.com/Unity-Technologies/com.unity.toonshader
+  date: '2026-12-06'
+  reason: 'Unity Companion License: only usable in Unity-based projects; omitted as engine-locked (commercial OK in Unity)'
+  evidence_url: https://github.com/Unity-Technologies/com.unity.toonshader
+- name: Unleash
+  url: https://github.com/Unleash/unleash
+  date: '2026-12-06'
+  reason: 'Judgement/duplicate: server LICENSE file is now AGPL-3.0; GrowthBook and Flagsmith (MIT/BSD) cover feature flags.'
+  evidence_url: https://github.com/Unleash/unleash
 - name: Unreal Assistant panel (Epic, UE 5.9)
   url: https://dev.epicgames.com/documentation/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine
   date: '2026-12-06'
   reason: 'Too new: documented for UE 5.9, which is still in preview (Nov 2026). Revisit when 5.9 ships; Unreal MCP (5.8)
     is already listed.'
   evidence_url: https://dev.epicgames.com/documentation/unreal-engine/run-external-ai-agents-in-the-unreal-assistant-panel-in-unreal-engine
+- name: Utility AI GDExtension
+  url: https://github.com/JarkkoPar/Utility_AI
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2025-02-25, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/JarkkoPar/Utility_AI
+- name: VCV Rack
+  url: https://github.com/VCVRack/Rack
+  date: '2026-12-06'
+  reason: Public repo last commit 2025-11-04 (>12 months); Cardinal (listed) bundles Rack modules and is maintained. Rack
+    Free is GPL-3.0; output would be fine.
+  evidence_url: https://github.com/VCVRack/Rack/blob/HEAD/LICENSE.md
+- name: VibeVoice (Microsoft)
+  url: https://github.com/microsoft/VibeVoice
+  date: '2026-12-06'
+  reason: 'Research-only: MIT licence, but README says ''This model is intended for research and development purposes only''
+    and advises against commercial use; VibeVoice-TTS code was removed after misuse.'
+  evidence_url: https://github.com/microsoft/VibeVoice/blob/HEAD/README.md
+- name: Vital (synth)
+  url: https://github.com/mtytel/vital
+  date: '2026-12-06'
+  reason: Source repo stale since 2022-04-20 and no recent binary release found; GPL-3.0 otherwise fine for output.
+  evidence_url: https://github.com/mtytel/vital
+- name: whisper.unity
+  url: https://github.com/Macoron/whisper.unity
+  date: '2026-12-06'
+  reason: No commit in 12 months (last 2025-04-17).
+  evidence_url: https://github.com/Macoron/whisper.unity
+- name: WilliamWAudio/wwise-mcp-server
+  url: https://github.com/WilliamWAudio/wwise-mcp-server
+  date: '2026-12-06'
+  reason: First commit 2026-09-17, 8 commits; borderline age and a third-party scan flagged a dependency integrity failure.
+  evidence_url: https://github.com/WilliamWAudio/wwise-mcp-server
+- name: willibrandon/pixel-mcp
+  url: https://github.com/willibrandon/pixel-mcp
+  date: '2026-12-06'
+  reason: Last commit 2025-10-18, borderline stale; other Aseprite MCPs more active.
+  evidence_url: https://github.com/willibrandon/pixel-mcp
+- name: Woovit
+  url: https://www.woovit.com/
+  date: '2026-12-06'
+  reason: 'dead: woovit.com redirects to linkmeister.com, which redirects to a personal website; service no longer operating.'
+  evidence_url: https://www.woovit.com/
 - name: xatlas
   url: https://github.com/jpcy/xatlas
   date: '2026-12-06'
   reason: 'Unmaintained: last commit 2022-07-26 (MIT, still widely embedded).'
   evidence_url: https://github.com/jpcy/xatlas
+- name: xNode
+  url: https://github.com/Siccity/xNode
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2024-08-26, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/Siccity/xNode
+- name: XR Interaction Toolkit Examples / AR Foundation Samples
+  url: https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples
+  date: '2026-12-06'
+  reason: 'Unity Companion License: usable only within Unity; packages'' docs included instead.'
+  evidence_url: https://github.com/Unity-Technologies/XR-Interaction-Toolkit-Examples
 - name: YouTube Audio Library
   url: https://studio.youtube.com/
   date: '2026-12-06'
   reason: 'Scope limited to videos: the help page offers music and SFX ''to use in your videos'' and grants no right to ship
     tracks inside a game.'
   evidence_url: https://support.google.com/youtube/answer/3376882
+- name: YuE / YuE2
+  url: https://github.com/multimodal-art-projection/YuE
+  date: '2026-12-06'
+  reason: 'Non-commercial for companies: repo now ships YuE2 with weights under ''CC BY-NC 4.0 with additional creator permission'';
+    companies must contact the authors for a commercial licence (individual creators may monetise outputs). Original YuE v1
+    HF weights were Apache-2.0 but are superseded.'
+  evidence_url: https://github.com/multimodal-art-projection/YuE/blob/HEAD/README.md
+- name: Yuka
+  url: https://github.com/Mugen87/yuka
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2023-01-16, more than 12 months before 2026-12-06 (checked via git clone).'
+  evidence_url: https://github.com/Mugen87/yuka
+- name: Zate/cc-godot
+  url: https://github.com/Zate/cc-godot
+  date: '2026-12-06'
+  reason: Stale (2025-11) and no licence.
+  evidence_url: https://github.com/Zate/cc-godot
+- name: ZzFXM
+  url: https://github.com/keithclark/ZzFXM
+  date: '2026-12-06'
+  reason: 'Stale: last commit 2021-01-30 (MIT). ZzFX itself is listed.'
+  evidence_url: https://github.com/keithclark/ZzFXM

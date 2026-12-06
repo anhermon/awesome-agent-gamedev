@@ -47,6 +47,21 @@
     because everything is text and the build is a single command.
 
 # --- Game design -----------------------------------------------------------
+- id: templates
+  group: Engines and frameworks
+  title: Starter templates and example games
+  intro: >-
+    Permissively licensed starter projects, jam templates, and complete open-source games to fork or study. Check that the art in an example game shares the code's licence before you reuse it.
+- id: xr
+  group: Engines and frameworks
+  title: VR, AR, and XR
+  intro: >-
+    Toolkits, runtimes, and interaction frameworks for virtual and augmented reality games.
+- id: planning
+  group: Game design
+  title: Planning, design documents, and prototyping
+  intro: >-
+    Turn an idea into a plan an agent can execute: design-document templates, task boards built for games, paper and digital prototyping, and scoping guides.
 - id: design-fundamentals
   group: Game design
   title: Design fundamentals
@@ -71,6 +86,11 @@
     References and editors for laying out spaces, encounters, and pacing.
 
 # --- Systems programming ---------------------------------------------------
+- id: gameplay-systems
+  group: Systems
+  title: Reusable gameplay systems and addons
+  intro: >-
+    Drop-in systems most games rebuild: state machines, inventories, quests, save and load, input remapping, cameras, dialogue runtimes, and modding support. Prefer these over writing your own when the licence fits.
 - id: physics
   group: Systems
   title: Physics
@@ -181,6 +201,11 @@
   intro: >-
     Text- and image-to-3D services and texture generators, with the plan
     that grants commercial rights.
+- id: genai-video
+  group: Generative AI
+  title: Video generation for trailers and cutscenes
+  intro: >-
+    Text- and image-to-video services and models for trailers, cutscenes, and store-page video. Check each platform's AI-content disclosure rules before you publish.
 - id: genai-models
   group: Generative AI
   title: Open models to self-host
@@ -261,9 +286,36 @@
   intro: >-
     Headless builds in CI, store uploads, and the platform documentation you
     need to release.
+- id: platforms
+  group: Build and ship
+  title: Platforms, porting, and storefronts
+  intro: >-
+    Console developer programmes, mobile and web publishing, storefront requirements, and porting tools.
 - id: production
   group: Build and ship
   title: Version control and production
   intro: >-
     Version control that copes with large binary assets, planning tools, and
     design-document templates.
+
+# --- Launch and growth -----------------------------------------------------
+- id: marketing
+  group: Launch and growth
+  title: Marketing, trailers, and store pages
+  intro: >-
+    Store-page and capsule guidance, trailer and screenshot tools, wishlist strategy, press kits, and paid user acquisition.
+- id: community
+  group: Launch and growth
+  title: Community, press, and influencers
+  intro: >-
+    Discord and community tooling, key distribution to streamers and press, and press contact resources.
+- id: monetization
+  group: Launch and growth
+  title: Monetization, ads, and in-app purchases
+  intro: >-
+    In-app purchase, subscription, ad mediation, and web-shop SDKs and services, with their revenue shares.
+- id: business
+  group: Launch and growth
+  title: Legal, ratings, funding, and business
+  intro: >-
+    Age ratings, privacy and platform compliance, contract and EULA templates, publishers, and grants and funding for game studios.
