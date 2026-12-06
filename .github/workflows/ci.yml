@@ -30,12 +30,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: lycheeverse/lychee-action@v2
+      - name: Check README links (blocking)
+        uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --verbose --no-progress --max-concurrency 8 --timeout 20
+            --verbose --no-progress --max-concurrency 8 --timeout 20 --max-retries 3
             --accept 200,204,206,301,302,307,308,403,429
-            README.md DECLINED.md
+            README.md
           fail: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Declined entries are often shut-down services or dead links by design
+      # (that is frequently why they were declined), so this check is advisory.
+      - name: Check DECLINED links (advisory)
+        uses: lycheeverse/lychee-action@v2
+        continue-on-error: true
+        with:
+          args: >-
+            --no-progress --max-concurrency 8 --timeout 20
+            --accept 200,204,206,301,302,307,308,403,404,429
+            DECLINED.md
+          fail: false
+          output: ./lychee/declined.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
