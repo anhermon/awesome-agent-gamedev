@@ -1668,7 +1668,9 @@
   last_commit: '2026-12-03'
   agent_notes: 'Fully headless-friendly: `godot --headless --export-release "<preset>" out/game.x86_64` and `godot --headless
     -s script.gd`; text-based .tscn/.gd files are easy for agents to edit and diff. No llms.txt found on docs.godotengine.org
-    (docs source is github.com/godotengine/godot-docs, CC-BY 3.0).'
+    (docs source is github.com/godotengine/godot-docs, CC-BY 3.0). For reproducible captures, use Movie Maker with a rendering display:
+    `godot --path . --write-movie playthrough.avi --fixed-fps 30 --quit-after 450`. Play a seeded input sequence through the normal
+    game scene and transcode the AVI with FFmpeg.'
 - name: Defold
   url: https://github.com/defold/defold
   section: engines
