@@ -322,6 +322,8 @@ on; this file is a starting point, not legal advice.
 - **SmartShape2D** (free, MIT) - [source](https://raw.githubusercontent.com/SirRamEsq/SmartShape2D/HEAD/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **An Approach to Holistic Level Design (Steve Lee, GDC 2017)** (free, Standard YouTube licence (free to view)) - [source](https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=CpOoTAVeEcU&format=json), read 2026-12-06: "An Approach to Holistic Level Design"
 - **Level Design Workshop: Designing Celeste (Maddy Thorson, GDC)** (free, Standard YouTube licence (free to view)) - [source](https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4RlpMhBKNr0&format=json), read 2026-12-06: "Level Design Workshop: Designing Celeste"
+- **Agentic PCG (tool-using LLM level design)** (free, MIT) - [source](https://raw.githubusercontent.com/JiangZehua/AgenticPCG/master/LICENSE), read 2026-12-09: "MIT License Copyright (c) 2026 Zehua Jiang"
+- **ldtk-mcp** (free, MIT) - [source](https://raw.githubusercontent.com/gazure/ldtk-mcp/HEAD/LICENSE), read 2026-12-09: "MIT License Copyright (c) 2026 Grant Azure"
 
 ## Reusable gameplay systems and addons
 
@@ -745,6 +747,7 @@ on; this file is a starting point, not legal advice.
 - **World Machine** (paid, Proprietary) - [source](https://www.world-machine.com/download.php), read 2026-12-06: "If you want to sell, use in a commercial product, or otherwise profit from a work containing World Machine output you will need to buy one of our full licenses."
 - **Gaea (QuadSpinner)** (paid, Proprietary EULA) - [source](https://quadspinner.com/PDF/Gaea2-2025-07.pdf), read 2026-12-06: "The Indie Edition of Software is restricted to individuals or entities whose annual gross revenue or capital does not exceed USD $100,000"
 - **World Creator** (paid, Proprietary EULA) - [source](https://www.bitethebytes.com/eula), read 2026-12-06: "You may use, publish, license and sell your Output, including in games, films, visualizations and other commercial projects, without an additional fee"
+- **LibreTerrain** (free, MIT OR Apache-2.0) - [source](https://gitlab.com/libreterrain/libreterrain/-/raw/main/LICENSE-MIT), read 2026-12-09: "MIT License Copyright (c) 2026 EllisonDigital and the LibreTerrain contributors"
 
 ## Image and sprite generation
 
@@ -1085,6 +1088,7 @@ on; this file is a starting point, not legal advice.
 - **Steamworks: Accessibility Features** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/accessibility_features), read 2026-12-06: "Accessibility features can be indicated by using the Accessibility Feature Wizard under the store page Basic Info tab."
 - **Apple Unity Plug-ins (Accessibility)** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/apple/unityplugins/HEAD/LICENSE.txt), read 2026-12-06: "Apache License Version 2.0"
 - **Prism** (free, MPL-2.0) - [source](https://raw.githubusercontent.com/ethindp/prism/HEAD/LICENSE), read 2026-12-06: "Mozilla Public License Version 2.0"
+- **godot-colorblindness** (free, MIT) - [source](https://raw.githubusercontent.com/paulloz/godot-colorblindness/HEAD/LICENSE), read 2026-12-09: "MIT License Copyright (c) 2018 - 2022 Paul Joannon"
 
 ## Testing and automation
 

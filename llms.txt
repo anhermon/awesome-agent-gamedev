@@ -315,6 +315,8 @@ Query locally: python3 scripts/query.py --help
 - [SmartShape2D](https://github.com/SirRamEsq/SmartShape2D) [free, plugin, MIT]: Godot 4 2D terrain tool that turns editable paths into textured, collidable terrain with edge materials per angle.
 - [An Approach to Holistic Level Design (Steve Lee, GDC 2017)](https://www.youtube.com/watch?v=CpOoTAVeEcU) [free, knowledge, Standard YouTube licence (free to view)]: Arkane (Dishonored 2) level designer on designing levels where gameplay, story and presentation reinforce each other.
 - [Level Design Workshop: Designing Celeste (Maddy Thorson, GDC)](https://www.youtube.com/watch?v=4RlpMhBKNr0) [free, knowledge, Standard YouTube licence (free to view)]: GDC level design workshop on how Celeste's screens and chapters were built around teaching, then twisting, a small set of mechanics.
+- [Agentic PCG (tool-using LLM level design)](https://github.com/JiangZehua/AgenticPCG) [free, tool, MIT]: LLM agent that edits and optimises tile-based game levels step by step through structured tool calls, with environment feedback, across Binary Maze, Zelda, Sokoban, Lode Runner and Super Mario Bros. Agent: The interactive TUI can use a ChatGPT or Claude subscription through the official provider CLI; scripted runs and sweeps need API-key providers.
+- [ldtk-mcp](https://github.com/gazure/ldtk-mcp) [free, mcp, MIT]: Rust MCP server that lets an agent read and edit LDtk project files directly, with tools for levels, IntGrid layers, tiles, entities and definitions, plus PNG level renders, validation, preview diffs and undo. Agent: Works on the .ldtk JSON, not the LDtk GUI; reload the project in LDtk after saving. Every mutating tool snapshots the project first.
 
 ## Systems
 
@@ -727,6 +729,7 @@ Query locally: python3 scripts/query.py --help
 - [World Machine](https://www.world-machine.com) [paid, tool, Proprietary]: Node-based procedural terrain generator exporting heightmaps and splat maps.
 - [Gaea (QuadSpinner)](https://quadspinner.com) [paid, tool, Proprietary EULA]: Node-based terrain design tool with erosion simulation and heightmap/mask export.
 - [World Creator](https://www.bitethebytes.com/products/world-creator) [paid, tool, Proprietary EULA]: GPU-based realtime terrain and landscape generator with erosion, biomes and texturing, exporting heightmaps, splatmaps and meshes to engines.
+- [LibreTerrain](https://gitlab.com/libreterrain/libreterrain) [free, tool, MIT OR Apache-2.0]: Free node-based terrain authoring application with noise, erosion, water, colour and vegetation graphs, a built-in MCP server for AI assistants, and import helpers for Unreal Engine, Blender and Godot. Agent: MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge without the editor. Upstream marks the Unreal import helper untested in Unreal, including its native editor bridge.
 
 ## Generative AI
 
@@ -1061,6 +1064,7 @@ Query locally: python3 scripts/query.py --help
 - [Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features) [free, standard, Steamworks documentation]: Steam documentation for declaring accessibility features (gameplay, audio, visual, input) that appear on your store page and in search filters.
 - [Apple Unity Plug-ins (Accessibility)](https://github.com/apple/unityplugins) [free, plugin, Apache-2.0]: Apple's Unity plug-ins including Apple.Accessibility for VoiceOver, Dynamic Type and reduce-motion support, plus Game Center and GameController.
 - [Prism](https://github.com/ethindp/prism) [free, library, MPL-2.0]: Cross-platform screen reader and text-to-speech abstraction (NVDA, JAWS, VoiceOver, Orca, SAPI and more) with C API and Python bindings, successor to SRAL. Agent: pip install prismatoid.
+- [godot-colorblindness](https://github.com/paulloz/godot-colorblindness) [free, plugin, MIT]: Godot plugin that adds a Colorblindness control under CanvasLayer to simulate protanopia, deuteranopia, tritanopia or achromatopsia on everything rendered beneath it.
 
 ## Testing and quality
 

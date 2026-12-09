@@ -4074,6 +4074,38 @@
     url: https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=4RlpMhBKNr0&format=json
     quote: 'Level Design Workshop: Designing Celeste'
     checked: '2026-12-06'
+- name: Agentic PCG (tool-using LLM level design)
+  url: https://github.com/JiangZehua/AgenticPCG
+  section: level-design
+  tier: free
+  kind: tool
+  description: LLM agent that edits and optimises tile-based game levels step by step through structured tool calls, with
+    environment feedback, across Binary Maze, Zelda, Sokoban, Lode Runner and Super Mario Bros.
+  license: MIT
+  commercial: 'MIT: commercial use permitted.'
+  evidence:
+    url: https://raw.githubusercontent.com/JiangZehua/AgenticPCG/master/LICENSE
+    quote: MIT License Copyright (c) 2026 Zehua Jiang
+    checked: '2026-12-09'
+  last_commit: '2026-07-11'
+  agent_notes: The interactive TUI can use a ChatGPT or Claude subscription through the official provider CLI; scripted
+    runs and sweeps need API-key providers.
+- name: ldtk-mcp
+  url: https://github.com/gazure/ldtk-mcp
+  section: level-design
+  tier: free
+  kind: mcp
+  description: Rust MCP server that lets an agent read and edit LDtk project files directly, with tools for levels, IntGrid
+    layers, tiles, entities and definitions, plus PNG level renders, validation, preview diffs and undo.
+  license: MIT
+  commercial: 'MIT: commercial use permitted.'
+  evidence:
+    url: https://raw.githubusercontent.com/gazure/ldtk-mcp/HEAD/LICENSE
+    quote: MIT License Copyright (c) 2026 Grant Azure
+    checked: '2026-12-09'
+  last_commit: '2026-10-30'
+  agent_notes: Works on the .ldtk JSON, not the LDtk GUI; reload the project in LDtk after saving. Every mutating tool
+    snapshots the project first.
 - name: GLoot (Godot inventory)
   url: https://github.com/peter-kish/gloot
   section: gameplay-systems
@@ -9422,6 +9454,22 @@
     quote: You may use, publish, license and sell your Output, including in games, films, visualizations and other commercial
       projects, without an additional fee
     checked: '2026-12-06'
+- name: LibreTerrain
+  url: https://gitlab.com/libreterrain/libreterrain
+  section: terrain
+  tier: free
+  kind: tool
+  description: Free node-based terrain authoring application with noise, erosion, water, colour and vegetation graphs, a
+    built-in MCP server for AI assistants, and import helpers for Unreal Engine, Blender and Godot.
+  license: MIT OR Apache-2.0
+  commercial: Dual-licensed MIT or Apache-2.0; outputs may be used commercially.
+  evidence:
+    url: https://gitlab.com/libreterrain/libreterrain/-/raw/main/LICENSE-MIT
+    quote: MIT License Copyright (c) 2026 EllisonDigital and the LibreTerrain contributors
+    checked: '2026-12-09'
+  last_commit: '2026-11-16'
+  agent_notes: MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge
+    without the editor. Upstream marks the Unreal import helper untested in Unreal, including its native editor bridge.
 - name: Leonardo.ai
   url: https://leonardo.ai
   section: genai-image
@@ -13713,6 +13761,20 @@
     checked: '2026-12-06'
   last_commit: '2026-12-06'
   agent_notes: pip install prismatoid.
+- name: godot-colorblindness
+  url: https://github.com/paulloz/godot-colorblindness
+  section: accessibility
+  tier: free
+  kind: plugin
+  description: Godot plugin that adds a Colorblindness control under CanvasLayer to simulate protanopia, deuteranopia,
+    tritanopia or achromatopsia on everything rendered beneath it.
+  license: MIT
+  commercial: 'MIT: commercial use permitted.'
+  evidence:
+    url: https://raw.githubusercontent.com/paulloz/godot-colorblindness/HEAD/LICENSE
+    quote: MIT License Copyright (c) 2018 - 2022 Paul Joannon
+    checked: '2026-12-09'
+  last_commit: '2026-05-12'
 - name: Playwright MCP
   url: https://github.com/microsoft/playwright-mcp
   section: testing
