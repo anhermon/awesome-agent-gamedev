@@ -794,7 +794,7 @@ on; this file is a starting point, not legal advice.
 - **Black Forest Labs FLUX API (FLUX.2 pro / flex / Kontext pro)** (paid, Proprietary API terms) - [source](https://help.bfl.ai/articles/4375863104-can-i-use-the-api-for-a-commercial-application), read 2026-12-06: "All images generated through the BFL API include full commercial usage rights."
 - **Stability AI Platform API** (paid, Proprietary ToS) - [source](https://stability.ai/2025-terms-of-service), read 2026-12-06: "we assign to you all of our right, title, and interest (if any) in the Outputs."
 - **Runware** (paid, Proprietary ToS (plus each model's licence)) - [source](https://runware.ai/terms), read 2026-12-06: "You may use the Services for lawful commercial purposes, including generating Outputs for commercial use"
-- **fal.ai** (paid, Proprietary ToS (plus each model's licence)) - [source](https://fal.ai/legal/terms-of-service), read 2026-12-09: "Company does not claim any intellectual property rights in any Output Content"
+- **fal.ai** (paid, Proprietary ToS (plus each model's licence)) - [source](https://fal.ai/legal/terms-of-service), read 2026-12-09. **re-read pending: earlier quote not in current terms; ownership of Output Content not stated.**
 - **Replicate** (paid, Proprietary ToS (plus each model's licence)) - [source](https://replicate.com/terms), read 2026-12-06: "including your use of Output for commercial purposes such as sale or publication"
 
 ## 3D model and texture generation

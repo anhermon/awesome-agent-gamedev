@@ -9967,8 +9967,9 @@
     rights in Output Content. Third-party model terms apply per model (e.g. FLUX dev / Hunyuan restrictions).
   evidence:
     url: https://fal.ai/legal/terms-of-service
-    quote: Company does not claim any intellectual property rights in any Output Content
+    quote: ''
     checked: '2026-12-09'
+    status: 're-read pending: earlier quote not in current terms; ownership of Output Content not stated'
   agent_notes: 'Python/JS clients (fal-client), REST queue API; MCP server available. Check: the earlier quote "Company
     does not claim any intellectual property rights in any Output Content" is not in the current terms, which only
     disclaim a warranty that Output Content does not "entitle Company to any intellectual property rights".'
