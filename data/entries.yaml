@@ -381,7 +381,7 @@
   commercial: 'Remote server available on all plans; heavier use needs a Full/Dev seat on a paid plan (View/Collab seats:
     20 calls/month).'
   evidence:
-    url: https://help.figma.com/hc/en-us/articles/32132100833559-Guide-to-the-Figma-MCP-server
+    url: https://help.figma.com/hc/en-us/articles/32132100833559-Get-started-with-the-Figma-MCP-server
     quote: Starter plans and View or Collab seats include up to 20 tool calls per month.
     checked: '2026-12-06'
   agent_notes: Remote Streamable HTTP at https://mcp.figma.com/mcp (OAuth); desktop server needs paid Dev/Full seat. Evidence
@@ -2887,7 +2887,7 @@
   license: Meta Platform Technologies SDK License (royalty-free)
   commercial: Royalty-free to develop and distribute, but only for Meta-approved hardware.
   evidence:
-    url: https://developers.meta.com/horizon/licenses/oculussdk/
+    url: https://developers.meta.com/vr/licenses/oculussdk/
     quote: solely to develop, test, and/or distribute your Application
     checked: '2026-12-06'
 - name: XR Interaction Toolkit
@@ -4872,7 +4872,7 @@
   license: All rights reserved (free to read)
   commercial: Reference reading only; the techniques are freely implementable, no code is licensed for copying.
   evidence:
-    url: https://github.com/gafferongames/gafferongames/blob/master/content/post/fix_your_timestep.md
+    url: https://github.com/mas-bandwidth/gafferongames/blob/main/content/post/fix_your_timestep.md
     quote: The simplest way to step forward is with fixed delta time, like 1/60th of a second
     checked: '2026-12-06'
   last_commit: '2026-08-25'
@@ -5605,7 +5605,7 @@
   license: Apache-2.0
   commercial: Apache-2.0.
   evidence:
-    url: https://github.com/redblobgames/mapgen4/blob/master/LICENSE
+    url: https://github.com/redblobgames/mapgen4/blob/main/LICENSE
     quote: Apache License Version 2.0, January 2004
     checked: '2026-12-06'
   last_commit: '2026-03-29'
@@ -8655,7 +8655,7 @@
   license: zlib (source); prebuilt binaries paid ($19)
   commercial: zlib source (any purpose incl. commercial); prebuilt binaries US$19 (Gumroad/itch/Polar) with free updates.
   evidence:
-    url: https://github.com/armory3d/armortools/blob/main/license.md
+    url: https://github.com/armory3d/armory/blob/main/license.md
     quote: Permission is granted to anyone to use this software for any purpose, including commercial applications
     checked: '2026-12-06'
   last_commit: '2026-12-03'
@@ -8850,7 +8850,7 @@
   commercial: Royalty-free for personal, commercial and non-profit projects incl. games; raw character/animation files may
     not be redistributed (no asset packs, no free distribution of raw files).
   evidence:
-    url: https://community.adobe.com/t5/mixamo-discussions/mixamo-faq-licensing-royalties-ownership-eula-and-tos/td-p/13234775
+    url: https://community.adobe.com/questions-696/mixamo-faq-licensing-royalties-ownership-eula-and-tos-589400
     quote: Any type of free distribution of character or animation raw files
     checked: '2026-12-06'
   agent_notes: No public API; web download only.
@@ -8880,7 +8880,7 @@
   commercial: 'Filter: Downloadable + licence = CC0 or CC Attribution (BY-SA only if you accept share-alike). Never use NC,
     ND or Editorial models. CC BY needs credit. The licence shown when you download is the one that applies.'
   evidence:
-    url: https://help.sketchfab.com/en/articles/16152217
+    url: https://help.sketchfab.com/en/articles/16152217-downloading-3d-models
     quote: Each downloadable model is offered under either a Standard License or a Creative Commons license.
     checked: '2026-12-06'
   agent_notes: 'Scriptable: Data API GET https://api.sketchfab.com/v3/search?type=models&downloadable=true&license=cc0 (or
@@ -8898,7 +8898,7 @@
   commercial: Every asset is commercially usable; Royalty Free assets may be used without credit but not resold as assets
     (incl. in asset packs or marketplace levels), while a shipped game is fine. Full Plan subscription unlocks the whole database.
   evidence:
-    url: https://www.blenderkit.com/docs/licenses/
+    url: https://www.blendkit.com/docs/licenses/
     quote: Everything you download is available for commercial use.
     checked: '2026-12-06'
   agent_notes: Blender add-on drives search/download, so a Blender-headless agent can pull assets; filter CC0 for zero-friction
@@ -8961,7 +8961,7 @@
   license: Poliigon Asset Use License
   commercial: Free assets usable commercially; not allowed where users can extract them, or in mods/maps.
   evidence:
-    url: https://help.poliigon.com/en/articles/8749749-asset-use-license
+    url: https://help.poliigon.com/en/articles/8749749-asset-use-licensing
     quote: This license lets anyone use our free assets on personal or commercial projects.
     checked: '2026-12-06'
 - name: 0 A.D. art and audio
@@ -9589,13 +9589,16 @@
   kind: service
   description: Hosted image and video generator with game-asset models, fine-tuning, a canvas editor and a REST API.
   license: Proprietary ToS
-  commercial: Free plan outputs may be used commercially, but they are public and Leonardo owns them. Paid plans make outputs
-    private and give you full ownership; use paid for assets you need to own.
+  commercial: Generations can be used commercially on every plan, including Free. Leonardo.Ai owns Free Generations and
+    gives you a perpetual, royalty-free licence that includes commercial use; you own Paid Generations. Private or public
+    is separate from ownership, and anyone, Free users included, can generate privately (Private Mode is on by default).
   evidence:
-    url: https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage
-    quote: Leonardo.Ai allows you to use the website for both personal and commercial purposes
-    checked: '2026-12-06'
-  agent_notes: REST API, so agents can batch-generate. Use a paid plan if you need ownership or private generations.
+    url: https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership
+    quote: As between you and Leonardo.Ai, Leonardo.Ai owns Free Generations. You get a perpetual, worldwide, royalty-free
+      licence to use, reproduce, modify and distribute them for any lawful purpose, including commercial purposes.
+    checked: '2026-12-09'
+  agent_notes: REST API, so agents can batch-generate. Use a paid plan if you need to own the outputs. Privacy does not
+    need a paid plan; Private Mode is available to Free users and is on by default at the start of each session.
 - name: Ludo.ai
   url: https://ludo.ai
   section: genai-image
@@ -9607,7 +9610,7 @@
   commercial: Ludo's FAQ and comparison page say you own your generated assets and may use them commercially on every plan,
     including the free trial. On the free plan, sprite-sheet downloads are watermarked.
   evidence:
-    url: https://ludo.ai/faq
+    url: https://ludo.ai/docs
     quote: You own the assets you generate with Ludo and can use them however you like, commercial games included
     checked: '2026-12-06'
   agent_notes: Useful in pre-production for game-design research and market comparisons.
@@ -9800,7 +9803,7 @@
   commercial: 'Outputs belong to the customer for personal and commercial use, including shipping them in a game. Exceptions:
     near-duplicate outputs, and you may not train competing models. The terms of the model you pick also apply.'
   evidence:
-    url: https://help.layer.ai/en/articles/11057280-commercial-use
+    url: https://help.layer.ai/articles/3357964685-commercial-use-and-ownership
     quote: what you generate in Layer belongs to you as the customer, for personal and commercial use
     checked: '2026-12-06'
 - name: Recraft
@@ -9842,7 +9845,7 @@
   commercial: Google claims no ownership of generated content but may generate similar content for others. On the paid tier
     your data is not used to improve Google's models; the free tier has different data terms.
   evidence:
-    url: https://ai.google.dev/gemini-api/terms
+    url: https://aistudio.google.com/docs/terms
     quote: Some of our Services allow you to generate original content. Google won't claim ownership over that content.
     checked: '2026-12-06'
   agent_notes: Scriptable API. Outputs carry a SynthID watermark.
@@ -9871,7 +9874,7 @@
   commercial: Commercial rights start at 10x Dev (USD 30/mo); Free and Indie Dev (USD 15) do not include them; code download/Windows
     export from Pro (USD 50).
   evidence:
-    url: https://rosebud.ai/blog/pricing-subscription-faqs
+    url: https://rosebud.ai/pricing#faq
     quote: 10x Dev and higher plans include full commercial rights, so you can sell your games and assets and publish them
       on any platform
     checked: '2026-12-06'
@@ -9948,7 +9951,7 @@
   commercial: Pay-per-use; you own outputs and may use them commercially, but open/community models follow their own licence
     (check per model).
   evidence:
-    url: https://runware.ai/legal/terms
+    url: https://runware.ai/terms
     quote: You may use the Services for lawful commercial purposes, including generating Outputs for commercial use
     checked: '2026-12-06'
   agent_notes: REST/WebSocket API, Python and JS SDKs; filter to commercially licensed models.
@@ -9960,13 +9963,16 @@
   description: Serverless generative media API hosting 600+ image, video, 3D and audio models (FLUX, Veo, Kling, Hunyuan,
     TRELLIS etc.) with queue, webhooks and LoRA training.
   license: Proprietary ToS (plus each model's licence)
-  commercial: Pay-per-use; fal claims no IP in outputs, but third-party model terms apply per model (e.g. FLUX dev / Hunyuan
-    restrictions).
+  commercial: Pay-per-use; check who owns outputs, because fal's current terms of service do not say whether fal claims
+    rights in Output Content. Third-party model terms apply per model (e.g. FLUX dev / Hunyuan restrictions).
   evidence:
-    url: https://fal.ai/terms
-    quote: Company does not claim any intellectual property rights in any Output Content
-    checked: '2026-12-06'
-  agent_notes: Python/JS clients (fal-client), REST queue API; MCP server available.
+    url: https://fal.ai/legal/terms-of-service
+    quote: ''
+    checked: '2026-12-09'
+    status: 're-read pending: earlier quote not in current terms; ownership of Output Content not stated'
+  agent_notes: 'Python/JS clients (fal-client), REST queue API; MCP server available. Check: the earlier quote "Company
+    does not claim any intellectual property rights in any Output Content" is not in the current terms, which only
+    disclaim a warranty that Output Content does not "entitle Company to any intellectual property rights".'
 - name: Replicate
   url: https://replicate.com
   section: genai-image
@@ -9992,7 +9998,7 @@
   commercial: Free-plan models are CC BY 4.0, so commercial use is allowed with attribution (credit 'Model created with Meshy
     – CC BY 4.0'). Paid plans give you ownership with no attribution. Free downloads are limited (Meshy 6 Lite only).
   evidence:
-    url: https://help.meshy.ai/en/articles/9992001-can-i-use-my-generated-assets-for-commercial-projects
+    url: https://help.meshy.ai/en/articles/9992001-can-i-use-meshy-assets-commercially-license-copyright-explained
     quote: Model created with Meshy – CC BY 4.0 License
     checked: '2026-12-06'
   agent_notes: 'Official MCP server, MIT: github.com/meshy-dev/meshy-mcp-server (last commit 2026-12-03). Also has REST API
@@ -10251,9 +10257,9 @@
   commercial: 'No free commercial use: only output produced during an active paid subscription (from Plus, $30/mo) or paid
     API use may be used commercially.'
   evidence:
-    url: https://lumalabs.ai/legal/tos
+    url: https://lumalabs.ai/legal/terms-of-service
     quote: it can only use the Outputs for commercial purposes if the Outputs were produced during an active Subscription
-      Term.
+      Term
     checked: '2026-12-06'
   agent_notes: Luma API with Python/JS SDKs.
 - name: Kling AI
@@ -10619,7 +10625,7 @@
   license: Gemma Terms of Use
   commercial: Gemma Terms allow commercial use subject to the Prohibited Use Policy; Google claims no rights in outputs.
   evidence:
-    url: https://ai.google.dev/gemma/terms
+    url: https://gemma.ai/resources/terms/
     quote: Google claims no rights in Outputs you generate using Gemma.
     checked: '2026-12-06'
   agent_notes: sentence-transformers; Ollama.
@@ -11218,7 +11224,7 @@
   commercial: Commercial use allowed up to 100,000 annual active users; above that an expanded licence is needed. 'Built with
     Higgs Materials' attribution required.
   evidence:
-    url: https://huggingface.co/bosonai/higgs-audio-v2-generation-3B-base/blob/main/LICENSE
+    url: https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE
     quote: greater than 100,000 annual active users in the preceding calendar year, you must request an expanded license from
       Boson AI
     checked: '2026-12-06'
@@ -11266,7 +11272,7 @@
   license: MIT (code and weights; v1 is Apache-2.0)
   commercial: MIT code and weights for 1.5 (v1 3.5B is Apache-2.0); commercial use allowed.
   evidence:
-    url: https://huggingface.co/ACE-Step/Ace-Step1.5
+    url: https://huggingface.co/ACE-Music/Ace-Step1.5
     quote: 'license: mit'
     checked: '2026-12-06'
   last_commit: '2026-08-29'
@@ -11584,7 +11590,7 @@
   license: Proprietary ToS
   commercial: Custom pricing, no free plan; every voice is cleared for commercial use.
   evidence:
-    url: https://www.wellsaid.io/pricing
+    url: https://www.wellsaid.io/ai-voice-pricing
     quote: Every WellSaid voice is cleared for commercial use, with a license record on each file
     checked: '2026-12-06'
   agent_notes: REST API.
@@ -12106,7 +12112,7 @@
   license: Gemma Terms of Use
   commercial: Gemma Terms allow commercial use subject to the Prohibited Use Policy; Google claims no rights in outputs.
   evidence:
-    url: https://ai.google.dev/gemma/terms
+    url: https://gemma.ai/resources/terms/
     quote: Google claims no rights in Outputs you generate using Gemma.
     checked: '2026-12-06'
   agent_notes: transformers.
@@ -12121,7 +12127,7 @@
   commercial: Usage-based billing. Inworld's pricing says its On-Demand tier includes a commercial licence (plus some free
     TTS minutes). You may not use outputs to train competing AI.
   evidence:
-    url: https://inworld.ai/founder-pricing
+    url: https://inworld.ai/pricing
     quote: commercial license
     checked: '2026-12-06'
   agent_notes: Since 2025 Inworld has been API-first infrastructure, not a turnkey NPC brain.
@@ -15618,7 +15624,7 @@
   commercial: Since 2026-03-01 cloud seats are unlimited and free; first 25 GB storage and 100 GB egress per org per month
     free, then pay-as-you-go (US$0.14/GB/month). On-prem is per-seat.
   evidence:
-    url: https://support.unity.com/hc/en-us/articles/34748492914964-Understanding-Unity-DevOps-charges
+    url: https://support.unity.com/hc/en-us/articles/34748492914964-Understanding-of-New-Unity-DevOps-Pricing-starting-from-Mar-1-2026
     quote: 'Unlimited Seats: No more per-seat charges for cloud-hosted Unity Version Control. Increased Free Tiers: 5 times
       more free storage (25 GB)'
     checked: '2026-12-06'
@@ -16207,7 +16213,7 @@
   license: MIT (SDK); Singular service is paid
   commercial: SDK is MIT; the attribution service requires a Singular account.
   evidence:
-    url: https://github.com/singular-labs/Singular-Unity-SDK/blob/master/LICENSE.md
+    url: https://github.com/singular-labs/Singular-Unity-SDK/blob/main/LICENSE.md
     quote: MIT License Copyright (c) 2025 Singular Permission is hereby granted, free of charge
     checked: '2026-12-06'
   last_commit: '2026-11-25'
@@ -16388,7 +16394,7 @@
   license: Proprietary SaaS
   commercial: Starter plan free, Plus £12.49/mo; flat 5% transaction fee on all plans; Tebex acts as Merchant of Record.
   evidence:
-    url: https://www.tebex.io/pricing
+    url: https://www.tebex.io/server
     quote: Tebex becomes the Merchant of Record for every transaction on your server.
     checked: '2026-12-06'
   agent_notes: Headless API exists for custom storefronts; check platform rules (Apple/Google/Steam) before linking out from

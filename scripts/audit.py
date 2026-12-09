@@ -19,8 +19,12 @@ timeout, so a server that holds a connection open or trickles bytes cannot
 stall the run.
 
 The evidence URL of each entry is checked too (when it differs from the entry
-URL), because quoted terms live there; a dead or redirected evidence URL is
-"fix" or "check", never "remove".
+URL), because quoted terms live there. Evidence-URL findings use the
+"evidence" severity and are listed in their own section, so they never make
+the audit actionable on their own. A redirect that changes only "www.", a
+trailing slash, upgrades http to https, or adds or removes a leading locale
+segment (for example /en-us/) points at the same page and is not reported.
+An https to http downgrade or a switch to a different locale is reported.
 
 Entries are checked in parallel by a thread pool (--jobs, default 8). The
 report is sorted by severity, entry name and URL, so it does not depend on
@@ -35,9 +39,11 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import sys
 import threading
+import urllib.parse
 import time
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
@@ -144,8 +150,64 @@ def github(owner: str, repo: str):
         return None, None
 
 
-SEVERITY_ORDER = ["remove", "fix", "recheck", "check", "watch", "note"]
+SEVERITY_ORDER = ["remove", "fix", "recheck", "check", "watch", "note", "evidence"]
 ACTIONABLE = ("remove", "fix", "recheck")
+
+
+# ISO 639-1 language codes, used to recognise a leading locale path segment
+# such as /en/, /de/ or /pt-br/. Two-letter sections that are not languages
+# (pc, ui, xr, js, vr, ...) are therefore never treated as locales.
+ISO_639_1 = frozenset("""
+aa ab ae af ak am an ar as av ay az ba be bg bh bi bm bn bo br bs ca ce ch co cr cs cu cv cy
+da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu
+hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb
+lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om
+or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg si sk sl sm sn so sq sr ss st su sv sw
+ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu
+""".split())
+LOCALE_SEGMENT = re.compile(r"^([a-z]{2})(?:-[a-z]{2})?$")
+
+
+def split_page(url: str) -> tuple[str, str, str, str | None]:
+    """(scheme, host without www, path, leading locale or None).
+
+    The path has the trailing slash removed and keeps the query. A leading
+    segment counts as a locale only when its language part is an ISO 639-1
+    code.
+    """
+    parts = urllib.parse.urlsplit(url)
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    segments = [seg for seg in parts.path.split("/") if seg]
+    locale = None
+    if segments:
+        match = LOCALE_SEGMENT.match(segments[0].lower())
+        if match and match.group(1) in ISO_639_1:
+            locale = segments.pop(0).lower()
+    path = "/".join(segments)
+    if parts.query:
+        path += "?" + parts.query
+    return parts.scheme.lower(), host, path, locale
+
+
+def same_page(url: str, target: str) -> bool:
+    """True when target differs from url only cosmetically.
+
+    Cosmetic means: http upgraded to https, "www." added or removed, a
+    trailing slash added or removed, or a leading locale prefix added or
+    removed. An https to http downgrade, a switch to a different locale
+    (/en/pricing to /de/pricing) and any host, path or query change are not
+    cosmetic.
+    """
+    scheme, host, path, locale = split_page(url)
+    t_scheme, t_host, t_path, t_locale = split_page(target)
+    if scheme == "https" and t_scheme == "http":
+        return False
+    if (host, path) != (t_host, t_path):
+        return False
+    # Compare the language part only, so /en-us/ and /en/ are the same locale.
+    return locale is None or t_locale is None or locale[:2] == t_locale[:2]
 
 
 def is_frozen_knowledge(e) -> bool:
@@ -194,11 +256,13 @@ def check(e) -> list[tuple[str, str]]:
     if ev_url and norm_url(ev_url) != norm_url(e["url"]):
         status, location = http_status(ev_url)
         if status in (404, 410):
-            findings.append(("fix", f"evidence URL {ev_url} returns HTTP {status}"))
+            findings.append(("evidence", f"evidence URL {ev_url} returns HTTP {status}"))
         elif status in REDIRECTS:
-            findings.append(("fix", f"evidence URL {ev_url}: HTTP {status} redirect to {location}"))
+            target = urllib.parse.urljoin(ev_url, location) if location else None
+            if not (target and same_page(ev_url, target)):
+                findings.append(("evidence", f"evidence URL {ev_url}: HTTP {status} redirect to {location}"))
         elif status is None or status >= 500:
-            findings.append(("check", f"evidence URL {ev_url}: HTTP {status or 'no response'}"))
+            findings.append(("evidence", f"evidence URL {ev_url}: HTTP {status or 'no response'}"))
     checked = dt.date.fromisoformat(str(e["evidence"]["checked"]))
     if (TODAY - checked).days > EVIDENCE_MAX_AGE_DAYS:
         findings.append(("recheck", f"commercial-use evidence read {checked}; re-read the terms"))
@@ -240,12 +304,23 @@ def main(argv) -> int:
     rows.sort(key=lambda r: (order.index(r[0]), r[1].lower(), r[2].lower()))
     print(f"# Entry audit {TODAY}\n")
     print(f"Checked {len(entries)} entries.\n")
-    if rows:
+    main_rows = [r for r in rows if r[0] != "evidence"]
+    evidence_rows = [r for r in rows if r[0] == "evidence"]
+    if main_rows:
         print("| Action | Entry | Finding |\n| --- | --- | --- |")
-        for severity, name, url, msg in rows:
+        for severity, name, url, msg in main_rows:
             print(f"| {severity} | [{name}]({url}) | {msg} |")
     else:
         print("Nothing to act on.")
+    if evidence_rows:
+        print("\n## Evidence URLs (not actionable)\n")
+        print("Dead or moved evidence (licence or pricing) pages. Redirects that change only "
+              "`www.` or a trailing slash, upgrade http to https, or add or remove a leading locale "
+              "segment are not listed. "
+              "These rows never make the audit actionable on their own.\n")
+        print("| Entry | Finding |\n| --- | --- |")
+        for _, name, url, msg in evidence_rows:
+            print(f"| [{name}]({url}) | {msg} |")
     actionable = any(r[0] in ACTIONABLE for r in rows)
     if status_file:
         with open(status_file, "w") as fh:

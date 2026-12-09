@@ -5,5 +5,5 @@
 ^https://www\.ftc\.gov/
 # www.roguebasin.com reliably times out from GitHub runners (lychee TIMEOUT after
 # 3 retries, 2026-12-09) while the site is live. scripts/audit.py still checks it
-# weekly, so a real outage is caught there.
+# weekly and lists it as `check` (not actionable).
 ^https://www\.roguebasin\.com/

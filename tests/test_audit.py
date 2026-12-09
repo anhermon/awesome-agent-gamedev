@@ -77,7 +77,8 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
                      "Nothing frozen", "not—frozen", "Frozen? No.", "Not refrozen", "never refrozen",
                      "non-refrozen", "Refrozen? No.",
                      "not so very frozen", "It is not so much frozen as dormant", "not so much a frozen repo",
-                     "It is not really, truly frozen", "isn't really, truly frozen"):
+                     "It is not really, truly frozen", "isn't really, truly frozen",
+                     "not truly, really, completely frozen", "not so, truly frozen"):
             with self.subTest(note=note):
                 self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
 
@@ -137,14 +138,60 @@ class HttpAuditTest(unittest.TestCase):
             audit.parse_args(["--help"])
         self.assertEqual(cm.exception.code, 0)
 
-    def test_evidence_url_redirect_is_fix(self):
-        entry = {**copy.deepcopy(WEB), "evidence": {"url": "https://example.com/pricing", "quote": "q",
+    def test_evidence_url_move_is_non_actionable_evidence(self):
+        entry = {**copy.deepcopy(WEB), "evidence": {"url": "https://example.com/terms", "quote": "q",
                                                      "checked": "2026-12-06"}}
         with mock.patch.object(audit, "http_status",
-                               side_effect=lambda u: (301, "https://example.com/pricing/")
-                               if u.endswith("/pricing") else (200, None)):
-            self.assertEqual(audit.check(entry),
-                             [("fix", "evidence URL https://example.com/pricing: HTTP 301 redirect to https://example.com/pricing/")])
+                               side_effect=lambda u: (308, "/legal/terms-of-service")
+                               if u.endswith("/terms") else (200, None)):
+            found = audit.check(entry)
+        self.assertEqual(found, [("evidence",
+                                  "evidence URL https://example.com/terms: HTTP 308 redirect to /legal/terms-of-service")])
+        self.assertNotIn("evidence", audit.ACTIONABLE)
+
+    def test_cosmetic_evidence_redirects_are_not_reported(self):
+        cases = [("https://example.com/pricing", "/pricing/"),
+                 ("https://example.com/pricing", "https://www.example.com/pricing"),
+                 ("https://www.example.com/pricing/", "https://example.com/pricing"),
+                 ("http://example.com/terms", "https://example.com/terms"),
+                 ("https://unity.com/en/pages/license-compliance", "/pages/license-compliance"),
+                 ("https://plask.ai/", "/en-US")]
+        for src, loc in cases:
+            with self.subTest(src=src, loc=loc):
+                entry = {**copy.deepcopy(WEB), "evidence": {"url": src, "quote": "q", "checked": "2026-12-06"}}
+                with mock.patch.object(audit, "http_status",
+                                       side_effect=lambda u, src=src, loc=loc: (301, loc) if u == src else (200, None)):
+                    self.assertEqual(audit.check(entry), [])
+
+    def test_real_evidence_moves_are_not_cosmetic(self):
+        for src, target in [("https://www.blenderkit.com/docs/licenses/", "https://www.blendkit.com/docs/licenses/"),
+                            ("https://github.com/redblobgames/mapgen4/blob/master/LICENSE",
+                             "https://github.com/redblobgames/mapgen4/blob/main/LICENSE"),
+                            ("https://developers.meta.com/horizon/licenses/oculussdk/",
+                             "https://developers.meta.com/vr/licenses/oculussdk/")]:
+            with self.subTest(src=src):
+                self.assertFalse(audit.same_page(src, target))
+
+    def test_locale_switch_and_downgrade_are_not_cosmetic(self):
+        # Review follow-ups: a different language, a two-letter section that is
+        # not a language, and an https to http downgrade must still be reported.
+        for src, target in [("https://example.com/en/pricing", "https://example.com/de/pricing"),
+                            ("https://example.com/en-us/terms", "https://example.com/ja-jp/terms"),
+                            ("https://example.com/pc/pricing", "https://example.com/pricing"),
+                            ("https://example.com/ui/docs", "https://example.com/docs"),
+                            ("https://example.com/xr/docs", "https://example.com/docs"),
+                            ("https://example.com/js/lib", "https://example.com/lib"),
+                            ("https://example.com/pricing", "http://example.com/pricing")]:
+            with self.subTest(src=src, target=target):
+                self.assertFalse(audit.same_page(src, target))
+
+    def test_added_or_removed_locale_is_cosmetic(self):
+        for src, target in [("https://example.com/pricing", "https://example.com/en/pricing"),
+                            ("https://example.com/en-US/", "https://example.com/"),
+                            ("https://example.com/en-us/terms", "https://example.com/en/terms"),
+                            ("http://example.com/terms", "https://example.com/terms")]:
+            with self.subTest(src=src, target=target):
+                self.assertTrue(audit.same_page(src, target))
 
     def test_jobs_must_be_positive(self):
         with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
