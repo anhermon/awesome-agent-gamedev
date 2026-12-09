@@ -7563,7 +7563,7 @@
   },
   {
    "name": "Unity Gaming Services",
-   "url": "https://docs.unity.com/services/pricing-and-billing",
+   "url": "https://docs.unity.com/en-us/services/pricing-and-billing",
    "section": "backend",
    "tier": "free",
    "kind": "service",
@@ -7571,7 +7571,7 @@
    "license": "Proprietary SaaS",
    "commercial": "Free tier per service, then pay-as-you-go; exceeding a free limit without billing details blocks services.",
    "evidence": {
-    "url": "https://docs.unity.com/services/pricing-and-billing",
+    "url": "https://docs.unity.com/en-us/services/pricing-and-billing",
     "quote": "Unity Gaming Services follow a pay-as-you-go pricing model. This means you only pay for services beyond the free tier limits.",
     "checked": "2026-12-06"
    },
@@ -18664,7 +18664,7 @@
   },
   {
    "name": "Steam Deck Compatibility Review (docs)",
-   "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+   "url": "https://partner.steamgames.com/doc/steamhardware/compat",
    "section": "ci-distribution",
    "tier": "free",
    "kind": "knowledge",
@@ -18672,7 +18672,7 @@
    "license": "Steamworks documentation",
    "commercial": "Informational; review is requested from the Steamworks app landing page.",
    "evidence": {
-    "url": "https://partner.steamgames.com/doc/steamdeck/compat",
+    "url": "https://partner.steamgames.com/doc/steamhardware/compat",
     "quote": "Valve will review your game on Steam Deck and Steam Machine, checking it against a specific set of criteria.",
     "checked": "2026-12-06"
    },
@@ -19339,7 +19339,7 @@
   },
   {
    "name": "Steam Deck recommendations",
-   "url": "https://partner.steamgames.com/doc/steamdeck/recommendations",
+   "url": "https://partner.steamgames.com/doc/steamhardware/recommendations",
    "section": "platforms",
    "tier": "free",
    "kind": "knowledge",
@@ -19347,16 +19347,16 @@
    "license": "Steamworks documentation",
    "commercial": "Free guidance for Steam partners.",
    "evidence": {
-    "url": "https://partner.steamgames.com/doc/steamdeck/recommendations",
-    "quote": "All recommendations here are targeted at meeting customer expectations around input and display, performance",
-    "checked": "2026-12-06"
+    "url": "https://partner.steamgames.com/doc/steamhardware/recommendations",
+    "quote": "All recommendations here are targeted at meeting customer expectations around input and display, improving performance",
+    "checked": "2026-12-09"
    },
    "group": "Build and ship",
    "section_title": "Platforms, porting, and storefronts"
   },
   {
    "name": "Proton for developers",
-   "url": "https://partner.steamgames.com/doc/steamdeck/proton",
+   "url": "https://partner.steamgames.com/doc/steamhardware/proton",
    "section": "platforms",
    "tier": "free",
    "kind": "knowledge",
@@ -19364,9 +19364,9 @@
    "license": "Steamworks documentation",
    "commercial": "Free guidance for Steam partners.",
    "evidence": {
-    "url": "https://partner.steamgames.com/doc/steamdeck/proton",
-    "quote": "To test your game's Proton compatibility, you will need a Linux environment.",
-    "checked": "2026-12-06"
+    "url": "https://partner.steamgames.com/doc/steamhardware/proton",
+    "quote": "To test your game’s Proton compatibility, you will need a Linux environment.",
+    "checked": "2026-12-09"
    },
    "group": "Build and ship",
    "section_title": "Platforms, porting, and storefronts"
@@ -19544,7 +19544,7 @@
   },
   {
    "name": "W4 Games console services",
-   "url": "https://w4games.com/consoles",
+   "url": "https://www.w4games.com/consoles",
    "section": "platforms",
    "tier": "paid",
    "kind": "service",
@@ -19552,7 +19552,7 @@
    "license": "Commercial service contract",
    "commercial": "Paid engineering services; standalone console licences discontinued.",
    "evidence": {
-    "url": "https://w4games.com/consoles",
+    "url": "https://www.w4games.com/consoles",
     "quote": "no longer offers standalone W4 Consoles licenses or subscriptions",
     "checked": "2026-12-06"
    },

@@ -6066,7 +6066,7 @@
   last_commit: '2026-12-04'
   agent_notes: Unity SDK github.com/GameAnalytics/GA-SDK-UNITY is MIT (last commit 2026-12-04). Publishes https://www.gameanalytics.com/llms.txt.
 - name: Unity Gaming Services
-  url: https://docs.unity.com/services/pricing-and-billing
+  url: https://docs.unity.com/en-us/services/pricing-and-billing
   section: backend
   tier: free
   kind: service
@@ -6074,7 +6074,7 @@
   license: Proprietary SaaS
   commercial: Free tier per service, then pay-as-you-go; exceeding a free limit without billing details blocks services.
   evidence:
-    url: https://docs.unity.com/services/pricing-and-billing
+    url: https://docs.unity.com/en-us/services/pricing-and-billing
     quote: Unity Gaming Services follow a pay-as-you-go pricing model. This means you only pay for services beyond the free
       tier limits.
     checked: '2026-12-06'
@@ -14695,7 +14695,7 @@
   last_commit: '2026-12-05'
   agent_notes: '`butler push build/ user/game:linux --userversion 1.2.3` with BUTLER_API_KEY env var — ideal for agents/CI.'
 - name: Steam Deck Compatibility Review (docs)
-  url: https://partner.steamgames.com/doc/steamdeck/compat
+  url: https://partner.steamgames.com/doc/steamhardware/compat
   section: ci-distribution
   tier: free
   kind: knowledge
@@ -14703,7 +14703,7 @@
   license: Steamworks documentation
   commercial: Informational; review is requested from the Steamworks app landing page.
   evidence:
-    url: https://partner.steamgames.com/doc/steamdeck/compat
+    url: https://partner.steamgames.com/doc/steamhardware/compat
     quote: Valve will review your game on Steam Deck and Steam Machine, checking it against a specific set of criteria.
     checked: '2026-12-06'
   agent_notes: Checklist items (default controller config, legible text at 1280x800, no launcher) are good acceptance criteria
@@ -15224,7 +15224,7 @@
     quote: The Steam Cloud provides an easy and transparent remote file storage system for your game
     checked: '2026-12-06'
 - name: Steam Deck recommendations
-  url: https://partner.steamgames.com/doc/steamdeck/recommendations
+  url: https://partner.steamgames.com/doc/steamhardware/recommendations
   section: platforms
   tier: free
   kind: knowledge
@@ -15233,11 +15233,11 @@
   license: Steamworks documentation
   commercial: Free guidance for Steam partners.
   evidence:
-    url: https://partner.steamgames.com/doc/steamdeck/recommendations
-    quote: All recommendations here are targeted at meeting customer expectations around input and display, performance
-    checked: '2026-12-06'
+    url: https://partner.steamgames.com/doc/steamhardware/recommendations
+    quote: All recommendations here are targeted at meeting customer expectations around input and display, improving performance
+    checked: '2026-12-09'
 - name: Proton for developers
-  url: https://partner.steamgames.com/doc/steamdeck/proton
+  url: https://partner.steamgames.com/doc/steamhardware/proton
   section: platforms
   tier: free
   kind: knowledge
@@ -15245,9 +15245,9 @@
   license: Steamworks documentation
   commercial: Free guidance for Steam partners.
   evidence:
-    url: https://partner.steamgames.com/doc/steamdeck/proton
-    quote: To test your game's Proton compatibility, you will need a Linux environment.
-    checked: '2026-12-06'
+    url: https://partner.steamgames.com/doc/steamhardware/proton
+    quote: To test your game’s Proton compatibility, you will need a Linux environment.
+    checked: '2026-12-09'
 - name: Steam Cloud Gaming
   url: https://partner.steamgames.com/doc/features/cloudgaming
   section: platforms
@@ -15375,7 +15375,7 @@
     quote: the primary game platform on Facebook and Messenger
     checked: '2026-12-06'
 - name: W4 Games console services
-  url: https://w4games.com/consoles
+  url: https://www.w4games.com/consoles
   section: platforms
   tier: paid
   kind: service
@@ -15383,7 +15383,7 @@
   license: Commercial service contract
   commercial: Paid engineering services; standalone console licences discontinued.
   evidence:
-    url: https://w4games.com/consoles
+    url: https://www.w4games.com/consoles
     quote: no longer offers standalone W4 Consoles licenses or subscriptions
     checked: '2026-12-06'
 - name: Pineapple Works

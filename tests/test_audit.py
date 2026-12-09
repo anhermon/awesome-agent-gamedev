@@ -71,14 +71,16 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
         for note in ("Not frozen; still updated.", "The repo is unfrozen.", "This is not frozen.",
                      "No longer frozen.", "Never frozen.", "non-frozen", "The repo isn't frozen.",
                      "The repo isn’t frozen.", "Not  frozen", "not, frozen", "Not yet frozen",
-                     "un-frozen", "semi-frozen"):
+                     "un-frozen", "semi-frozen", "not, as some claim, frozen", "Barely frozen",
+                     "Nothing frozen", "not—frozen", "Frozen? No."):
             with self.subTest(note=note):
                 self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
 
     def test_frozen_word_variants_skip(self):
         for note in ("Frozen knowledge reference.", "A FROZEN reference (archived).", "Stable, frozen.",
                      "Archived, but it cannot be unfrozen.", "It can't be un-frozen.",
-                     "The repo isn't frozen, but the book is frozen."):
+                     "The repo isn't frozen, but the book is frozen.", "Refrozen for the 2024 edition.",
+                     "No new commits; frozen.", "Not maintained, but frozen by design."):
             with self.subTest(note=note):
                 sev = severities(e(frozen=True, agent_notes=note), ARCHIVED)
                 self.assertIn("note", sev)
@@ -112,7 +114,8 @@ class FrozenFieldValidationTest(unittest.TestCase):
 
     def test_negated_frozen_note_rejected(self):
         for note in ("Not frozen.", "unfrozen reference", "non-frozen", "isn't frozen", "Not yet frozen",
-                     "un-frozen", "Not  frozen"):
+                     "un-frozen", "Not  frozen", "not, as some claim, frozen", "Barely frozen",
+                     "Nothing frozen", "not—frozen", "Frozen? No."):
             with self.subTest(note=note):
                 problems = validate(self.sections, [e(frozen=True, agent_notes=note)], [])
                 self.assertTrue(any("agent_notes saying it is frozen" in p for p in problems))
