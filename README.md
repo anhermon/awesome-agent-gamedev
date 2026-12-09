@@ -6,7 +6,7 @@ For coding agents (and the people steering them) that are about to start a game 
 
 **The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
 
-**1172 entries** (1023 free, 149 paid) · **269 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+**1177 entries** (1028 free, 149 paid) · **281 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
 
 Each line reads: `name - what it does. licence · commercial conditions.`
 
@@ -188,6 +188,8 @@ Let an agent drive a running editor: create scenes and nodes, edit scripts, run 
 - [Aseprite_MCP (ZhangDongyang800)](https://github.com/ZhangDongyang800/Aseprite_MCP) - Aseprite MCP server that returns a PNG preview after most drawing operations so the model can check its pixel art. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [aseprite-live-mcp](https://github.com/oaktreegames/aseprite-live-mcp) - Aseprite MCP that works headlessly or drives a live Aseprite editor, with an in-editor approval dialog for agent actions. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [unreal-engine-mcp (Remote Control)](https://github.com/FFZackFair92/unreal-engine-mcp) - Drives Unreal Engine 5 through the Remote Control API and in-editor Python, so no C++ plugin needs compiling; tested on UE 5.8. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [UnrealBridge (TornLux)](https://github.com/TornLux/UnrealBridge) - Unreal Engine 5.4+ editor plugin and agent skill giving AI agents a typed Python surface (26 libraries, 1388 functions) to inspect and author animation assets, Control Rig, Niagara and Blueprints, with an AST preflight against hallucinated calls. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [PinWright (pinwright-ue)](https://github.com/PinWright/pinwright-ue) - Unreal Editor plugin (UE 5.5-5.9, Windows or Linux) that runs a local MCP server so Claude Code, Codex, Cursor, Gemini CLI and other MCP clients can build and edit Blueprints, lay out UMG screens, create assets, generate levels and run tests. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 
@@ -204,6 +206,7 @@ MCP servers that create or fetch art, models, and audio. The server's licence is
 - [Comfy MCP (official)](https://github.com/Comfy-Org/comfy-mcp) - Official ComfyUI MCP server that lets agents build and run ComfyUI workflows for image, video and 3D generation. _AGPL-3.0 or commercial licence · Tool AGPL (network use triggers source sharing if you modify and host it); output rights follow the model checkpoint you load._
 - [comfyui-mcp (artokun)](https://github.com/artokun/comfyui-mcp) - MCP server for a local ComfyUI instance: queue workflows, manage models and fetch generated images. _MIT · Tool MIT; output rights follow the model used._
 - [comfyui-mcp-server (joenorton)](https://github.com/joenorton/comfyui-mcp-server) - Lightweight MCP server that exposes saved ComfyUI workflows as agent tools for image generation. _Apache-2.0 · Tool Apache-2.0; output rights follow the model used._
+- [threenative-asset-mcp](https://github.com/ThreeNativeHQ/threenative-asset-mcp) - MCP server for agents to search, inspect and download game-ready 3D assets, textures, HDRIs, animations and audio from Fab, Poly Haven, Sketchfab, Kenney and game-audio catalogs, and to convert owned Unreal/Fab packs and Unity Asset Store packages to GLB. _MIT · Tool is MIT. Downloaded assets keep their own licences: Poly Haven and Kenney are CC0, Fab and Sketchfab vary per listing. An optional Blendkit provider is private use only, so leave it off for commercial games._
 
 **Paid**
 
@@ -1446,6 +1449,7 @@ Branching-dialogue languages, editors, and engine plugins.
 - [Twine Cookbook](https://twinery.org/cookbook/) - Official recipes for Twine 2 story formats (Harlowe, SugarCube, Chapbook, Snowman): inventories, timers, saving, CSS and more. _CC-BY-SA-4.0 · Attribution and share-alike apply only if you redistribute the cookbook text; techniques are free to use._
 - [Emily Short's Interactive Storytelling (blog)](https://emshort.blog/) - Archive of essays on interactive narrative design: storylets, quality-based narrative, dialogue systems, procedural text and IF craft. _All rights reserved (free to read) · Reference reading; techniques are free to use._
 - [The System Behind Hades' Astounding Dialogue (People Make Games)](https://www.youtube.com/watch?v=bwdYL0KFA_U) - Video breakdown of how Supergiant's Hades prioritises and gates thousands of reactive voice lines using a priority and requirements system. _Standard YouTube licence (free to view) · Reference reading; techniques are free to use._
+- [AI4VisualNovel](https://github.com/ttsmallHot/AI4VisualNovel) - Python multi-agent framework (Producer, Writer, Actor and Artist agents) that turns a written brief into a branching visual novel, with a DAG story graph, dialogue scripts and generated art, and exports a Ren'Py project. _Apache-2.0 · Apache-2.0 code; the bundled Source Han Sans SC font is SIL OFL 1.1. Generated text and images follow the terms of the OpenAI or Google model you configure._
 
 **Paid**
 
@@ -1539,6 +1543,7 @@ Unit and integration test frameworks per engine, UI automation that an agent can
 - [GDScript Formatter (GDQuest)](https://github.com/GDQuest/GDScript-formatter) - Fast GDScript formatter written in Rust using Tree-sitter, with CLI and editor integration. _MIT · Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice._
 - [claude-video (watch skill)](https://github.com/bradautomates/claude-video) - Agent skill and Claude Code/Codex plugin that turns a local or online video into timestamped frames and a transcript for the agent to read, or hands it to Gemini, so an agent can review recorded gameplay or animation. _MIT · Dev tool; nothing ships in your game. The optional Gemini engine is billed by Google per token._
 - [Godot docs: Creating movies (Movie Maker mode)](https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html) - Official guide to recording a 2D or 3D scene offline to AVI, PNG sequence or OGV at a fixed frame rate with --write-movie, so every frame is captured regardless of render speed. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
+- [Playtester (Preponderous Software)](https://github.com/Preponderous-Software/playtester) - Standard-library Python toolkit (`pt`) where parallel AI agents (e.g. Claude Code subagents) each play a real game headless (Xvfb, xdotool) via a game profile and optional state/event probe, then merge findings into one report. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 

@@ -1042,6 +1042,44 @@
    "section_title": "MCP servers for engines and editors"
   },
   {
+   "name": "UnrealBridge (TornLux)",
+   "url": "https://github.com/TornLux/UnrealBridge",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "plugin",
+   "description": "Unreal Engine 5.4+ editor plugin and agent skill giving AI agents a typed Python surface (26 libraries, 1388 functions) to inspect and author animation assets, Control Rig, Niagara and Blueprints, with an AST preflight against hallucinated calls.",
+   "license": "MIT",
+   "commercial": "Open-source tool; no rights claimed over projects or output it helps create.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/TornLux/UnrealBridge/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-11-09",
+   "agent_notes": "Not an MCP server: the agent runs `bridge.py` from the bundled skill, which talks to the plugin over local TCP. Interactive editor sessions only; the bridge module is excluded in commandlets. Windows-focused setup script.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
+   "name": "PinWright (pinwright-ue)",
+   "url": "https://github.com/PinWright/pinwright-ue",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "Unreal Editor plugin (UE 5.5-5.9, Windows or Linux) that runs a local MCP server so Claude Code, Codex, Cursor, Gemini CLI and other MCP clients can build and edit Blueprints, lay out UMG screens, create assets, generate levels and run tests.",
+   "license": "MIT",
+   "commercial": "Open-source tool; no rights claimed over projects or output it helps create.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/PinWright/pinwright-ue/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-12-09",
+   "agent_notes": "Install by pasting the AGENT_INSTALL.md prompt to your coding agent. Port is per project. THIRD_PARTY_NOTICES.md credits portions derived from ChiR24/Unreal_mcp (MIT).",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
    "name": "Meshy MCP Server",
    "url": "https://github.com/meshy-dev/meshy-mcp-server",
    "section": "mcp-assets",
@@ -1205,6 +1243,25 @@
    },
    "last_commit": "2026-12-05",
    "agent_notes": "Lives under experiments/mcp-genmedia; not an officially supported Google product; needs a GCP project.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for assets and content"
+  },
+  {
+   "name": "threenative-asset-mcp",
+   "url": "https://github.com/ThreeNativeHQ/threenative-asset-mcp",
+   "section": "mcp-assets",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "MCP server for agents to search, inspect and download game-ready 3D assets, textures, HDRIs, animations and audio from Fab, Poly Haven, Sketchfab, Kenney and game-audio catalogs, and to convert owned Unreal/Fab packs and Unity Asset Store packages to GLB.",
+   "license": "MIT",
+   "commercial": "Tool is MIT. Downloaded assets keep their own licences: Poly Haven and Kenney are CC0, Fab and Sketchfab vary per listing. An optional Blendkit provider is private use only, so leave it off for commercial games.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/ThreeNativeHQ/threenative-asset-mcp/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-12-05",
+   "agent_notes": "Upstream marks it experimental: Fab search uses undocumented JSON routes that can change. Downloads need `acceptLicense: true`; with `projectRoot` each file gets a `.license.json` and a credit in `CREDITS.md`. Unity FBX imports need Blender 4.5 LTS, fetched on first use.",
    "group": "Agent tooling",
    "section_title": "MCP servers for assets and content"
   },
@@ -16983,6 +17040,25 @@
    "section_title": "Narrative and dialogue"
   },
   {
+   "name": "AI4VisualNovel",
+   "url": "https://github.com/ttsmallHot/AI4VisualNovel",
+   "section": "narrative",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Python multi-agent framework (Producer, Writer, Actor and Artist agents) that turns a written brief into a branching visual novel, with a DAG story graph, dialogue scripts and generated art, and exports a Ren'Py project.",
+   "license": "Apache-2.0",
+   "commercial": "Apache-2.0 code; the bundled Source Han Sans SC font is SIL OFL 1.1. Generated text and images follow the terms of the OpenAI or Google model you configure.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/ttsmallHot/AI4VisualNovel/HEAD/LICENSE",
+    "quote": "Licensed under the Apache License, Version 2.0",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-11-08",
+   "agent_notes": "Modes: `python main.py --mode design|script|render`, then `--mode export-renpy` writes script.rpy and assets to `renpy_export/`. Set TEXT_PROVIDER and IMAGE_PROVIDER (openai or google) in .env.",
+   "group": "Narrative, localisation, and accessibility",
+   "section_title": "Narrative and dialogue"
+  },
+  {
    "name": "Weblate",
    "url": "https://github.com/WeblateOrg/weblate",
    "section": "localization",
@@ -21365,6 +21441,25 @@
     "checked": "2026-12-09"
    },
    "agent_notes": "On Linux without a GPU, 3D still records with --rendering-method gl_compatibility --rendering-driver opengl3 under xvfb-run (Mesa llvmpipe); checked with Godot 4.7.2. The output folder must exist first.",
+   "group": "Testing and quality",
+   "section_title": "Testing and automation"
+  },
+  {
+   "name": "Playtester (Preponderous Software)",
+   "url": "https://github.com/Preponderous-Software/playtester",
+   "section": "testing",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Standard-library Python toolkit (`pt`) where parallel AI agents (e.g. Claude Code subagents) each play a real game headless (Xvfb, xdotool) via a game profile and optional state/event probe, then merge findings into one report.",
+   "license": "MIT",
+   "commercial": "Open-source tool; no rights claimed over projects or output it helps create.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/Preponderous-Software/playtester/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-12-08",
+   "agent_notes": "Linux or WSL2. `pt smoke --profile demo` runs the bundled demo game with no build. Write a profile for your own game (docs/PROFILES.md); `pt install-skill` adds a coordinator skill with a `/playtest` command. The separate screenshot-automation framework is experimental and its decision engine is mocked.",
    "group": "Testing and quality",
    "section_title": "Testing and automation"
   }
