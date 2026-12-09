@@ -916,6 +916,62 @@
     checked: '2026-12-09'
   last_commit: '2026-12-09'
   agent_notes: Install by pasting the AGENT_INSTALL.md prompt to your coding agent. Port is per project. THIRD_PARTY_NOTICES.md credits portions derived from ChiR24/Unreal_mcp (MIT).
+- name: Unity CLI Loop (uloop)
+  url: https://github.com/hatayama/unity-cli-loop
+  section: mcp-engines
+  tier: free
+  kind: tool
+  description: CLI and Unity package (Unity 2022.3+) plus agent skills that let Claude Code, Codex and other LLM tools compile, run EditMode and PlayMode tests, hot-reload code in Play Mode, edit scenes, capture windows and simulate mouse and keyboard input in the Editor.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/hatayama/unity-cli-loop/HEAD/LICENSE.md
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-12-09'
+  agent_notes: 'Works inside the Editor only; the README positions it as complementary to the official Unity CLI, which handles Editor installs, builds and CI. Pause points can read variables at a source line without editing code.'
+- name: soft-ue-cli
+  url: https://github.com/softdaddy-o/soft-ue-cli
+  section: mcp-engines
+  tier: free
+  kind: tool
+  description: Python CLI and MCP server with 120+ commands and a UE plugin bridge that lets AI agents spawn actors, edit Blueprints, inspect materials and MetaSounds, build UMG screens, run Play-In-Editor sessions and capture output in Unreal Engine 5.7 and 5.8.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/softdaddy-o/soft-ue-cli/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-08-03'
+  agent_notes: 'Bridge tools need a running editor; offline tools inspect project files without it. Also runs in Development/DebugGame cooked builds. The README suggests Epic''s first-party MCP for UE 5.8 editor work and soft-ue-cli for UE 5.7, cooked builds and CLI/CI.'
+- name: Beckett Godot MCP (Lite)
+  url: https://github.com/beckettlab/beckett-godot-mcp
+  section: mcp-engines
+  tier: free
+  kind: mcp
+  description: Godot 4.2+ editor plugin (GDScript and C#) that is itself an MCP server over HTTP, with no Node or Python sidecar, exposing 56 reflection-based tools to inspect, author and run a project and watch the running game.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/beckettlab/beckett-godot-mcp/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-11-01'
+  agent_notes: 'This repository is the free MIT Lite edition. Driving input and asserting results (the playtest layer), the test runner and skill packs are in the paid Full edition ($15 one-time, itch.io).'
+- name: GoPeak (Doyunha)
+  url: https://github.com/HaD0Yun/Doyunha-Gopeak
+  section: mcp-engines
+  tier: free
+  kind: mcp
+  description: Bun-based MCP server for Godot 4 that lets AI assistants edit projects, run and stop the game and read debug output, with optional runtime tools (live scene tree, screenshots, input injection) through a runtime addon and optional LSP and DAP debugging.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/HaD0Yun/Doyunha-Gopeak/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-11-13'
+  agent_notes: 'Requires Bun 1.3.3+. Runtime inspection, screenshots and input injection need the runtime addon (socket on port 7777); DAP tools need Godot DAP on port 6006.'
 - name: Meshy MCP Server
   url: https://github.com/meshy-dev/meshy-mcp-server
   section: mcp-assets
@@ -1521,6 +1577,20 @@
     quote: The Outputs and Suggestions generated for You will be considered Your Data
     checked: '2026-12-06'
   agent_notes: Outputs may still be subject to third-party open-source licences.
+- name: AI Game Art Pipeline Skill (Y Build)
+  url: https://github.com/ybuild-ai/ai-game-art-pipeline-skill
+  section: agent-skills
+  tier: free
+  kind: skill
+  description: Provider-neutral agent skill for Codex, Claude Code and Cursor that helps agents plan, generate, clean, package and QA game-runtime art assets such as sprites, icons, backgrounds and video-to-frames animation.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/ybuild-ai/ai-game-art-pipeline-skill/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-06-17'
+  agent_notes: 'Guidance only: it routes each runtime job (props, combat animation, ambient loops, cinematic ultimates) to a pipeline and adds runtime checks for anchors, compression and mobile texture limits.'
 - name: Context7
   url: https://github.com/upstash/context7
   section: llm-docs
@@ -13442,6 +13512,20 @@
     checked: '2026-12-09'
   last_commit: '2026-11-08'
   agent_notes: 'Modes: `python main.py --mode design|script|render`, then `--mode export-renpy` writes script.rpy and assets to `renpy_export/`. Set TEXT_PROVIDER and IMAGE_PROVIDER (openai or google) in .env.'
+- name: RenForge (renforge-mcp)
+  url: https://github.com/alex-jordan547/renforge-mcp
+  section: narrative
+  tier: free
+  kind: mcp
+  description: MCP server, CLI and web dashboard for Ren'Py visual-novel projects that lets an AI agent inspect a project, launch the game with a live editor, preview layout changes before guarded .rpy edits, capture screenshots and run builds.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/alex-jordan547/renforge-mcp/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-11-18'
+  agent_notes: 'Alpha; APIs may still change. Needs Python 3.11+ and uv; reuses or downloads a Ren''Py SDK automatically.'
 - name: Weblate
   url: https://github.com/WeblateOrg/weblate
   section: localization
@@ -16875,3 +16959,17 @@
     checked: '2026-12-09'
   last_commit: '2026-12-08'
   agent_notes: 'Linux or WSL2. `pt smoke --profile demo` runs the bundled demo game with no build. Write a profile for your own game (docs/PROFILES.md); `pt install-skill` adds a coordinator skill with a `/playtest` command. The separate screenshot-automation framework is experimental and its decision engine is mocked.'
+- name: Gua
+  url: https://github.com/gua-project/gua
+  section: testing
+  tier: free
+  kind: library
+  description: Runtime automation protocol for games, modelled on Playwright, that exposes a running game's UI as a semantic tree so tests and AI agents find controls by ID, role, text and state; Godot 4.7 and Unity 6 integrations, with MCP and WebMCP bridges.
+  license: MIT
+  commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
+  evidence:
+    url: https://raw.githubusercontent.com/gua-project/gua/HEAD/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction
+    checked: '2026-12-09'
+  last_commit: '2026-12-07'
+  agent_notes: 'Also offers a World Object Tree, semantic game actions, deterministic virtual time, recording and visual comparison. An exposure policy limits what AI players can see, and screenshots are denied to them by default.'

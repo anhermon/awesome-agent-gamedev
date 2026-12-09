@@ -6,7 +6,7 @@ For coding agents (and the people steering them) that are about to start a game 
 
 **The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
 
-**1177 entries** (1028 free, 149 paid) · **281 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+**1184 entries** (1035 free, 149 paid) · **284 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
 
 Each line reads: `name - what it does. licence · commercial conditions.`
 
@@ -190,6 +190,10 @@ Let an agent drive a running editor: create scenes and nodes, edit scripts, run 
 - [unreal-engine-mcp (Remote Control)](https://github.com/FFZackFair92/unreal-engine-mcp) - Drives Unreal Engine 5 through the Remote Control API and in-editor Python, so no C++ plugin needs compiling; tested on UE 5.8. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [UnrealBridge (TornLux)](https://github.com/TornLux/UnrealBridge) - Unreal Engine 5.3+ editor plugin and agent skill giving AI agents a typed Python surface (26 libraries, 1388 functions) to inspect and author animation assets, Control Rig, Niagara and Blueprints, with an AST preflight against hallucinated calls. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [PinWright (pinwright-ue)](https://github.com/PinWright/pinwright-ue) - Unreal Editor plugin (UE 5.5-5.9, Windows or Linux) that runs a local MCP server so Claude Code, Codex, Cursor, Gemini CLI and other MCP clients can build and edit Blueprints, lay out UMG screens, create assets, generate levels and run tests. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [Unity CLI Loop (uloop)](https://github.com/hatayama/unity-cli-loop) - CLI and Unity package (Unity 2022.3+) plus agent skills that let Claude Code, Codex and other LLM tools compile, run EditMode and PlayMode tests, hot-reload code in Play Mode, edit scenes, capture windows and simulate mouse and keyboard input in the Editor. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [soft-ue-cli](https://github.com/softdaddy-o/soft-ue-cli) - Python CLI and MCP server with 120+ commands and a UE plugin bridge that lets AI agents spawn actors, edit Blueprints, inspect materials and MetaSounds, build UMG screens, run Play-In-Editor sessions and capture output in Unreal Engine 5.7 and 5.8. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [Beckett Godot MCP (Lite)](https://github.com/beckettlab/beckett-godot-mcp) - Godot 4.2+ editor plugin (GDScript and C#) that is itself an MCP server over HTTP, with no Node or Python sidecar, exposing 56 reflection-based tools to inspect, author and run a project and watch the running game. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [GoPeak (Doyunha)](https://github.com/HaD0Yun/Doyunha-Gopeak) - Bun-based MCP server for Godot 4 that lets AI assistants edit projects, run and stop the game and read debug output, with optional runtime tools (live scene tree, screenshots, input injection) through a runtime addon and optional LSP and DAP debugging. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 
@@ -250,6 +254,7 @@ Skills, Claude Code plugins, subagent packs, and editor rules that give a coding
 - [fal.ai Skills](https://github.com/fal-ai-community/skills) - Official fal.ai agent skills for image, video, 3D, audio and editing models via the genmedia CLI. _MIT (skills); output per model · Skill code MIT; use only fal models badged Commercial use._
 - [Three.js Skills for Claude Code](https://github.com/CloudAI-X/threejs-skills) - Skills pinned to three.js r186, React Three Fiber 9.8 and gltf-transform 4.5 so agents write code for the release you install. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [Awesome Claude Code Subagents (VoltAgent)](https://github.com/VoltAgent/awesome-claude-code-subagents) - Collection of 100+ Claude Code subagent definitions, including a game-developer subagent. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [AI Game Art Pipeline Skill (Y Build)](https://github.com/ybuild-ai/ai-game-art-pipeline-skill) - Provider-neutral agent skill for Codex, Claude Code and Cursor that helps agents plan, generate, clean, package and QA game-runtime art assets such as sprites, icons, backgrounds and video-to-frames animation. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 
@@ -1450,6 +1455,7 @@ Branching-dialogue languages, editors, and engine plugins.
 - [Emily Short's Interactive Storytelling (blog)](https://emshort.blog/) - Archive of essays on interactive narrative design: storylets, quality-based narrative, dialogue systems, procedural text and IF craft. _All rights reserved (free to read) · Reference reading; techniques are free to use._
 - [The System Behind Hades' Astounding Dialogue (People Make Games)](https://www.youtube.com/watch?v=bwdYL0KFA_U) - Video breakdown of how Supergiant's Hades prioritises and gates thousands of reactive voice lines using a priority and requirements system. _Standard YouTube licence (free to view) · Reference reading; techniques are free to use._
 - [AI4VisualNovel](https://github.com/ttsmallHot/AI4VisualNovel) - Python multi-agent framework (Producer, Writer, Actor and Artist agents) that turns a written brief into a branching visual novel, with a DAG story graph, dialogue scripts and generated art, and exports a Ren'Py project. _Apache-2.0 · Apache-2.0 code; the bundled Source Han Sans SC font is SIL OFL 1.1. Generated text and images follow the terms of the OpenAI or Google model you configure._
+- [RenForge (renforge-mcp)](https://github.com/alex-jordan547/renforge-mcp) - MCP server, CLI and web dashboard for Ren'Py visual-novel projects that lets an AI agent inspect a project, launch the game with a live editor, preview layout changes before guarded .rpy edits, capture screenshots and run builds. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 
@@ -1544,6 +1550,7 @@ Unit and integration test frameworks per engine, UI automation that an agent can
 - [claude-video (watch skill)](https://github.com/bradautomates/claude-video) - Agent skill and Claude Code/Codex plugin that turns a local or online video into timestamped frames and a transcript for the agent to read, or hands it to Gemini, so an agent can review recorded gameplay or animation. _MIT · Dev tool; nothing ships in your game. The optional Gemini engine is billed by Google per token._
 - [Godot docs: Creating movies (Movie Maker mode)](https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html) - Official guide to recording a 2D or 3D scene offline to AVI, PNG sequence or OGV at a fixed frame rate with --write-movie, so every frame is captured regardless of render speed. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
 - [Playtester (Preponderous Software)](https://github.com/Preponderous-Software/playtester) - Standard-library Python toolkit (`pt`) where parallel AI agents (e.g. Claude Code subagents) each play a real game headless (Xvfb, xdotool) via a game profile and optional state/event probe, then merge findings into one report. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [Gua](https://github.com/gua-project/gua) - Runtime automation protocol for games, modelled on Playwright, that exposes a running game's UI as a semantic tree so tests and AI agents find controls by ID, role, text and state; Godot 4.7 and Unity 6 integrations, with MCP and WebMCP bridges. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 
 **Paid**
 
