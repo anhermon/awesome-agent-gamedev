@@ -3,3 +3,7 @@
 ^https://www\.havok\.com/pricing/?$
 # ftc.gov answers 404 to automated clients, even for its home page (checked 2026-12-06).
 ^https://www\.ftc\.gov/
+# www.roguebasin.com reliably times out from GitHub runners (lychee TIMEOUT after
+# 3 retries, 2026-12-09) while the site is live. scripts/audit.py still checks it
+# weekly, so a real outage is caught there.
+^https://www\.roguebasin\.com/
