@@ -4,6 +4,10 @@
 GitHub repositories are checked through the GitHub API: gone, archived,
 renamed, or with no push in 12 months (9 months puts it on the watch list).
 Other links get an HTTP check: dead, erroring, or permanently redirected.
+Archived repositories that are marked as frozen knowledge references
+(`frozen: true` on a `knowledge` entry whose agent_notes say it is frozen;
+see the Q1 exception in CONTRIBUTING.md) are listed as "note", not "remove".
+
 Entries whose commercial-use evidence is older than EVIDENCE_MAX_AGE_DAYS are
 flagged for a re-read, because pricing pages and terms change.
 
@@ -68,6 +72,12 @@ def github(owner: str, repo: str):
         return None, None
 
 
+def is_frozen_knowledge(e) -> bool:
+    """Q1 exception: a knowledge entry marked frozen: true and saying so in agent_notes."""
+    return (e.get("frozen") is True and e.get("kind") == "knowledge"
+            and "frozen" in str(e.get("agent_notes", "")).lower())
+
+
 def check(e) -> list[tuple[str, str]]:
     findings = []
     m = GITHUB_REPO.match(e["url"])
@@ -77,7 +87,10 @@ def check(e) -> list[tuple[str, str]]:
             findings.append(("remove", "repository not found"))
         elif data:
             if data.get("archived"):
-                findings.append(("remove", "repository is archived"))
+                if is_frozen_knowledge(e):
+                    findings.append(("note", "repository is archived; kept as a frozen knowledge reference (Q1)"))
+                else:
+                    findings.append(("remove", "repository is archived"))
             full = data.get("full_name", "")
             if full.lower() != f"{m.group(1)}/{m.group(2)}".lower():
                 findings.append(("fix", f"moved to https://github.com/{full}"))
@@ -110,7 +123,7 @@ def main(argv) -> int:
     for e in entries:
         for severity, msg in check(e):
             rows.append((severity, e["name"], e["url"], msg))
-    order = ["remove", "fix", "recheck", "check", "watch"]
+    order = ["remove", "fix", "recheck", "check", "watch", "note"]
     rows.sort(key=lambda r: (order.index(r[0]), r[1].lower()))
     print(f"# Entry audit {TODAY}\n")
     print(f"Checked {len(entries)} entries.\n")
