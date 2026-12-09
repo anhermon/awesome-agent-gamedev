@@ -6,7 +6,7 @@ For coding agents (and the people steering them) that are about to start a game 
 
 **The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
 
-**1168 entries** (1019 free, 149 paid) · **269 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+**1172 entries** (1023 free, 149 paid) · **269 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
 
 Each line reads: `name - what it does. licence · commercial conditions.`
 
@@ -521,6 +521,8 @@ References and editors for laying out spaces, encounters, and pacing.
 - [SmartShape2D](https://github.com/SirRamEsq/SmartShape2D) - Godot 4 2D terrain tool that turns editable paths into textured, collidable terrain with edge materials per angle. _MIT · Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice._
 - [An Approach to Holistic Level Design (Steve Lee, GDC 2017)](https://www.youtube.com/watch?v=CpOoTAVeEcU) - Arkane (Dishonored 2) level designer on designing levels where gameplay, story and presentation reinforce each other. _Standard YouTube licence (free to view) · Reference reading; techniques are free to use._
 - [Level Design Workshop: Designing Celeste (Maddy Thorson, GDC)](https://www.youtube.com/watch?v=4RlpMhBKNr0) - GDC level design workshop on how Celeste's screens and chapters were built around teaching, then twisting, a small set of mechanics. _Standard YouTube licence (free to view) · Reference reading; techniques are free to use._
+- [Agentic PCG (tool-using LLM level design)](https://github.com/JiangZehua/AgenticPCG) - LLM agent that edits and optimises tile-based game levels step by step through structured tool calls, with environment feedback, across Binary Maze, Zelda, Sokoban, Lode Runner and Super Mario Bros. _MIT · MIT: commercial use permitted._
+- [ldtk-mcp](https://github.com/gazure/ldtk-mcp) - Rust MCP server that lets an agent read and edit LDtk project files directly, with tools for levels, IntGrid layers, tiles, entities and definitions, plus PNG level renders, validation, preview diffs and undo. _MIT · MIT: commercial use permitted._
 
 ## Systems
 
@@ -1067,6 +1069,7 @@ Terrain generators, heightmap tools, and engine terrain plugins.
 - [Natural Earth](https://www.naturalearthdata.com) - Public-domain world vector and raster map data (coastlines, borders, relief) at 1:10m-1:110m scale. _Public domain · Public domain; no permission needed._
 - [USGS 3DEP elevation](https://www.usgs.gov/3d-elevation-program) - US lidar point clouds and DEMs (1 m to 1 arc-second) usable as real-world heightmaps. _Public domain (US Government) · Free, without use restrictions._
 - [Copernicus DEM GLO-30/GLO-90](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) - Global 30 m and 90 m digital surface model from ESA, usable as real-world terrain heightmaps. _Copernicus DEM licence (free, worldwide) · Free worldwide reproduction and distribution with attribution notice._
+- [LibreTerrain](https://gitlab.com/libreterrain/libreterrain) - Free node-based terrain authoring application with noise, erosion, water, colour and vegetation graphs, a built-in MCP server for AI assistants, and import helpers for Unreal Engine, Blender and Godot. _MIT OR Apache-2.0 · Dual-licensed MIT or Apache-2.0; outputs may be used commercially._
 
 **Paid**
 
@@ -1497,6 +1500,7 @@ Guidelines and references for making a game playable by more people.
 - [Steamworks: Accessibility Features](https://partner.steamgames.com/doc/accessibility_features) - Steam documentation for declaring accessibility features (gameplay, audio, visual, input) that appear on your store page and in search filters. _Steamworks documentation · Part of the standard Steamworks partner programme._
 - [Apple Unity Plug-ins (Accessibility)](https://github.com/apple/unityplugins) - Apple's Unity plug-ins including Apple.Accessibility for VoiceOver, Dynamic Type and reduce-motion support, plus Game Center and GameController. _Apache-2.0 · Apache-2.0 permits commercial use._
 - [Prism](https://github.com/ethindp/prism) - Cross-platform screen reader and text-to-speech abstraction (NVDA, JAWS, VoiceOver, Orca, SAPI and more) with C API and Python bindings, successor to SRAL. _MPL-2.0 · MPL-2.0 is file-level copyleft; commercial use allowed._
+- [godot-colorblindness](https://github.com/paulloz/godot-colorblindness) - Godot plugin that adds a Colorblindness control under CanvasLayer to simulate protanopia, deuteranopia, tritanopia or achromatopsia on everything rendered beneath it. _MIT · MIT: commercial use permitted._
 
 ## Testing and quality
 

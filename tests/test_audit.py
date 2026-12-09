@@ -36,6 +36,11 @@ def severities(entry, repo):
         return [s for s, _ in audit.check(entry)]
 
 
+def findings(entry, repo):
+    with mock.patch.object(audit, "github", return_value=repo):
+        return audit.check(entry)
+
+
 class FrozenKnowledgeAuditTest(unittest.TestCase):
     def test_frozen_knowledge_archived_is_note_not_remove(self):
         sev = severities(e(frozen=True), ARCHIVED)
@@ -58,8 +63,37 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
         self.assertIn("remove", severities(e(frozen=True), (404, None)))
 
     def test_note_is_not_actionable(self):
-        # "note" must stay out of the actionable severities used for the status file.
-        self.assertNotIn("note", ("remove", "fix", "recheck"))
+        # "note" must stay out of the severities that mark the audit status file actionable.
+        self.assertNotIn("note", audit.ACTIONABLE)
+        self.assertIn("note", audit.SEVERITY_ORDER)
+
+    def test_negated_frozen_note_does_not_skip(self):
+        for note in ("Not frozen; still updated.", "The repo is unfrozen.", "This is not frozen.",
+                     "No longer frozen.", "Never frozen.", "non-frozen", "The repo isn't frozen.",
+                     "The repo isn’t frozen.", "Not  frozen", "not, frozen", "Not yet frozen",
+                     "un-frozen", "semi-frozen"):
+            with self.subTest(note=note):
+                self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
+
+    def test_frozen_word_variants_skip(self):
+        for note in ("Frozen knowledge reference.", "A FROZEN reference (archived).", "Stable, frozen.",
+                     "Archived, but it cannot be unfrozen.", "It can't be un-frozen.",
+                     "The repo isn't frozen, but the book is frozen."):
+            with self.subTest(note=note):
+                sev = severities(e(frozen=True, agent_notes=note), ARCHIVED)
+                self.assertIn("note", sev)
+                self.assertNotIn("remove", sev)
+
+
+class GithubApiErrorTest(unittest.TestCase):
+    def test_other_api_errors_are_reported(self):
+        for status in (403, 410, 451, 500, 502, 200):
+            with self.subTest(status=status):
+                self.assertEqual(findings(e(), (status, None)),
+                                 [("check", f"GitHub API HTTP {status}; not checked")])
+
+    def test_unreachable_still_reported(self):
+        self.assertEqual(findings(e(), (None, None)), [("check", "GitHub API unreachable")])
 
 
 class FrozenFieldValidationTest(unittest.TestCase):
@@ -75,6 +109,13 @@ class FrozenFieldValidationTest(unittest.TestCase):
     def test_frozen_requires_note(self):
         problems = validate(self.sections, [e(frozen=True, agent_notes="Plain note.")], [])
         self.assertTrue(any("agent_notes saying it is frozen" in p for p in problems))
+
+    def test_negated_frozen_note_rejected(self):
+        for note in ("Not frozen.", "unfrozen reference", "non-frozen", "isn't frozen", "Not yet frozen",
+                     "un-frozen", "Not  frozen"):
+            with self.subTest(note=note):
+                problems = validate(self.sections, [e(frozen=True, agent_notes=note)], [])
+                self.assertTrue(any("agent_notes saying it is frozen" in p for p in problems))
 
     def test_frozen_false_rejected(self):
         problems = validate(self.sections, [e(frozen=False)], [])
