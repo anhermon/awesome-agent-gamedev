@@ -475,7 +475,7 @@ on; this file is a starting point, not legal advice.
 ## Backend, LiveOps, and analytics
 
 - **GameAnalytics** (free, Proprietary SaaS; SDKs MIT) - [source](https://www.gameanalytics.com/pricing), read 2026-12-06: "Start free with no MAU limits, then add advanced capabilities whenever you’re ready to scale."
-- **Unity Gaming Services** (free, Proprietary SaaS) - [source](https://docs.unity.com/services/pricing-and-billing), read 2026-12-06: "Unity Gaming Services follow a pay-as-you-go pricing model. This means you only pay for services beyond the free tier limits."
+- **Unity Gaming Services** (free, Proprietary SaaS) - [source](https://docs.unity.com/en-us/services/pricing-and-billing), read 2026-12-06: "Unity Gaming Services follow a pay-as-you-go pricing model. This means you only pay for services beyond the free tier limits."
 - **Supabase (self-hosted)** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/supabase/supabase/master/LICENSE), read 2026-12-06: "Apache License Version 2.0, January 2004"
 - **PostHog** (free, MIT Expat (except ee/ directory)) - [source](https://raw.githubusercontent.com/PostHog/posthog/master/LICENSE), read 2026-12-06: "Content outside of the above mentioned directories or restrictions above is available under the "MIT Expat" license"
 - **Supabase (hosted cloud)** (free, Proprietary ToS (open-source stack under Apache-2.0)) - [source](https://supabase.com/pricing), read 2026-12-06: "Free projects are paused after 1 week of inactivity. Limit of 2 active projects."
@@ -1177,7 +1177,7 @@ on; this file is a starting point, not legal advice.
 - **godot-ci** (free, MIT) - [source](https://raw.githubusercontent.com/abarichello/godot-ci/master/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **setup-godot (Chickensoft)** (free, MIT) - [source](https://raw.githubusercontent.com/chickensoft-games/setup-godot/main/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **butler (itch.io)** (free, MIT) - [source](https://raw.githubusercontent.com/itchio/butler/master/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
-- **Steam Deck Compatibility Review (docs)** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamdeck/compat), read 2026-12-06: "Valve will review your game on Steam Deck and Steam Machine, checking it against a specific set of criteria."
+- **Steam Deck Compatibility Review (docs)** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamhardware/compat), read 2026-12-06: "Valve will review your game on Steam Deck and Steam Machine, checking it against a specific set of criteria."
 - **ID@Xbox** (free, Program agreement (NDA)) - [source](https://developer.microsoft.com/en-us/games/partner), read 2026-12-06: "There are no fees to apply to ID@Xbox, to submit a game to certification, publish, or update your games."
 - **Steam AI content disclosure (Content Survey)** (free, Valve Steamworks policy) - [source](https://partner.steamgames.com/doc/gettingstarted/contentsurvey), read 2026-12-06: "Pre-Generated: Any kind of content that ships with your game and is consumed by players that is created with the help of AI tools during development."
 - **Facepunch.Steamworks** (free, MIT) - [source](https://github.com/Facepunch/Facepunch.Steamworks/blob/master/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
@@ -1217,8 +1217,8 @@ on; this file is a starting point, not legal advice.
 - **PlayStation Partners** (free, Proprietary (Global Developer and Publisher Agreement)) - [source](https://sonyinteractive.com/en/news/blog/showing-your-game-to-playstation/), read 2026-12-06: "registration plus Global Developer and Publisher Agreement"
 - **Godot Foundation console ports** (free, MIT (except elements subject to other licences, e.g. console SDKs)) - [source](https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/), read 2026-12-06: "free of charge to authorized developers"
 - **Steam Cloud** (free, Steamworks SDK Access Agreement) - [source](https://partner.steamgames.com/doc/features/cloud), read 2026-12-06: "The Steam Cloud provides an easy and transparent remote file storage system for your game"
-- **Steam Deck recommendations** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamdeck/recommendations), read 2026-12-06: "All recommendations here are targeted at meeting customer expectations around input and display, performance"
-- **Proton for developers** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamdeck/proton), read 2026-12-06: "To test your game's Proton compatibility, you will need a Linux environment."
+- **Steam Deck recommendations** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamhardware/recommendations), read 2026-12-09: "All recommendations here are targeted at meeting customer expectations around input and display, improving performance"
+- **Proton for developers** (free, Steamworks documentation) - [source](https://partner.steamgames.com/doc/steamhardware/proton), read 2026-12-09: "To test your game’s Proton compatibility, you will need a Linux environment."
 - **Steam Cloud Gaming** (free, Steamworks Cloud Gaming Addendum) - [source](https://partner.steamgames.com/doc/features/cloudgaming), read 2026-12-06: "You need to sign the addendum, opt each game into the program and ensure your game has either Steam Cloud enabled or its own online save system."
 - **Google Play target API requirements** (free, Google Play Developer Distribution Agreement) - [source](https://developer.android.com/google/play/requirements/target-sdk), read 2026-12-06: "Starting August 31 2026: New apps and app updates must target Android 16 (API level 36) or higher"
 - **TestFlight** (free, Apple Developer Program License Agreement) - [source](https://developer.apple.com/testflight/), read 2026-12-06: "invite up to 10,000 external testers"
@@ -1229,7 +1229,7 @@ on; this file is a starting point, not legal advice.
 - **YouTube Playables** (free, YouTube Playables developer terms) - [source](https://developers.google.com/youtube/gaming/playables), read 2026-12-06: "Developer access for Playables is in an early access stage"
 - **Telegram Mini Apps** (free, Telegram Bot Platform terms) - [source](https://core.telegram.org/bots/webapps), read 2026-12-06: "host more games"
 - **Facebook Instant Games** (free, Meta Platform Terms) - [source](https://developers.facebook.com/documentation/games), read 2026-12-06: "the primary game platform on Facebook and Messenger"
-- **W4 Games console services** (paid, Commercial service contract) - [source](https://w4games.com/consoles), read 2026-12-06: "no longer offers standalone W4 Consoles licenses or subscriptions"
+- **W4 Games console services** (paid, Commercial service contract) - [source](https://www.w4games.com/consoles), read 2026-12-06: "no longer offers standalone W4 Consoles licenses or subscriptions"
 - **Pineapple Works** (paid, Commercial service contract) - [source](https://pineapple.works/), read 2026-12-06: "Desktop, mobile, consoles? Unity, Unreal, Godot, custom engine? Tell us your tech - we'll work it out!"
 
 ## Version control and production

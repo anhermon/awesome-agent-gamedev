@@ -32,15 +32,26 @@ FORBIDDEN_LICENCE = re.compile(
     re.IGNORECASE,
 )
 # agent_notes for a frozen knowledge entry (Q1 exception) must say the entry is
-# frozen. A "frozen" with a negation before it does not count: "not frozen",
-# "not yet frozen", "Not  frozen", "isn't frozen", "non-frozen", "unfrozen",
-# "un-frozen", "no longer frozen", "never frozen". The double negative
-# "cannot be unfrozen" does count.
-_FROZEN_WORD = re.compile(r"\bfrozen\b", re.IGNORECASE)
+# frozen. A "frozen" with a negation before it, within the same clause, does
+# not count: "not frozen", "not yet frozen", "Not  frozen", "isn't frozen",
+# "non-frozen", "unfrozen", "un-frozen", "no longer frozen", "never frozen",
+# "barely frozen", "nothing frozen", "not, as some claim, frozen" and
+# "not—frozen". Nor does a question answered no: "Frozen? No.". Clause breaks
+# (";", ".") and contrast words ("but", "however") end the negation's reach,
+# and "refrozen" counts as frozen. The double negative "cannot be unfrozen"
+# also counts.
+_SEP = r"[\s,\-–—]+"
+_NEG = r"(?:not|never|no|nothing|none|nobody|non|un|semi|hardly|barely|scarcely)"
+_SKIP = r"(?!(?:but|however|though|although)\b)"
+_FROZEN_WORD = re.compile(r"\b(?:re)?frozen\b", re.IGNORECASE)
 _NEGATED_FROZEN = re.compile(
-    r"\b(?:not|never|no\s+longer|non|un|semi|hardly)(?:[-\s,]+\w+){0,2}?[-\s,]+frozen\b"
-    r"|n['’]t(?:\s+\w+){0,2}\s+frozen\b",
+    rf"\b{_NEG}(?:{_SEP}{_SKIP}\w+){{0,4}}?{_SEP}frozen\b"
+    rf"|n['’]t(?:\s+{_SKIP}\w+){{0,4}}\s+frozen\b"
+    rf"|\bno\s+longer\s+frozen\b",
     re.IGNORECASE,
+)
+_FROZEN_ASKED_NO = re.compile(
+    r"\bfrozen\s*\?\s*(?:no|nope|not\s+really)\b(?!\s+longer)", re.IGNORECASE
 )
 _CANNOT_UNFREEZE = re.compile(
     r"\b(?:cannot|can['’]t|could\s+not|couldn['’]t|won['’]t|will\s+not)\s+be\s+(?:un-?frozen|thawed)\b",
@@ -50,7 +61,7 @@ _CANNOT_UNFREEZE = re.compile(
 
 def says_frozen(notes) -> bool:
     text = str(notes or "")
-    unnegated = _NEGATED_FROZEN.sub(" ", text)
+    unnegated = _FROZEN_ASKED_NO.sub(" ", _NEGATED_FROZEN.sub(" ", text))
     return bool(_FROZEN_WORD.search(unnegated) or _CANNOT_UNFREEZE.search(text))
 
 
