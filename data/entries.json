@@ -19151,7 +19151,7 @@
    "license": "Commercial SaaS terms",
    "commercial": "Free plan $0; Pro $30 per active user/month.",
    "evidence": {
-    "url": "https://buildkite.com/pricing",
+    "url": "https://buildkite.com/pricing/",
     "quote": "$30 per active user/month",
     "checked": "2026-12-06"
    },
@@ -20574,7 +20574,7 @@
    "license": "Proprietary SaaS",
    "commercial": "Free plan; paid per-game plans from $24.99/mo (1 game) or $99/mo (5+ games), boosts from $249.",
    "evidence": {
-    "url": "https://partnier.com/pricing",
+    "url": "https://partnier.com/pricing/",
     "quote": "Free Plan \"Free\" ... Base Plan \"1 game: $24.99/mo\"",
     "checked": "2026-12-06"
    },

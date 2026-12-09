@@ -18,7 +18,15 @@ Every request has a total deadline (DEADLINE seconds), not just a socket
 timeout, so a server that holds a connection open or trickles bytes cannot
 stall the run.
 
-Usage: GITHUB_TOKEN=... python3 scripts/audit.py [--status-file PATH] [--only TEXT]
+The evidence URL of each entry is checked too (when it differs from the entry
+URL), because quoted terms live there; a dead or redirected evidence URL is
+"fix" or "check", never "remove".
+
+Entries are checked in parallel by a thread pool (--jobs, default 8). The
+report is sorted by severity, entry name and URL, so it does not depend on
+which check finishes first.
+
+Usage: GITHUB_TOKEN=... python3 scripts/audit.py [--status-file PATH] [--only TEXT] [--jobs N]
 Prints a Markdown report; with --status-file writes "actionable" or "clean".
 Run with --help for the options.
 """
@@ -30,16 +38,19 @@ import json
 import os
 import sys
 import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 import urllib.error
 import urllib.request
 
-from lib import GITHUB_REPO, load, says_frozen
+from lib import GITHUB_REPO, load, norm_url, says_frozen
 
 STALE_DAYS = 365
 WARN_DAYS = 270
 EVIDENCE_MAX_AGE_DAYS = 180
 TIMEOUT = 20  # per socket operation
-DEADLINE = 30  # whole request, connect to last byte
+DEADLINE = 30  # whole URL check, HEAD and GET together, connect to last byte
+JOBS = 8  # entries checked in parallel
 REDIRECTS = (301, 302, 307, 308)
 UA = "awesome-agent-gamedev-audit"
 TODAY = dt.date.today()
@@ -75,16 +86,28 @@ def _open(opener, req):
         return r.status
 
 
+def _remaining(deadline_at: float) -> float:
+    return deadline_at - time.monotonic()
+
+
 def http_status(url: str) -> tuple[int | None, str | None]:
-    """Return (status, location) without following redirects; HEAD then GET."""
+    """Return (status, location) without following redirects; HEAD then GET.
+
+    HEAD and GET share one DEADLINE budget, so a URL takes at most DEADLINE
+    seconds even when a connect timeout comes back as URLError.
+    """
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *args, **kwargs):
             return None
     opener = urllib.request.build_opener(NoRedirect)
+    deadline_at = time.monotonic() + DEADLINE
     for method in ("HEAD", "GET"):
+        remaining = _remaining(deadline_at)
+        if remaining <= 0:
+            return None, None
         req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
         try:
-            return with_deadline(_open, opener, req), None
+            return with_deadline(_open, opener, req, deadline=remaining), None
         except urllib.error.HTTPError as err:
             if 300 <= err.code < 400:
                 return err.code, err.headers.get("Location")
@@ -93,7 +116,11 @@ def http_status(url: str) -> tuple[int | None, str | None]:
         except TimeoutError:
             # The total deadline passed; a GET would only wait again.
             return None, None
-        except (urllib.error.URLError, OSError):
+        except (urllib.error.URLError, OSError) as err:
+            reason = getattr(err, "reason", err)
+            if isinstance(reason, TimeoutError) or "timed out" in str(reason):
+                # A connect timeout: the server is not answering, GET would not either.
+                return None, None
             if method == "GET":
                 return None, None
     return None, None
@@ -163,6 +190,15 @@ def check(e) -> list[tuple[str, str]]:
             findings.append(("fix", f"HTTP {status} redirect to {location}"))
         elif status is None or status >= 500:
             findings.append(("check", f"HTTP {status or 'no response'}"))
+    ev_url = (e.get("evidence") or {}).get("url")
+    if ev_url and norm_url(ev_url) != norm_url(e["url"]):
+        status, location = http_status(ev_url)
+        if status in (404, 410):
+            findings.append(("fix", f"evidence URL {ev_url} returns HTTP {status}"))
+        elif status in REDIRECTS:
+            findings.append(("fix", f"evidence URL {ev_url}: HTTP {status} redirect to {location}"))
+        elif status is None or status >= 500:
+            findings.append(("check", f"evidence URL {ev_url}: HTTP {status or 'no response'}"))
     checked = dt.date.fromisoformat(str(e["evidence"]["checked"]))
     if (TODAY - checked).days > EVIDENCE_MAX_AGE_DAYS:
         findings.append(("recheck", f"commercial-use evidence read {checked}; re-read the terms"))
@@ -178,7 +214,12 @@ def parse_args(argv):
     parser.add_argument("--only", metavar="TEXT", action="append", default=[],
                         help="check only entries whose name or URL contains TEXT "
                              "(case-insensitive; repeatable)")
-    return parser.parse_args(argv)
+    parser.add_argument("--jobs", type=int, default=JOBS, metavar="N",
+                        help=f"entries checked in parallel (default {JOBS}; 1 = serial)")
+    args = parser.parse_args(argv)
+    if args.jobs < 1:
+        parser.error("--jobs must be at least 1")
+    return args
 
 
 def main(argv) -> int:
@@ -189,12 +230,14 @@ def main(argv) -> int:
         wanted = [t.lower() for t in args.only]
         entries = [e for e in entries
                    if any(t in e["name"].lower() or t in e["url"].lower() for t in wanted)]
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results = list(pool.map(check, entries))  # map keeps the input order
     rows = []
-    for e in entries:
-        for severity, msg in check(e):
+    for e, found in zip(entries, results):
+        for severity, msg in found:
             rows.append((severity, e["name"], e["url"], msg))
     order = SEVERITY_ORDER
-    rows.sort(key=lambda r: (order.index(r[0]), r[1].lower()))
+    rows.sort(key=lambda r: (order.index(r[0]), r[1].lower(), r[2].lower()))
     print(f"# Entry audit {TODAY}\n")
     print(f"Checked {len(entries)} entries.\n")
     if rows:

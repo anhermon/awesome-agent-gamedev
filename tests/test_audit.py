@@ -75,7 +75,9 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
                      "The repo isn’t frozen.", "Not  frozen", "not, frozen", "Not yet frozen",
                      "un-frozen", "semi-frozen", "not, as some claim, frozen", "Barely frozen",
                      "Nothing frozen", "not—frozen", "Frozen? No.", "Not refrozen", "never refrozen",
-                     "non-refrozen", "Refrozen? No."):
+                     "non-refrozen", "Refrozen? No.",
+                     "not so very frozen", "It is not so much frozen as dormant", "not so much a frozen repo",
+                     "It is not really, truly frozen", "isn't really, truly frozen"):
             with self.subTest(note=note):
                 self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
 
@@ -86,7 +88,8 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
                      "No new commits; frozen.", "Not maintained, but frozen by design.",
                      "No new commits and frozen by design", "no activity for years, frozen",
                      "not maintained, and it is frozen as a reference",
-                     "The repo has no issues open and no PRs, and is frozen"):
+                     "The repo has no issues open and no PRs, and is frozen",
+                     "No longer maintained, so frozen", "The project is not dead, frozen"):
             with self.subTest(note=note):
                 sev = severities(e(frozen=True, agent_notes=note), ARCHIVED)
                 self.assertIn("note", sev)
@@ -133,6 +136,21 @@ class HttpAuditTest(unittest.TestCase):
         with self.assertRaises(SystemExit) as cm, mock.patch("sys.stdout"):
             audit.parse_args(["--help"])
         self.assertEqual(cm.exception.code, 0)
+
+    def test_evidence_url_redirect_is_fix(self):
+        entry = {**copy.deepcopy(WEB), "evidence": {"url": "https://example.com/pricing", "quote": "q",
+                                                     "checked": "2026-12-06"}}
+        with mock.patch.object(audit, "http_status",
+                               side_effect=lambda u: (301, "https://example.com/pricing/")
+                               if u.endswith("/pricing") else (200, None)):
+            self.assertEqual(audit.check(entry),
+                             [("fix", "evidence URL https://example.com/pricing: HTTP 301 redirect to https://example.com/pricing/")])
+
+    def test_jobs_must_be_positive(self):
+        with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
+            audit.parse_args(["--jobs", "0"])
+        self.assertEqual(audit.parse_args(["--jobs", "3"]).jobs, 3)
+        self.assertEqual(audit.parse_args([]).jobs, audit.JOBS)
 
 
 class FrozenFieldValidationTest(unittest.TestCase):
