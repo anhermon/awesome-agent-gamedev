@@ -19,8 +19,11 @@ timeout, so a server that holds a connection open or trickles bytes cannot
 stall the run.
 
 The evidence URL of each entry is checked too (when it differs from the entry
-URL), because quoted terms live there; a dead or redirected evidence URL is
-"fix" or "check", never "remove".
+URL), because quoted terms live there. Evidence-URL findings use the
+"evidence" severity and are listed in their own section, so they never make
+the audit actionable on their own. A redirect that changes only the scheme,
+"www.", a trailing slash or a leading locale segment (for example /en-us/)
+points at the same page and is not reported.
 
 Entries are checked in parallel by a thread pool (--jobs, default 8). The
 report is sorted by severity, entry name and URL, so it does not depend on
@@ -35,9 +38,11 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import os
 import sys
 import threading
+import urllib.parse
 import time
 from concurrent.futures import ThreadPoolExecutor
 import urllib.error
@@ -144,8 +149,33 @@ def github(owner: str, repo: str):
         return None, None
 
 
-SEVERITY_ORDER = ["remove", "fix", "recheck", "check", "watch", "note"]
+SEVERITY_ORDER = ["remove", "fix", "recheck", "check", "watch", "note", "evidence"]
 ACTIONABLE = ("remove", "fix", "recheck")
+
+
+LOCALE_SEGMENT = re.compile(r"^[a-z]{2}(?:-[a-z]{2})?$")
+# Two-letter first path segments that are not locales.
+NOT_LOCALE = {"vr", "ai", "go", "id", "3d", "2d"}
+
+
+def canonical_page(url: str) -> tuple[str, str]:
+    """(host without www, path) with scheme, trailing slash and a leading locale segment removed."""
+    parts = urllib.parse.urlsplit(url)
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    segments = [seg for seg in parts.path.split("/") if seg]
+    if segments and LOCALE_SEGMENT.match(segments[0].lower()) and segments[0].lower() not in NOT_LOCALE:
+        segments = segments[1:]
+    path = "/".join(segments)
+    if parts.query:
+        path += "?" + parts.query
+    return host, path
+
+
+def same_page(url: str, target: str) -> bool:
+    """True when target differs from url only by scheme, www, trailing slash or a locale prefix."""
+    return canonical_page(url) == canonical_page(target)
 
 
 def is_frozen_knowledge(e) -> bool:
@@ -194,11 +224,13 @@ def check(e) -> list[tuple[str, str]]:
     if ev_url and norm_url(ev_url) != norm_url(e["url"]):
         status, location = http_status(ev_url)
         if status in (404, 410):
-            findings.append(("fix", f"evidence URL {ev_url} returns HTTP {status}"))
+            findings.append(("evidence", f"evidence URL {ev_url} returns HTTP {status}"))
         elif status in REDIRECTS:
-            findings.append(("fix", f"evidence URL {ev_url}: HTTP {status} redirect to {location}"))
+            target = urllib.parse.urljoin(ev_url, location) if location else None
+            if not (target and same_page(ev_url, target)):
+                findings.append(("evidence", f"evidence URL {ev_url}: HTTP {status} redirect to {location}"))
         elif status is None or status >= 500:
-            findings.append(("check", f"evidence URL {ev_url}: HTTP {status or 'no response'}"))
+            findings.append(("evidence", f"evidence URL {ev_url}: HTTP {status or 'no response'}"))
     checked = dt.date.fromisoformat(str(e["evidence"]["checked"]))
     if (TODAY - checked).days > EVIDENCE_MAX_AGE_DAYS:
         findings.append(("recheck", f"commercial-use evidence read {checked}; re-read the terms"))
@@ -240,12 +272,22 @@ def main(argv) -> int:
     rows.sort(key=lambda r: (order.index(r[0]), r[1].lower(), r[2].lower()))
     print(f"# Entry audit {TODAY}\n")
     print(f"Checked {len(entries)} entries.\n")
-    if rows:
+    main_rows = [r for r in rows if r[0] != "evidence"]
+    evidence_rows = [r for r in rows if r[0] == "evidence"]
+    if main_rows:
         print("| Action | Entry | Finding |\n| --- | --- | --- |")
-        for severity, name, url, msg in rows:
+        for severity, name, url, msg in main_rows:
             print(f"| {severity} | [{name}]({url}) | {msg} |")
     else:
         print("Nothing to act on.")
+    if evidence_rows:
+        print("\n## Evidence URLs (not actionable)\n")
+        print("Dead or moved evidence (licence or pricing) pages. Redirects that change only the "
+              "scheme, `www.`, a trailing slash or a leading locale segment are not listed. "
+              "These rows never make the audit actionable on their own.\n")
+        print("| Entry | Finding |\n| --- | --- |")
+        for _, name, url, msg in evidence_rows:
+            print(f"| [{name}]({url}) | {msg} |")
     actionable = any(r[0] in ACTIONABLE for r in rows)
     if status_file:
         with open(status_file, "w") as fh:
