@@ -4600,7 +4600,8 @@
     "checked": "2026-12-06"
    },
    "last_commit": "2021-08-05",
-   "agent_notes": "Stable reference (not maintained, intentionally frozen). Read Source/Player/Player.cs for concrete platformer-feel numbers (JumpGraceTime = 0.1f, VarJumpTime = .2f).",
+   "frozen": true,
+   "agent_notes": "Frozen knowledge reference; the repository is archived but the released source is stable. Read Source/Player/Player.cs for concrete platformer-feel numbers (JumpGraceTime = 0.1f, VarJumpTime = .2f).",
    "group": "Game design",
    "section_title": "Combat, movement, and game feel"
   },

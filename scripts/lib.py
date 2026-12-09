@@ -86,6 +86,15 @@ def validate(sections, entries, declined) -> list[str]:
             problems.append(f"{where}: tier must be one of {TIERS}")
         if e["kind"] not in KINDS:
             problems.append(f"{where}: kind must be one of {KINDS}")
+        # Q1 exception: only a knowledge entry whose agent_notes say it is
+        # frozen may be marked frozen: true (scripts/audit.py relies on this).
+        if "frozen" in e:
+            if e["frozen"] is not True:
+                problems.append(f"{where}: frozen must be true, or omitted")
+            if e["kind"] != "knowledge":
+                problems.append(f"{where}: frozen is only allowed on kind: knowledge")
+            if "frozen" not in str(e.get("agent_notes", "")).lower():
+                problems.append(f"{where}: frozen: true needs agent_notes saying it is frozen")
         if not str(e["url"]).startswith(("https://", "http://")):
             problems.append(f"{where}: url must be http(s)")
         desc = str(e["description"]).strip()
