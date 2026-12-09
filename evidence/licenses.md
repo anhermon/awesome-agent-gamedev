@@ -719,6 +719,15 @@ on; this file is a starting point, not legal advice.
 - **Move One (Move AI)** (paid, Proprietary EULA (Move One App EULA)) - [source](https://move.ai/move-one-app-eula), read 2026-12-06: "Move AI hereby grants to you a worldwide, royalty-free, fully paid-up, non-exclusive transferable, sublicensable licence of all Intellectual Property Rights it owns in the Output"
 - **Plask Motion** (paid, Proprietary terms) - [source](https://plask.ai/), read 2026-12-06: "All copyrights and intellectual property rights for animations created by subscribers in Plask belong to the users themselves."
 - **ActorCore (Reallusion)** (paid, Reallusion Content EULA (Standard License), updated 2026-11-01) - [source](https://www.reallusion.com/Content/EULA/EULA.htm), read 2026-12-06: "sell, and redistribute them for use in commercial games ... provided that the Content is fully integrated, compiled, or packaged into the final application"
+- **KayKit Character Animations** (free, CC0 1.0) - [source](https://kaylousberg.itch.io/kaykit-character-animations), read 2026-12-09: "Free for personal and commercial use, no attribution required. (CC0 Licensed)"
+- **Godot docs: Using AnimationTree (state machines, blend trees, root motion)** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
+- **Godot docs: Retargeting 3D skeletons** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
+- **Godot docs: Animation track types** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
+- **Godot docs: SpringBoneSimulator3D** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
+- **Inverse Kinematics Returns to Godot 4.6 (Godot blog)** (free, Free to read (Godot website)) - [source](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/), read 2026-12-09: "In Godot 4.6, IK is back in 3D!"
+- **Animation Bootcamp: An Indie Approach to Procedural Animation (David Rosen, GDC 2014)** (free, Free on GDC's YouTube channel (all rights reserved)) - [source](https://www.youtube.com/watch?v=LNidsMesxSE), read 2026-12-09: "YouTube page: title "Animation Bootcamp: An Indie Approach to Procedural Animation", channel "GDC Festival of Gaming""
+- **Game Anim (Jonathan Cooper)** (free, Free to read (all rights reserved)) - [source](https://www.gameanim.com/), read 2026-12-09: "Site title "Home - Game Anim"; publisher schema "Video Game Animation Explained""
+- **godot-motion-matching** (free, MIT) - [source](https://github.com/GuilhermeGSousa/godot-motion-matching/blob/master/LICENSE.md), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy"
 
 ## Characters and avatars
 
@@ -735,6 +744,7 @@ on; this file is a starting point, not legal advice.
 - **Blender Studio characters & rigs** (free, CC-BY-4.0) - [source](https://studio.blender.org/terms-and-conditions/), read 2026-12-06: "all digital content (webpages, video, artwork, 3D data) is available under the Creative Commons Attribution 4.0."
 - **Character Creator (Reallusion)** (paid, Reallusion EULA / Content License (Standard License)) - [source](https://www.reallusion.com/license/content.html), read 2026-12-06: "for use in commercial games, XR projects and interactive services, one Standard License only grants outputs for one single character."
 - **Daz 3D Interactive License** (paid, Proprietary (Daz Interactive License)) - [source](https://www.daz3d.com/interactive-license-info), read 2026-12-06: "An Interactive License is required when using or distributing 3D content from the Daz 3D store"
+- **Kenney Animated Characters (Protagonists)** (free, CC0 1.0) - [source](https://kenney.nl/assets/animated-characters-protagonists), read 2026-12-09: "CC0 License 10 assets Animated"
 
 ## Terrain and environments
 
@@ -1122,6 +1132,8 @@ on; this file is a starting point, not legal advice.
 - **AltTester Unity SDK + AltTester Desktop MCP/CLI** (paid, GPL-3.0 (SDK); Proprietary (AltTester Desktop)) - [source](https://alttester.com/pricing/), read 2026-12-06: "AltTester ® Pro ... €75 +VAT / seat / month ... AltTester ® MCP Server Connect AltTester ® to your AI assistant via MCP"
 - **nunu.ai** (paid, Proprietary service) - [source](https://nunu.ai), read 2026-12-06: "just like a human would"
 - **modl.ai** (paid, Proprietary service) - [source](https://modl.ai), read 2026-12-06: "The agent's goal is to test, not to win."
+- **claude-video (watch skill)** (free, MIT) - [source](https://github.com/bradautomates/claude-video/blob/main/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy"
+- **Godot docs: Creating movies (Movie Maker mode)** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
 
 ## Crash reporting and playtesting
 

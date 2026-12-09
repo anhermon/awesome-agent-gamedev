@@ -28,7 +28,7 @@ Each line reads: `name - what it does. licence · commercial conditions.`
 | Give the agent game-dev workflows | [Agent skills, plugins, and rules](#agent-skills-plugins-and-rules) |
 | Get placeholder art that can ship | CC0 packs under [2D assets](#2d-assets-icons-and-fonts) and [3D models, materials, and HDRIs](#3d-models-materials-and-hdris) |
 | Generate art, models, or sound for a commercial game | [Generative AI](#generative-ai): read each entry's minimum plan, then Steam's AI disclosure in [Distribution](#build-cicd-and-distribution) |
-| Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation) |
+| Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation); for agent-made 3D attacks, the [3D animation guide](guides/3d-animation-for-agents.md) |
 | Balance numbers, drop rates, or an economy | [Balancing and economy](#balancing-and-economy) and the simulation recipe below |
 | Make combat and movement feel good | [Combat, movement, and game feel](#combat-movement-and-game-feel), [Physics](#physics) |
 | Reuse inventory, dialogue, save, quest, or state-machine code | [Reusable gameplay systems and addons](#reusable-gameplay-systems-and-addons) |
@@ -54,5 +54,7 @@ Patterns from a production game built by several coding agents in Godot, using t
 **Check the look with numbers.** Capture frames from a fixed seed and camera, measure the art-direction targets that matter (share of deep-dark pixels, warm light around the action, contrast in key areas), and fail the check when a change drifts out of the bands. It catches lighting regressions that unit tests cannot.
 
 **Build sound effects by layering, then match loudness.** Layer a transient, a body, and a tail from CC0 recordings, pitch for weight, normalise each category to a target loudness (EBU R128 / LUFS via ffmpeg's `loudnorm` or pyloudnorm) with a peak limit, and record each layer's source in the credits manifest.
+
+**Retime library clips, then let the agent watch.** Agents should not invent attack keyframes. Start from a CC0 clip, write the move's timing as data (anticipation, pose hold, strike frames, contact frame, hit-stop), retime the clip in code, fire effects, sound, and shake from one method-track key on the contact frame, and add IK foot locks and spring bones. Then measure foot slide and hold lengths headlessly, record the move with Godot's Movie Maker, slow it down, and have the agent review the frames with a watch skill against a checklist. The full pipeline, two ready-to-paste skills, and the scripts are in the [3D animation guide](guides/3d-animation-for-agents.md).
 
 **Profile against a fixed scenario and diff refs.** Profile the same seeded late-game scenario on two git refs and produce differential flamegraphs (what grew, what shrank) before claiming a performance win.

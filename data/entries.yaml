@@ -16647,3 +16647,161 @@
     url: https://partner.steamgames.com/doc/gettingstarted/appfee
     quote: you can now simply pay a $100 USD (or equivalent) fee for each new app you wish to distribute on Steam.
     checked: '2026-12-06'
+- name: claude-video (watch skill)
+  url: https://github.com/bradautomates/claude-video
+  section: testing
+  tier: free
+  kind: skill
+  description: Agent skill and Claude Code/Codex plugin that turns a local or online video into timestamped frames and a transcript for the agent to read, or hands it to Gemini, so an agent can review recorded gameplay or animation.
+  license: MIT
+  commercial: Dev tool; nothing ships in your game. The optional Gemini engine is billed by Google per token.
+  evidence:
+    url: https://github.com/bradautomates/claude-video/blob/main/LICENSE
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy
+    checked: '2026-12-09'
+  last_commit: '2026-09-25'
+  agent_notes: 'Local engine needs only Python 3.10+ and ffmpeg (yt-dlp for URLs) and runs headless on Linux. It samples at most 2 fps and drops near-duplicate frames, so for animation slow the clip (setpts) by render_fps/2 and pass --no-dedup, or pose holds vanish. Gemini engine needs GEMINI_API_KEY.'
+- name: KayKit Character Animations
+  url: https://kaylousberg.itch.io/kaykit-character-animations
+  section: animation-3d
+  tier: free
+  kind: asset
+  description: 161 humanoid animations for KayKit Rig_Medium and Rig_Large characters (movement, one- and two-handed melee, blocking, ranged, spellcasting, emotes) in FBX and glTF, retargetable to other humanoids.
+  license: CC0 1.0
+  commercial: CC0, no attribution; the author asks not to resell unmodified copies. Paid tier adds .blend sources.
+  evidence:
+    url: https://kaylousberg.itch.io/kaykit-character-animations
+    quote: Free for personal and commercial use, no attribution required. (CC0 Licensed)
+    checked: '2026-12-09'
+  agent_notes: Pairs with the free KayKit character packs on the same rigs; use Godot's BoneMap/SkeletonProfileHumanoid to retarget onto another rig.
+- name: Kenney Animated Characters (Protagonists)
+  url: https://kenney.nl/assets/animated-characters-protagonists
+  section: characters
+  tier: free
+  kind: asset
+  description: Ten skinnable low-poly hero characters with four body types and ten shared animations, in FBX and GLB.
+  license: CC0 1.0
+  commercial: CC0, no attribution required.
+  evidence:
+    url: https://kenney.nl/assets/animated-characters-protagonists
+    quote: CC0 License 10 assets Animated
+    checked: '2026-12-09'
+  agent_notes: Version 1.2 (2026-11-30) added GLB files, which import into Godot directly.
+- name: 'Godot docs: Using AnimationTree (state machines, blend trees, root motion)'
+  url: https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Official guide to AnimationTree blend trees, state machines, one-shots and root motion extraction with get_root_motion_position() for CharacterBody3D movement.
+  license: CC BY 3.0 (docs); MIT (class reference)
+  commercial: Docs content is CC BY 3.0; reuse needs attribution to the Godot community.
+  evidence:
+    url: https://github.com/godotengine/godot-docs/blob/master/README.md
+    quote: all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license
+    checked: '2026-12-09'
+  agent_notes: Root motion needs a root bone at foot level selected as root_motion_track; apply the delta through the body's basis, then move_and_slide().
+- name: 'Godot docs: Retargeting 3D skeletons'
+  url: https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Official guide to sharing animations between rigs at import time with BoneMap and SkeletonProfileHumanoid, including rest-pose fixing and bone renaming.
+  license: CC BY 3.0 (docs); MIT (class reference)
+  commercial: Docs content is CC BY 3.0; reuse needs attribution to the Godot community.
+  evidence:
+    url: https://github.com/godotengine/godot-docs/blob/master/README.md
+    quote: all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license
+    checked: '2026-12-09'
+  agent_notes: Lets one CC0 clip library (KayKit, Quaternius UAL) drive every humanoid in a project.
+- name: 'Godot docs: Animation track types'
+  url: https://docs.godotengine.org/en/stable/tutorials/animation/animation_track_types.html
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Official reference for AnimationPlayer track types, including Call Method, Audio Playback and Bezier tracks used to fire effects, sounds and camera shake on an exact animation frame.
+  license: CC BY 3.0 (docs); MIT (class reference)
+  commercial: Docs content is CC BY 3.0; reuse needs attribution to the Godot community.
+  evidence:
+    url: https://github.com/godotengine/godot-docs/blob/master/README.md
+    quote: all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license
+    checked: '2026-12-09'
+  agent_notes: Put one Call Method key on the contact frame and start VFX, audio, hit-stop and shake from that handler rather than from timers.
+- name: 'Godot docs: SpringBoneSimulator3D'
+  url: https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Class reference for the SkeletonModifier3D that adds spring-driven secondary motion to bone chains such as hair, scarves, capes and tails, with stiffness, drag, gravity and collision shapes per chain.
+  license: CC BY 3.0 (docs); MIT (class reference)
+  commercial: Class reference text is MIT; docs content is CC BY 3.0.
+  evidence:
+    url: https://github.com/godotengine/godot-docs/blob/master/README.md
+    quote: all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license
+    checked: '2026-12-09'
+  agent_notes: The rig needs bones in the cloth; the skeleton must not be scaled. Does not support Y-shaped branching chains.
+- name: Inverse Kinematics Returns to Godot 4.6 (Godot blog)
+  url: https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Engine developer's explanation of the Godot 4.6 IK modifiers (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D), which are deterministic, and how they combine with BoneConstraint3D and other SkeletonModifier3D nodes.
+  license: Free to read (Godot website)
+  commercial: Free-to-read knowledge; the engine features it describes are MIT.
+  evidence:
+    url: https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/
+    quote: In Godot 4.6, IK is back in 3D!
+    checked: '2026-12-09'
+  agent_notes: Use TwoBoneIK3D with a pole node for foot locking and planting; it is closed-form and deterministic, which keeps headless tests stable.
+- name: 'Animation Bootcamp: An Indie Approach to Procedural Animation (David Rosen, GDC 2014)'
+  url: https://www.youtube.com/watch?v=LNidsMesxSE
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Talk on getting fluid, responsive character animation from very few keyframes using interpolation, physics and IK, with examples from Overgrowth and Receiver.
+  license: Free on GDC's YouTube channel (all rights reserved)
+  commercial: Free-to-read knowledge; nothing ships in your game, so commercial use of the ideas is unrestricted.
+  evidence:
+    url: https://www.youtube.com/watch?v=LNidsMesxSE
+    quote: 'YouTube page: title "Animation Bootcamp: An Indie Approach to Procedural Animation", channel "GDC Festival of Gaming"'
+    checked: '2026-12-09'
+  agent_notes: The technique closest to what coding agents do well; pair with Godot's SkeletonModifier3D nodes.
+- name: Game Anim (Jonathan Cooper)
+  url: https://www.gameanim.com/
+  section: animation-3d
+  tier: free
+  kind: knowledge
+  description: Articles by the author of Game Anim, Video Game Animation Explained on game-specific animation craft such as responsiveness versus anticipation, cancel windows, root motion and combat animation.
+  license: Free to read (all rights reserved)
+  commercial: Free-to-read knowledge; the book of the same name is sold separately.
+  evidence:
+    url: https://www.gameanim.com/
+    quote: 'Site title "Home - Game Anim"; publisher schema "Video Game Animation Explained"'
+    checked: '2026-12-09'
+  agent_notes: Use its vocabulary in animation skills and prompts; name the principle, not an adjective.
+- name: godot-motion-matching
+  url: https://github.com/GuilhermeGSousa/godot-motion-matching
+  section: animation-3d
+  tier: free
+  kind: plugin
+  description: GDExtension that adds motion matching to Godot 4.4+ AnimationTree, picking the best-matching frame from a pose database built from root-motion locomotion clips.
+  license: MIT
+  commercial: 'Permissive licence: commercial use allowed; keep the licence notice.'
+  evidence:
+    url: https://github.com/GuilhermeGSousa/godot-motion-matching/blob/master/LICENSE.md
+    quote: Permission is hereby granted, free of charge, to any person obtaining a copy
+    checked: '2026-12-09'
+  last_commit: '2026-11-10'
+  agent_notes: Needs clips with root motion and a root bone at foot level. Suited to locomotion, not authored attacks.
+- name: 'Godot docs: Creating movies (Movie Maker mode)'
+  url: https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html
+  section: testing
+  tier: free
+  kind: knowledge
+  description: Official guide to recording a 2D or 3D scene offline to AVI, PNG sequence or OGV at a fixed frame rate with --write-movie, so every frame is captured regardless of render speed.
+  license: CC BY 3.0 (docs); MIT (class reference)
+  commercial: Docs content is CC BY 3.0; reuse needs attribution to the Godot community.
+  evidence:
+    url: https://github.com/godotengine/godot-docs/blob/master/README.md
+    quote: all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license
+    checked: '2026-12-09'
+  agent_notes: 'On Linux without a GPU, 3D still records with --rendering-method gl_compatibility --rendering-driver opengl3 under xvfb-run (Mesa llvmpipe); checked with Godot 4.7.2. The output folder must exist first.'
