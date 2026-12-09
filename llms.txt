@@ -729,7 +729,7 @@ Query locally: python3 scripts/query.py --help
 - [World Machine](https://www.world-machine.com) [paid, tool, Proprietary]: Node-based procedural terrain generator exporting heightmaps and splat maps.
 - [Gaea (QuadSpinner)](https://quadspinner.com) [paid, tool, Proprietary EULA]: Node-based terrain design tool with erosion simulation and heightmap/mask export.
 - [World Creator](https://www.bitethebytes.com/products/world-creator) [paid, tool, Proprietary EULA]: GPU-based realtime terrain and landscape generator with erosion, biomes and texturing, exporting heightmaps, splatmaps and meshes to engines.
-- [LibreTerrain](https://gitlab.com/libreterrain/libreterrain) [free, tool, MIT OR Apache-2.0]: Free node-based terrain authoring application with noise, erosion, water, colour and vegetation graphs, a built-in MCP server for AI assistants, and import helpers for Unreal Engine, Blender and Godot. Agent: MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge without the editor.
+- [LibreTerrain](https://gitlab.com/libreterrain/libreterrain) [free, tool, MIT OR Apache-2.0]: Free node-based terrain authoring application with noise, erosion, water, colour and vegetation graphs, a built-in MCP server for AI assistants, and import helpers for Unreal Engine, Blender and Godot. Agent: MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge without the editor. Upstream marks the Unreal import helper untested in Unreal, including its native editor bridge.
 
 ## Generative AI
 

@@ -11917,7 +11917,7 @@
     "checked": "2026-12-09"
    },
    "last_commit": "2026-11-16",
-   "agent_notes": "MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge without the editor.",
+   "agent_notes": "MCP over local HTTP (127.0.0.1:17428/mcp) while the editor is open, or the libreterrain-mcp stdio bridge without the editor. Upstream marks the Unreal import helper untested in Unreal, including its native editor bridge.",
    "group": "3D art",
    "section_title": "Terrain and environments"
   },
