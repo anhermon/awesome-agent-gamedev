@@ -1431,7 +1431,7 @@
   url: https://github.com/Roboter-Schlafen-Nicht/rsn-game-qa
   date: '2026-12-09'
   rule: Q2
-  reason: 'Alpha (0.1.0a1); 301 commits between 2026-02-18 and 2026-03-16, nothing since; supports three browser games
+  reason: 'Alpha (0.1.0a1); 301 commits between 2026-02-02 and 2026-03-16, nothing since; supports three browser games
     through headless Selenium. MIT.'
   evidence_url: https://github.com/Roboter-Schlafen-Nicht/rsn-game-qa
 - name: sebastiankurvers-dev/agent-bridge-for-unity

@@ -1155,7 +1155,7 @@ on; this file is a starting point, not legal advice.
 - **rust-minidump** (free, MIT) - [source](https://raw.githubusercontent.com/rust-minidump/rust-minidump/HEAD/LICENSE), read 2026-12-06: "MIT License Copyright (c) 2015-2023 rust-minidump contributors"
 - **GlitchTip** (free, MIT) - [source](https://gitlab.com/glitchtip/glitchtip-backend/-/blob/master/LICENSE), read 2026-12-06: "MIT License Copyright (c) 2019 GlitchTip"
 - **Firebase Crashlytics** (free, Proprietary (Google APIs Terms)) - [source](https://firebase.google.com/pricing), read 2026-12-06: "Mobile apps | No-cost | No-cost"
-- **BetaHub** (free, Proprietary SaaS) - [source](https://betahub.io/pricing), read 2026-12-06: "1,000 bug reports, suggestions and tickets / 30 days"
+- **BetaHub** (free, Proprietary SaaS) - [source](https://betahub.io/pricing/), read 2026-12-06: "1,000 bug reports, suggestions and tickets / 30 days"
 - **Games User Research SIG (IGDA)** (free, All rights reserved (free to read)) - [source](https://www.gamesur.com/), read 2026-12-06: "Games User Research (GUR) fosters a vibrant community for research professionals."
 - **Games User Research (Steve Bromley)** (free, All rights reserved (free to read)) - [source](https://gamesuserresearch.com/), read 2026-12-06: "Join over 3,000 games industry subscribers receiving our monthly playtesting guides."
 - **PlaytestCloud** (paid, Proprietary SaaS) - [source](https://www.playtestcloud.com/), read 2026-12-06: "Indie Studios Special pricing for small studios"

@@ -893,7 +893,7 @@
   section: mcp-engines
   tier: free
   kind: plugin
-  description: Unreal Engine 5.4+ editor plugin and agent skill giving AI agents a typed Python surface (26 libraries, 1388 functions) to inspect and author animation assets, Control Rig, Niagara and Blueprints, with an AST preflight against hallucinated calls.
+  description: Unreal Engine 5.3+ editor plugin and agent skill giving AI agents a typed Python surface (26 libraries, 1388 functions) to inspect and author animation assets, Control Rig, Niagara and Blueprints, with an AST preflight against hallucinated calls.
   license: MIT
   commercial: 'Open-source tool; no rights claimed over projects or output it helps create.'
   evidence:
@@ -9337,7 +9337,7 @@
   last_commit: '2026-02-23'
   agent_notes: JSON metadata is machine-readable for agents.
 - name: Blender Studio characters & rigs
-  url: https://studio.blender.org
+  url: https://studio.blender.org/welcome/
   section: characters
   tier: free
   kind: asset
@@ -14459,7 +14459,7 @@
     quote: Mobile apps | No-cost | No-cost
     checked: '2026-12-06'
 - name: BetaHub
-  url: https://betahub.io/pricing
+  url: https://betahub.io/pricing/
   section: crash-reporting
   tier: free
   kind: service
@@ -14468,7 +14468,7 @@
   license: Proprietary SaaS
   commercial: Free Basic plan (2 projects, 1 developer, 1,000 reports/30 days); Standard $26/dev/mo.
   evidence:
-    url: https://betahub.io/pricing
+    url: https://betahub.io/pricing/
     quote: 1,000 bug reports, suggestions and tickets / 30 days
     checked: '2026-12-06'
 - name: Games User Research SIG (IGDA)
@@ -15072,7 +15072,7 @@
     quote: Free forever. Pipelines, unlimited workflow steps, full CI/CD toolkit; scale with Pay-As-You-Go.
     checked: '2026-12-06'
 - name: Buildkite
-  url: https://buildkite.com/
+  url: https://buildkite.com/home/
   section: ci-distribution
   tier: free
   kind: service

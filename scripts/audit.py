@@ -3,7 +3,8 @@
 
 GitHub repositories are checked through the GitHub API: gone, archived,
 renamed, or with no push in 12 months (9 months puts it on the watch list).
-Other links get an HTTP check: dead, erroring, or permanently redirected.
+Other links get an HTTP check: dead, erroring, or redirected (301, 302, 307
+or 308; the list links the final page).
 Archived repositories that are marked as frozen knowledge references
 (`frozen: true` on a `knowledge` entry whose agent_notes say it is frozen;
 see the Q1 exception in CONTRIBUTING.md) are listed as "note", not "remove".
@@ -13,15 +14,22 @@ flagged for a re-read, because pricing pages and terms change.
 
 It cannot tell whether a licence changed; that is the evidence re-read.
 
-Usage: GITHUB_TOKEN=... python3 scripts/audit.py [--status-file PATH]
+Every request has a total deadline (DEADLINE seconds), not just a socket
+timeout, so a server that holds a connection open or trickles bytes cannot
+stall the run.
+
+Usage: GITHUB_TOKEN=... python3 scripts/audit.py [--status-file PATH] [--only TEXT]
 Prints a Markdown report; with --status-file writes "actionable" or "clean".
+Run with --help for the options.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import json
 import os
 import sys
+import threading
 import urllib.error
 import urllib.request
 
@@ -30,9 +38,41 @@ from lib import GITHUB_REPO, load, says_frozen
 STALE_DAYS = 365
 WARN_DAYS = 270
 EVIDENCE_MAX_AGE_DAYS = 180
-TIMEOUT = 20
+TIMEOUT = 20  # per socket operation
+DEADLINE = 30  # whole request, connect to last byte
+REDIRECTS = (301, 302, 307, 308)
 UA = "awesome-agent-gamedev-audit"
 TODAY = dt.date.today()
+
+
+def with_deadline(fn, *args, deadline=None):
+    """Run fn(*args) and return its result, or raise TimeoutError after deadline seconds.
+
+    The worker is a daemon thread, so one left hanging cannot keep the process alive.
+    """
+    if deadline is None:
+        deadline = DEADLINE
+    result = {}
+
+    def run():
+        try:
+            result["value"] = fn(*args)
+        except BaseException as err:  # re-raised in the caller's thread
+            result["error"] = err
+
+    worker = threading.Thread(target=run, daemon=True)
+    worker.start()
+    worker.join(deadline)
+    if worker.is_alive():
+        raise TimeoutError(f"no complete answer within {deadline} s")
+    if "error" in result:
+        raise result["error"]
+    return result["value"]
+
+
+def _open(opener, req):
+    with opener.open(req, timeout=TIMEOUT) as r:
+        return r.status
 
 
 def http_status(url: str) -> tuple[int | None, str | None]:
@@ -44,14 +84,16 @@ def http_status(url: str) -> tuple[int | None, str | None]:
     for method in ("HEAD", "GET"):
         req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
         try:
-            with opener.open(req, timeout=TIMEOUT) as r:
-                return r.status, None
+            return with_deadline(_open, opener, req), None
         except urllib.error.HTTPError as err:
             if 300 <= err.code < 400:
                 return err.code, err.headers.get("Location")
             if method == "GET":
                 return err.code, None
-        except (urllib.error.URLError, TimeoutError, OSError):
+        except TimeoutError:
+            # The total deadline passed; a GET would only wait again.
+            return None, None
+        except (urllib.error.URLError, OSError):
             if method == "GET":
                 return None, None
     return None, None
@@ -63,9 +105,12 @@ def github(owner: str, repo: str):
         headers={"User-Agent": UA, "Accept": "application/vnd.github+json",
                  **({"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"}
                     if os.environ.get("GITHUB_TOKEN") else {})})
-    try:
+
+    def fetch():
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
             return r.status, json.load(r)
+    try:
+        return with_deadline(fetch)
     except urllib.error.HTTPError as err:
         return err.code, None
     except (urllib.error.URLError, TimeoutError, OSError):
@@ -114,8 +159,8 @@ def check(e) -> list[tuple[str, str]]:
         status, location = http_status(e["url"])
         if status in (404, 410):
             findings.append(("remove", f"HTTP {status}"))
-        elif status in (301, 308):
-            findings.append(("fix", f"permanent redirect to {location}"))
+        elif status in REDIRECTS:
+            findings.append(("fix", f"HTTP {status} redirect to {location}"))
         elif status is None or status >= 500:
             findings.append(("check", f"HTTP {status or 'no response'}"))
     checked = dt.date.fromisoformat(str(e["evidence"]["checked"]))
@@ -124,9 +169,26 @@ def check(e) -> list[tuple[str, str]]:
     return findings
 
 
+def parse_args(argv):
+    parser = argparse.ArgumentParser(
+        description="Audit every entry in data/entries.yaml and print a Markdown report.",
+        epilog="Set GITHUB_TOKEN to raise the GitHub API rate limit.")
+    parser.add_argument("--status-file", metavar="PATH",
+                        help='write "actionable" or "clean" to PATH')
+    parser.add_argument("--only", metavar="TEXT", action="append", default=[],
+                        help="check only entries whose name or URL contains TEXT "
+                             "(case-insensitive; repeatable)")
+    return parser.parse_args(argv)
+
+
 def main(argv) -> int:
-    status_file = argv[argv.index("--status-file") + 1] if "--status-file" in argv else None
+    args = parse_args(argv)
+    status_file = args.status_file
     _, entries, _ = load()
+    if args.only:
+        wanted = [t.lower() for t in args.only]
+        entries = [e for e in entries
+                   if any(t in e["name"].lower() or t in e["url"].lower() for t in wanted)]
     rows = []
     for e in entries:
         for severity, msg in check(e):
