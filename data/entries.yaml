@@ -9589,13 +9589,16 @@
   kind: service
   description: Hosted image and video generator with game-asset models, fine-tuning, a canvas editor and a REST API.
   license: Proprietary ToS
-  commercial: Free plan outputs may be used commercially, but they are public and Leonardo owns them. Paid plans make outputs
-    private and give you full ownership; use paid for assets you need to own.
+  commercial: Generations can be used commercially on every plan, including Free. Leonardo.Ai owns Free Generations and
+    gives you a perpetual, royalty-free licence that includes commercial use; you own Paid Generations. Private or public
+    is separate from ownership, and anyone, Free users included, can generate privately (Private Mode is on by default).
   evidence:
-    url: https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage
-    quote: Leonardo.Ai allows you to use the website for both personal and commercial purposes
-    checked: '2026-12-06'
-  agent_notes: REST API, so agents can batch-generate. Use a paid plan if you need ownership or private generations.
+    url: https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership
+    quote: As between you and Leonardo.Ai, Leonardo.Ai owns Free Generations. You get a perpetual, worldwide, royalty-free
+      licence to use, reproduce, modify and distribute them for any lawful purpose, including commercial purposes.
+    checked: '2026-12-09'
+  agent_notes: REST API, so agents can batch-generate. Use a paid plan if you need to own the outputs. Privacy does not
+    need a paid plan; Private Mode is available to Free users and is on by default at the start of each session.
 - name: Ludo.ai
   url: https://ludo.ai
   section: genai-image
@@ -9960,13 +9963,15 @@
   description: Serverless generative media API hosting 600+ image, video, 3D and audio models (FLUX, Veo, Kling, Hunyuan,
     TRELLIS etc.) with queue, webhooks and LoRA training.
   license: Proprietary ToS (plus each model's licence)
-  commercial: Pay-per-use; fal claims no IP in outputs, but third-party model terms apply per model (e.g. FLUX dev / Hunyuan
-    restrictions).
+  commercial: Pay-per-use; check who owns outputs, because fal's current terms of service do not say whether fal claims
+    rights in Output Content. Third-party model terms apply per model (e.g. FLUX dev / Hunyuan restrictions).
   evidence:
-    url: https://fal.ai/terms
+    url: https://fal.ai/legal/terms-of-service
     quote: Company does not claim any intellectual property rights in any Output Content
-    checked: '2026-12-06'
-  agent_notes: Python/JS clients (fal-client), REST queue API; MCP server available.
+    checked: '2026-12-09'
+  agent_notes: 'Python/JS clients (fal-client), REST queue API; MCP server available. Check: the earlier quote "Company
+    does not claim any intellectual property rights in any Output Content" is not in the current terms, which only
+    disclaim a warranty that Output Content does not "entitle Company to any intellectual property rights".'
 - name: Replicate
   url: https://replicate.com
   section: genai-image
@@ -10253,7 +10258,7 @@
   evidence:
     url: https://lumalabs.ai/legal/terms-of-service
     quote: it can only use the Outputs for commercial purposes if the Outputs were produced during an active Subscription
-      Term.
+      Term
     checked: '2026-12-06'
   agent_notes: Luma API with Python/JS SDKs.
 - name: Kling AI

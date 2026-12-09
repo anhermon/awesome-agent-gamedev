@@ -769,7 +769,7 @@ on; this file is a starting point, not legal advice.
 
 ## Image and sprite generation
 
-- **Leonardo.ai** (free, Proprietary ToS) - [source](https://intercom.help/leonardo-ai/en/articles/8044018-commercial-usage), read 2026-12-06: "Leonardo.Ai allows you to use the website for both personal and commercial purposes"
+- **Leonardo.ai** (free, Proprietary ToS) - [source](https://intercom.help/leonardo-ai/en/articles/8044018-commercial-use-and-ownership), read 2026-12-09: "As between you and Leonardo.Ai, Leonardo.Ai owns Free Generations. You get a perpetual, worldwide, royalty-free licence to use, reproduce, modify and distribute them for any lawful purpose, including commercial purposes."
 - **Ludo.ai** (free, Proprietary ToS (Jet Play ToS & EULA)) - [source](https://ludo.ai/docs), read 2026-12-06: "You own the assets you generate with Ludo and can use them however you like, commercial games included"
 - **OpenAI Terms of Use / Services Agreement: output ownership** (free, Terms of service) - [source](https://openai.com/policies/terms-of-use/), read 2026-12-06: "you (a) retain your ownership rights in Input and (b) own the Output. We hereby assign to you all our right, title, and interest, if any, in and to Output."
 - **Ideogram** (free, Proprietary ToS) - [source](https://ideogram.ai/legal/tos), read 2026-12-06: "we hereby assign to you all right, title and interest in and to such User Output."
@@ -794,7 +794,7 @@ on; this file is a starting point, not legal advice.
 - **Black Forest Labs FLUX API (FLUX.2 pro / flex / Kontext pro)** (paid, Proprietary API terms) - [source](https://help.bfl.ai/articles/4375863104-can-i-use-the-api-for-a-commercial-application), read 2026-12-06: "All images generated through the BFL API include full commercial usage rights."
 - **Stability AI Platform API** (paid, Proprietary ToS) - [source](https://stability.ai/2025-terms-of-service), read 2026-12-06: "we assign to you all of our right, title, and interest (if any) in the Outputs."
 - **Runware** (paid, Proprietary ToS (plus each model's licence)) - [source](https://runware.ai/terms), read 2026-12-06: "You may use the Services for lawful commercial purposes, including generating Outputs for commercial use"
-- **fal.ai** (paid, Proprietary ToS (plus each model's licence)) - [source](https://fal.ai/terms), read 2026-12-06: "Company does not claim any intellectual property rights in any Output Content"
+- **fal.ai** (paid, Proprietary ToS (plus each model's licence)) - [source](https://fal.ai/legal/terms-of-service), read 2026-12-09: "Company does not claim any intellectual property rights in any Output Content"
 - **Replicate** (paid, Proprietary ToS (plus each model's licence)) - [source](https://replicate.com/terms), read 2026-12-06: "including your use of Output for commercial purposes such as sale or publication"
 
 ## 3D model and texture generation
@@ -820,7 +820,7 @@ on; this file is a starting point, not legal advice.
 - **Higgsfield** (free, Proprietary ToS) - [source](https://higgsfield.ai/creator-hub/help-center/account/who-owns-my-generations-and-can-i-use-them-commercially), read 2026-12-06: "Higgsfield does not restrict the use of outputs for commercial purposes"
 - **Gemini Omni Flash (Gemini API)** (free, Proprietary ToS) - [source](https://aistudio.google.com/docs/terms), read 2026-12-06: "Google won't claim ownership over that content."
 - **Pika** (paid, Proprietary ToS) - [source](https://pika.art/terms-of-service), read 2026-12-06: "Commercial use is restricted except to the extent expressly authorized under your Plan."
-- **Luma Dream Machine (Ray models)** (paid, Proprietary ToS) - [source](https://lumalabs.ai/legal/terms-of-service), read 2026-12-06: "it can only use the Outputs for commercial purposes if the Outputs were produced during an active Subscription Term."
+- **Luma Dream Machine (Ray models)** (paid, Proprietary ToS) - [source](https://lumalabs.ai/legal/terms-of-service), read 2026-12-06: "it can only use the Outputs for commercial purposes if the Outputs were produced during an active Subscription Term"
 - **Kling AI** (paid, Proprietary ToS) - [source](https://kling.ai/document-api/guides/protocols/paid-service.md), read 2026-12-06: "You use of the AI-generated content for commercial purposes is not restricted."
 - **Hailuo AI (MiniMax)** (paid, Proprietary ToS) - [source](https://hailuoai.video/doc/payment-policy.html), read 2026-12-06: "We do not claim ownership over content you generate and download while on a paid subscription plan."
 

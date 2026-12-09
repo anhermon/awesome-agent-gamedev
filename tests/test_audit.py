@@ -172,6 +172,27 @@ class HttpAuditTest(unittest.TestCase):
             with self.subTest(src=src):
                 self.assertFalse(audit.same_page(src, target))
 
+    def test_locale_switch_and_downgrade_are_not_cosmetic(self):
+        # Review follow-ups: a different language, a two-letter section that is
+        # not a language, and an https to http downgrade must still be reported.
+        for src, target in [("https://example.com/en/pricing", "https://example.com/de/pricing"),
+                            ("https://example.com/en-us/terms", "https://example.com/ja-jp/terms"),
+                            ("https://example.com/pc/pricing", "https://example.com/pricing"),
+                            ("https://example.com/ui/docs", "https://example.com/docs"),
+                            ("https://example.com/xr/docs", "https://example.com/docs"),
+                            ("https://example.com/js/lib", "https://example.com/lib"),
+                            ("https://example.com/pricing", "http://example.com/pricing")]:
+            with self.subTest(src=src, target=target):
+                self.assertFalse(audit.same_page(src, target))
+
+    def test_added_or_removed_locale_is_cosmetic(self):
+        for src, target in [("https://example.com/pricing", "https://example.com/en/pricing"),
+                            ("https://example.com/en-US/", "https://example.com/"),
+                            ("https://example.com/en-us/terms", "https://example.com/en/terms"),
+                            ("http://example.com/terms", "https://example.com/terms")]:
+            with self.subTest(src=src, target=target):
+                self.assertTrue(audit.same_page(src, target))
+
     def test_jobs_must_be_positive(self):
         with self.assertRaises(SystemExit), mock.patch("sys.stderr"):
             audit.parse_args(["--jobs", "0"])
