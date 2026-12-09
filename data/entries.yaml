@@ -1751,11 +1751,7 @@
   last_commit: '2026-12-03'
   agent_notes: 'Fully headless-friendly: `godot --headless --export-release "<preset>" out/game.x86_64` and `godot --headless
     -s script.gd`; text-based .tscn/.gd files are easy for agents to edit and diff. No llms.txt found on docs.godotengine.org
-    (docs source is github.com/godotengine/godot-docs, CC-BY 3.0).
-    Movie Maker records non-real-time video with fixed frame pacing: `godot --path <project> --write-movie out.avi --fixed-fps 60`,
-    and `--quit-after <frames>` stops it cleanly. Run a seeded playthrough with it to get repeatable gameplay clips, and check
-    the decoded frames for repeats: an off-screen window on the Compatibility renderer can write a valid file with stale images
-    (issue #2).'
+    (docs source is github.com/godotengine/godot-docs, CC-BY 3.0).'
 - name: Defold
   url: https://github.com/defold/defold
   section: engines
