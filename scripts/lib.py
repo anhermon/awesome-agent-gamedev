@@ -31,12 +31,29 @@ FORBIDDEN_LICENCE = re.compile(
     r"research only|non-production",
     re.IGNORECASE,
 )
-# agent_notes for a frozen knowledge entry (Q1 exception) must contain the word
-# "frozen" on its own, not negated: "not frozen" and "unfrozen" do not count.
-FROZEN_NOTE = re.compile(
-    r"(?<!\bnot\s)(?<!\bun)(?<!\bno longer\s)(?<!\bnever\s)\bfrozen\b",
+# agent_notes for a frozen knowledge entry (Q1 exception) must say the entry is
+# frozen. A "frozen" with a negation before it does not count: "not frozen",
+# "not yet frozen", "Not  frozen", "isn't frozen", "non-frozen", "unfrozen",
+# "un-frozen", "no longer frozen", "never frozen". The double negative
+# "cannot be unfrozen" does count.
+_FROZEN_WORD = re.compile(r"\bfrozen\b", re.IGNORECASE)
+_NEGATED_FROZEN = re.compile(
+    r"\b(?:not|never|no\s+longer|non|un|semi|hardly)(?:[-\s,]+\w+){0,2}?[-\s,]+frozen\b"
+    r"|n['’]t(?:\s+\w+){0,2}\s+frozen\b",
     re.IGNORECASE,
 )
+_CANNOT_UNFREEZE = re.compile(
+    r"\b(?:cannot|can['’]t|could\s+not|couldn['’]t|won['’]t|will\s+not)\s+be\s+(?:un-?frozen|thawed)\b",
+    re.IGNORECASE,
+)
+
+
+def says_frozen(notes) -> bool:
+    text = str(notes or "")
+    unnegated = _NEGATED_FROZEN.sub(" ", text)
+    return bool(_FROZEN_WORD.search(unnegated) or _CANNOT_UNFREEZE.search(text))
+
+
 GITHUB_REPO = re.compile(r"^https://github\.com/([^/\s]+)/([^/\s#?]+)/?$")
 REQUIRED = ("name", "url", "section", "tier", "kind", "description",
             "license", "commercial", "evidence")
@@ -99,7 +116,7 @@ def validate(sections, entries, declined) -> list[str]:
                 problems.append(f"{where}: frozen must be true, or omitted")
             if e["kind"] != "knowledge":
                 problems.append(f"{where}: frozen is only allowed on kind: knowledge")
-            if not FROZEN_NOTE.search(str(e.get("agent_notes", ""))):
+            if not says_frozen(e.get("agent_notes", "")):
                 problems.append(f"{where}: frozen: true needs agent_notes saying it is frozen")
         if not str(e["url"]).startswith(("https://", "http://")):
             problems.append(f"{where}: url must be http(s)")

@@ -69,12 +69,16 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
 
     def test_negated_frozen_note_does_not_skip(self):
         for note in ("Not frozen; still updated.", "The repo is unfrozen.", "This is not frozen.",
-                     "No longer frozen.", "Never frozen."):
+                     "No longer frozen.", "Never frozen.", "non-frozen", "The repo isn't frozen.",
+                     "The repo isn’t frozen.", "Not  frozen", "not, frozen", "Not yet frozen",
+                     "un-frozen", "semi-frozen"):
             with self.subTest(note=note):
                 self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
 
     def test_frozen_word_variants_skip(self):
-        for note in ("Frozen knowledge reference.", "A FROZEN reference (archived).", "Stable, frozen."):
+        for note in ("Frozen knowledge reference.", "A FROZEN reference (archived).", "Stable, frozen.",
+                     "Archived, but it cannot be unfrozen.", "It can't be un-frozen.",
+                     "The repo isn't frozen, but the book is frozen."):
             with self.subTest(note=note):
                 sev = severities(e(frozen=True, agent_notes=note), ARCHIVED)
                 self.assertIn("note", sev)
@@ -107,7 +111,8 @@ class FrozenFieldValidationTest(unittest.TestCase):
         self.assertTrue(any("agent_notes saying it is frozen" in p for p in problems))
 
     def test_negated_frozen_note_rejected(self):
-        for note in ("Not frozen.", "unfrozen reference"):
+        for note in ("Not frozen.", "unfrozen reference", "non-frozen", "isn't frozen", "Not yet frozen",
+                     "un-frozen", "Not  frozen"):
             with self.subTest(note=note):
                 problems = validate(self.sections, [e(frozen=True, agent_notes=note)], [])
                 self.assertTrue(any("agent_notes saying it is frozen" in p for p in problems))

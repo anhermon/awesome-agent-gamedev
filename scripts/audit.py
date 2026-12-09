@@ -25,7 +25,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from lib import FROZEN_NOTE, GITHUB_REPO, load
+from lib import GITHUB_REPO, load, says_frozen
 
 STALE_DAYS = 365
 WARN_DAYS = 270
@@ -79,7 +79,7 @@ ACTIONABLE = ("remove", "fix", "recheck")
 def is_frozen_knowledge(e) -> bool:
     """Q1 exception: a knowledge entry marked frozen: true and saying so in agent_notes."""
     return (e.get("frozen") is True and e.get("kind") == "knowledge"
-            and FROZEN_NOTE.search(str(e.get("agent_notes", ""))) is not None)
+            and says_frozen(e.get("agent_notes", "")))
 
 
 def check(e) -> list[tuple[str, str]]:
