@@ -32,26 +32,36 @@ FORBIDDEN_LICENCE = re.compile(
     re.IGNORECASE,
 )
 # agent_notes for a frozen knowledge entry (Q1 exception) must say the entry is
-# frozen. A "frozen" with a negation before it, within the same clause, does
-# not count: "not frozen", "not yet frozen", "Not  frozen", "isn't frozen",
-# "non-frozen", "unfrozen", "un-frozen", "no longer frozen", "never frozen",
-# "barely frozen", "nothing frozen", "not, as some claim, frozen" and
-# "not—frozen". Nor does a question answered no: "Frozen? No.". Clause breaks
-# (";", ".") and contrast words ("but", "however") end the negation's reach,
-# and "refrozen" counts as frozen. The double negative "cannot be unfrozen"
+# frozen. A "frozen" or "refrozen" with a negation before it, within the same
+# clause, does not count: "not frozen", "not yet frozen", "Not  frozen",
+# "isn't frozen", "non-frozen", "unfrozen", "un-frozen", "no longer frozen",
+# "never frozen", "barely frozen", "nothing frozen", "not refrozen",
+# "non-refrozen", "not, as some claim, frozen" and "not—frozen". Nor does a
+# question answered no: "Frozen? No.", "Refrozen? No.". Clause breaks (";",
+# "."), contrast words ("but", "however"), conjunctions ("and", "or", "so") and
+# a comma after the words the negation reaches over end its reach, so "no
+# activity for years, frozen" and "No new commits and frozen" count as frozen.
+# "so" only stops the reach when it is a conjunction: a degree "so" right
+# before "frozen" ("not so frozen") stays within the negation. A comma straight
+# after the negation opens an aside, which keeps the reach ("not, as some
+# claim, frozen"). The double negative "cannot be unfrozen"
 # also counts.
 _SEP = r"[\s,\-–—]+"
+_NO_COMMA = r"[\s\-–—]+"
 _NEG = r"(?:not|never|no|nothing|none|nobody|non|un|semi|hardly|barely|scarcely)"
-_SKIP = r"(?!(?:but|however|though|although)\b)"
-_FROZEN_WORD = re.compile(r"\b(?:re)?frozen\b", re.IGNORECASE)
+_FROZEN = r"(?:re)?frozen\b"
+_SKIP = rf"(?!(?:but|however|though|although|and|or|so(?!\s+{_FROZEN}))\b)"
+_FROZEN_WORD = re.compile(rf"\b{_FROZEN}", re.IGNORECASE)
 _NEGATED_FROZEN = re.compile(
-    rf"\b{_NEG}(?:{_SEP}{_SKIP}\w+){{0,4}}?{_SEP}frozen\b"
-    rf"|n['’]t(?:\s+{_SKIP}\w+){{0,4}}\s+frozen\b"
-    rf"|\bno\s+longer\s+frozen\b",
+    rf"\b{_NEG}{_SEP}{_FROZEN}"
+    rf"|\b{_NEG}(?:{_NO_COMMA}{_SKIP}\w+){{1,4}}?{_NO_COMMA}{_FROZEN}"
+    rf"|\b{_NEG}\s*,\s*(?:{_SKIP}\w+{_SEP}){{1,4}}?{_FROZEN}"
+    rf"|n['’]t(?:\s+{_SKIP}\w+){{0,4}}\s+{_FROZEN}"
+    rf"|\bno\s+longer\s+{_FROZEN}",
     re.IGNORECASE,
 )
 _FROZEN_ASKED_NO = re.compile(
-    r"\bfrozen\s*\?\s*(?:no|nope|not\s+really)\b(?!\s+longer)", re.IGNORECASE
+    rf"\b{_FROZEN}\s*\?\s*(?:no|nope|not\s+really)\b(?!\s+longer)", re.IGNORECASE
 )
 _CANNOT_UNFREEZE = re.compile(
     r"\b(?:cannot|can['’]t|could\s+not|couldn['’]t|won['’]t|will\s+not)\s+be\s+(?:un-?frozen|thawed)\b",

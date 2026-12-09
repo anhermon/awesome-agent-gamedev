@@ -1,5 +1,7 @@
 import copy
 import sys
+import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -72,7 +74,8 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
                      "No longer frozen.", "Never frozen.", "non-frozen", "The repo isn't frozen.",
                      "The repo isn’t frozen.", "Not  frozen", "not, frozen", "Not yet frozen",
                      "un-frozen", "semi-frozen", "not, as some claim, frozen", "Barely frozen",
-                     "Nothing frozen", "not—frozen", "Frozen? No."):
+                     "Nothing frozen", "not—frozen", "Frozen? No.", "Not refrozen", "never refrozen",
+                     "non-refrozen", "Refrozen? No."):
             with self.subTest(note=note):
                 self.assertIn("remove", severities(e(frozen=True, agent_notes=note), ARCHIVED))
 
@@ -80,7 +83,10 @@ class FrozenKnowledgeAuditTest(unittest.TestCase):
         for note in ("Frozen knowledge reference.", "A FROZEN reference (archived).", "Stable, frozen.",
                      "Archived, but it cannot be unfrozen.", "It can't be un-frozen.",
                      "The repo isn't frozen, but the book is frozen.", "Refrozen for the 2024 edition.",
-                     "No new commits; frozen.", "Not maintained, but frozen by design."):
+                     "No new commits; frozen.", "Not maintained, but frozen by design.",
+                     "No new commits and frozen by design", "no activity for years, frozen",
+                     "not maintained, and it is frozen as a reference",
+                     "The repo has no issues open and no PRs, and is frozen"):
             with self.subTest(note=note):
                 sev = severities(e(frozen=True, agent_notes=note), ARCHIVED)
                 self.assertIn("note", sev)
@@ -96,6 +102,37 @@ class GithubApiErrorTest(unittest.TestCase):
 
     def test_unreachable_still_reported(self):
         self.assertEqual(findings(e(), (None, None)), [("check", "GitHub API unreachable")])
+
+
+WEB = {**BASE, "url": "https://example.com/page"}
+
+
+class HttpAuditTest(unittest.TestCase):
+    def test_every_redirect_is_fix(self):
+        for status in (301, 302, 307, 308):
+            with self.subTest(status=status), \
+                    mock.patch.object(audit, "http_status", return_value=(status, "https://example.com/new")):
+                self.assertIn(("fix", f"HTTP {status} redirect to https://example.com/new"),
+                              audit.check(copy.deepcopy(WEB)))
+
+    def test_deadline_stops_a_hung_call(self):
+        hang = threading.Event()
+        start = time.monotonic()
+        with self.assertRaises(TimeoutError):
+            audit.with_deadline(hang.wait, 60, deadline=0.2)
+        self.assertLess(time.monotonic() - start, 5)
+        hang.set()
+
+    def test_hung_request_reports_no_response(self):
+        def hang(*args, **kwargs):
+            raise TimeoutError("deadline")
+        with mock.patch.object(audit, "with_deadline", side_effect=hang):
+            self.assertEqual(audit.http_status("https://example.com/"), (None, None))
+
+    def test_help_exits_cleanly(self):
+        with self.assertRaises(SystemExit) as cm, mock.patch("sys.stdout"):
+            audit.parse_args(["--help"])
+        self.assertEqual(cm.exception.code, 0)
 
 
 class FrozenFieldValidationTest(unittest.TestCase):
