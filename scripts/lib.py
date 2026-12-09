@@ -36,27 +36,36 @@ FORBIDDEN_LICENCE = re.compile(
 # clause, does not count: "not frozen", "not yet frozen", "Not  frozen",
 # "isn't frozen", "non-frozen", "unfrozen", "un-frozen", "no longer frozen",
 # "never frozen", "barely frozen", "nothing frozen", "not refrozen",
-# "non-refrozen", "not, as some claim, frozen" and "not—frozen". Nor does a
-# question answered no: "Frozen? No.", "Refrozen? No.". Clause breaks (";",
-# "."), contrast words ("but", "however"), conjunctions ("and", "or", "so") and
-# a comma after the words the negation reaches over end its reach, so "no
-# activity for years, frozen" and "No new commits and frozen" count as frozen.
-# "so" only stops the reach when it is a conjunction: a degree "so" right
-# before "frozen" ("not so frozen") stays within the negation. A comma straight
-# after the negation opens an aside, which keeps the reach ("not, as some
-# claim, frozen"). The double negative "cannot be unfrozen"
-# also counts.
+# "non-refrozen", "not so very frozen", "not so much frozen as dormant",
+# "not really, truly frozen", "not, as some claim, frozen" and "not—frozen".
+# Nor does a question answered no: "Frozen? No.", "Refrozen? No.". Clause
+# breaks (";", "."), contrast words ("but", "however"), conjunctions ("and",
+# "or") and a comma after the words the negation reaches over end its reach,
+# so "no activity for years, frozen" and "No new commits and frozen" count as
+# frozen. "so" is not a stopper: it is usually a degree word ("not so very
+# frozen"), and a conjunction "so" almost always follows a comma (", so
+# frozen"), which ends the reach. A comma between adverbs keeps the reach
+# ("not really, truly frozen"). A comma straight after the negation opens an
+# aside, which keeps the reach ("not, as some claim, frozen"). The double
+# negative "cannot be unfrozen" also counts.
 _SEP = r"[\s,\-–—]+"
 _NO_COMMA = r"[\s\-–—]+"
+_OPT = r"[\s\-–—]*"
 _NEG = r"(?:not|never|no|nothing|none|nobody|non|un|semi|hardly|barely|scarcely)"
 _FROZEN = r"(?:re)?frozen\b"
-_SKIP = rf"(?!(?:but|however|though|although|and|or|so(?!\s+{_FROZEN}))\b)"
+_SKIP = r"(?!(?:but|however|though|although|and|or)\b)"
+_ADV = (r"(?:really|truly|actually|very|quite|completely|entirely|totally|fully|particularly|"
+        r"especially|strictly|exactly|necessarily|wholly|purely|simply|genuinely|literally|"
+        r"utterly|much|even|just|only)")
+_ADV_COMMA_ADV = rf"{_ADV}{_OPT},{_OPT}(?:{_ADV}{_NO_COMMA}){{1,2}}"
 _FROZEN_WORD = re.compile(rf"\b{_FROZEN}", re.IGNORECASE)
 _NEGATED_FROZEN = re.compile(
     rf"\b{_NEG}{_SEP}{_FROZEN}"
     rf"|\b{_NEG}(?:{_NO_COMMA}{_SKIP}\w+){{1,4}}?{_NO_COMMA}{_FROZEN}"
     rf"|\b{_NEG}\s*,\s*(?:{_SKIP}\w+{_SEP}){{1,4}}?{_FROZEN}"
     rf"|n['’]t(?:\s+{_SKIP}\w+){{0,4}}\s+{_FROZEN}"
+    rf"|\b{_NEG}(?:{_NO_COMMA}{_SKIP}\w+){{0,3}}?{_NO_COMMA}{_ADV_COMMA_ADV}{_FROZEN}"
+    rf"|n['’]t(?:\s+{_SKIP}\w+){{0,2}}\s+{_ADV_COMMA_ADV}{_FROZEN}"
     rf"|\bno\s+longer\s+{_FROZEN}",
     re.IGNORECASE,
 )
