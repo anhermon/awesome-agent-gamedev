@@ -50,6 +50,14 @@ main list; anything a strict project should avoid is flagged in
    key pose: either a paid animator, a cheap pose pass in Cascadeur, or Angel
    acting the move for video capture and an agent retiming it. Budget one such
    pass per hero attack and let agents do the rest.
+   **Measured on a demo build** (four moves built with this pipeline: overhead
+   smash, spin slash, leap slam, death): CC0 KayKit clips plus the pipeline reach
+   indie level, with clear anticipation, holds, locked feet and effects on the
+   contact frame. The hero poses still need a human pass. Verification took 2
+   rounds for the smash, 2 for the spin, 3 for the leap slam and 5 for the
+   death. The death rounds were mostly engine gotchas, listed in
+   [section 6](#6-adding-the-principles-in-godot). The demo's notes and a numbered
+   review sheet are in [`3d-animation/demo/`](3d-animation/demo/README.md).
 4. **Agents can now watch the result.** [claude-video](https://github.com/bradautomates/claude-video)
    (`/watch`, MIT) turns a clip into timestamped frames the agent reads. We ran it
    on the first reference reel: at its defaults it sees the key poses but not the
@@ -143,11 +151,22 @@ add procedural layers, sync events, then measure and watch the result.
 4. Root motion: the root bone at foot level carries travel; set the
    AnimationTree root_motion_track; move the body with
    get_root_motion_position(). No code-driven lunges on top of root motion.
-5. Layers: TwoBoneIK3D foot lock during planted ranges; SpringBoneSimulator3D on
+   Use the ABSOLUTE root-motion value (get_*_rotation/position_accumulator and
+   its start) rather than adding per-frame deltas: delta-adding drifts when the
+   root rotates. Do not read it on the clip's last frame; it wraps to zero there
+   and pops the body.
+5. Layers: TwoBoneIK3D foot lock during planted ranges. If the stock clip pivots
+   a foot further than the leg can reach, re-plant with a small step instead of
+   stretching; SpringBoneSimulator3D on
    scarf/cape/hair chains; LookAtModifier3D for head aim. Tunables in data.
 6. Events: one Call Method key on contact_frame -> _on_impact(move_id). VFX,
-   sound, hit-stop and shake all start there; never from timers.
-7. Verify: run the probe and the watch review (section "Done means").
+   sound, hit-stop and shake all start there; never from timers. Put the key
+   AFTER the blend-in window (for example 0.12 s): keys inside it can be
+   skipped. Otherwise fire the event from code.
+7. Recordings: drive VFX from script. CPUParticles3D did not advance under
+   Movie Maker headless on software GL.
+8. Verify: run the probe, the runtime IK foot-slide check and the watch review
+   (section "Done means").
 
 ## Timing rules (the 12 principles, as numbers)
 - Anticipation is at least 1.5x the strike duration for heavy attacks; the body
@@ -168,6 +187,9 @@ add procedural layers, sync events, then measure and watch the result.
 - `anim_probe.gd` on the move: planted-foot slide_total_m < 0.02 per foot,
   a hold of the sheet's length starting at hold.at_frame (+-1), and the
   effector peak_frame within 1 frame of contact_frame. Paste the JSON.
+  `anim_probe.gd` does not see IK, so also paste runtime foot-slide numbers
+  logged from the running scene after IK.
+- The last frame has no position pop, and the contact event fires (log it).
 - A watch review (skill `anim-review`) that answers every checklist item with
   PASS and cites the frame. Paste the critique.
 - Hero attacks: a human approves the clip before merge.
@@ -247,6 +269,10 @@ xvfb-run -a -s "-screen 0 1280x1024x24" godot --path . \
 
 Movie Maker renders every frame regardless of speed, so timing is exact. Record a
 second camera from the side for leaps; isometric views hide height.
+`CPUParticles3D` did not advance under Movie Maker headless on software GL, so
+drive effects for recordings from script (timed meshes, decals or scripted
+particles). After claude-video, tile its extracted frames into numbered contact
+sheets; a hold shows as identical neighbours, a pop as a sudden jump.
 
 ### Ready-to-paste skill: the review loop
 
@@ -274,7 +300,10 @@ ffmpeg -y -i clip.avi -an -vf "setpts=${SLOW}*PTS" -r 30 -c:v libx264 -crf 18 cl
 python3 <watch-skill>/scripts/watch.py clip_slow.mp4 --engine local \
   --no-whisper --fps 2 --max-frames 120 --no-dedup --resolution 768 --out-dir /tmp/anim-review
 Read every frame it lists, in order. Frame N corresponds to rendered frame N
-(timestamps are slowed by $SLOW).
+(timestamps are slowed by $SLOW). Then tile the extracted frames into numbered
+contact sheets (label each tile with its rendered frame number) and read the
+sheets side by side; holds and pops are easier to see across a row than in
+single frames.
 
 ## 4. Critique
 Answer each item with PASS or FAIL, the frame numbers, and one sentence:
@@ -287,16 +316,19 @@ Answer each item with PASS or FAIL, the frame numbers, and one sentence:
    (name the frame); a short freeze (hit-stop) is visible.
 5. Weight: hips drop on contact; the body overshoots and settles in recovery;
    nothing moves at constant speed.
-6. Feet: planted feet stay put (paste anim_probe.gd slide numbers; the frames
-   only confirm stance).
+6. Feet: planted feet stay put. Paste the RUNTIME foot-slide numbers measured
+   after IK; anim_probe.gd does not see IK. The frames only confirm stance.
 7. Leaps: ease into the apex, hang 3-6 frames, faster fall, squash on landing.
 8. Overlap: scarf/cape lags and settles after the body stops.
 9. Silhouette: the key poses read clearly from the game camera.
-10. Compared with the reference (if given): what is the single biggest gap?
+10. End of clip: no body pop on the last frame (root motion resets to zero
+    when a clip ends).
+11. Compared with the reference (if given): what is the single biggest gap?
 
 ## 5. Fix and repeat
 Change the timing sheet or layer settings, never hand-edit poses, re-render,
-re-run steps 2-4. Stop when all items pass or after 3 rounds; then post the
+re-run steps 2-4. Budget 2-5 rounds per move (demo build: smash 2, spin 2,
+leap slam 3, death 5). Stop when all items pass or after 5 rounds; then post the
 critique, probe JSON and a contact sheet
 (ffmpeg -i clip.avi -vf "fps=30,scale=200:-1,tile=8x6" -frames:v 1 sheet.png)
 for a human to judge.
@@ -329,8 +361,9 @@ planted frames and total slide, root travel, the effector's speed curve as a
 text sparkline, low-speed runs (holds) and the peak-speed frame. On the Khronos
 CesiumMan walk (an in-place cycle) it reports 0.6 to 0.9 m of foot slide, which is
 correct: an in-place cycle slides unless playback speed matches body speed.
-It reads bone poses directly, so IK and spring-bone modifiers are not included;
-to verify a foot lock, run the scene on processed frames instead.
+It reads bone poses directly, so IK and spring-bone modifiers are not included.
+To verify a foot lock, measure foot slide at runtime, after IK, by logging
+planted-foot world positions from the running stage scene.
 
 ## 5. Where the motion comes from, and how good it can get
 
@@ -376,7 +409,9 @@ list under game feel) started from the impact handler; decay over 0.2 to 0.4 s.
 ([track types](https://docs.godotengine.org/en/stable/tutorials/animation/animation_track_types.html)).
 In an `AnimationTree`, a method key can fire from more than one clip during a
 cross-fade, or be skipped by a seek, so guard the handler with a per-swing flag
-and check it in a test.
+and check it in a test. Keys inside the blend-in window (for example 0.12 s)
+can be skipped, as the demo's death move showed for its start-of-clip key. Put
+the contact event after the blend, or fire it from code.
 
 **Root motion.** Set `root_motion_track` on the `AnimationTree` to the root
 bone, then each physics frame:
@@ -384,10 +419,22 @@ bone, then each physics frame:
 The root bone must sit at foot level, which KayKit and Quaternius rigs allow
 after retargeting.
 
+Two root-motion traps from the demo:
+
+- **End-of-clip reset.** The root-motion accumulator wraps to zero when a clip
+  finishes, which pops the body by 0.3 to 1.4 m on the last frame. Skip the
+  end frame, or hold the last position until the next clip takes over.
+- **Drifting turns.** If you add per-frame `get_root_motion_position()` deltas
+  while the root also rotates, the position drifts. Set position from the
+  absolute accumulator instead.
+
 **Procedural layers (Godot 4.6+), all `SkeletonModifier3D` children of the `Skeleton3D`:**
 
 - `TwoBoneIK3D` per leg, with a pole node for the knee, enabled during the
-  sheet's planted ranges to pin the foot. Deterministic. See
+  sheet's planted ranges to pin the foot. Stock clips can pivot a foot further
+  than a leg reaches (42 cm in the demo's spin slash). Detect it by comparing
+  the foot's distance from the hip with the leg length, and re-plant with a
+  small step instead of letting the leg stretch. Deterministic. See
   [IK returns to Godot 4.6](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/)
   and GodotPrompter's IK recipes (in the main list).
 - `SpringBoneSimulator3D` on scarf, cape, hair and tails: one setting per chain
