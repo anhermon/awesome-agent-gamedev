@@ -66,6 +66,10 @@ on; this file is a starting point, not legal advice.
 - **Godot MCP Pro (youichi-uda)** (paid, Editor plugin MIT; MCP server proprietary (one-time USD 15)) - [source](https://godot-mcp.abyo.net/terms), read 2026-12-06: "Your purchase grants you a non-exclusive, non-transferable license to: ... Use the Product in unlimited personal and commercial projects"
 - **UnrealBridge (TornLux)** (free, MIT) - [source](https://raw.githubusercontent.com/TornLux/UnrealBridge/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 - **PinWright (pinwright-ue)** (free, MIT) - [source](https://raw.githubusercontent.com/PinWright/pinwright-ue/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **Unity CLI Loop (uloop)** (free, MIT) - [source](https://raw.githubusercontent.com/hatayama/unity-cli-loop/HEAD/LICENSE.md), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **soft-ue-cli** (free, MIT) - [source](https://raw.githubusercontent.com/softdaddy-o/soft-ue-cli/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **Beckett Godot MCP (Lite)** (free, MIT) - [source](https://raw.githubusercontent.com/beckettlab/beckett-godot-mcp/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **GoPeak (Doyunha)** (free, MIT) - [source](https://raw.githubusercontent.com/HaD0Yun/Doyunha-Gopeak/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## MCP servers for assets and content
 
@@ -112,6 +116,7 @@ on; this file is a starting point, not legal advice.
 - **Awesome Claude Code Subagents (VoltAgent)** (free, MIT) - [source](https://raw.githubusercontent.com/VoltAgent/awesome-claude-code-subagents/HEAD/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **GameDriver** (paid, Proprietary subscription) - [source](https://www2.gamedriver.io/en-us/pricing), read 2026-12-06: "Each license covers your entire project, including unlimited team members."
 - **JetBrains AI (Rider AI Assistant and Junie)** (paid, Proprietary service) - [source](https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-service/), read 2026-12-06: "The Outputs and Suggestions generated for You will be considered Your Data"
+- **AI Game Art Pipeline Skill (Y Build)** (free, MIT) - [source](https://raw.githubusercontent.com/ybuild-ai/ai-game-art-pipeline-skill/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## LLM-ready documentation
 
@@ -1069,6 +1074,7 @@ on; this file is a starting point, not legal advice.
 - **Wonderdraft** (paid, Proprietary EULA) - [source](https://wonderdraft.net/), read 2026-12-06: "No subscriptions  No additional commercial licensing"
 - **Dungeondraft** (paid, Proprietary EULA) - [source](https://dungeondraft.net/), read 2026-12-06: "I want to publish or sell my maps. Can I? Yes, as long as the maps are your original creation. There are no additional fees or royalties."
 - **AI4VisualNovel** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/ttsmallHot/AI4VisualNovel/HEAD/LICENSE), read 2026-12-09: "Licensed under the Apache License, Version 2.0"
+- **RenForge (renforge-mcp)** (free, MIT) - [source](https://raw.githubusercontent.com/alex-jordan547/renforge-mcp/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Localisation
 
@@ -1139,6 +1145,7 @@ on; this file is a starting point, not legal advice.
 - **claude-video (watch skill)** (free, MIT) - [source](https://github.com/bradautomates/claude-video/blob/main/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy"
 - **Godot docs: Creating movies (Movie Maker mode)** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
 - **Playtester (Preponderous Software)** (free, MIT) - [source](https://raw.githubusercontent.com/Preponderous-Software/playtester/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **Gua** (free, MIT) - [source](https://raw.githubusercontent.com/gua-project/gua/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Crash reporting and playtesting
 

@@ -1471,3 +1471,18 @@
   date: '2026-12-09'
   reason: Entire history on one day (created and last pushed 2026-08-18). MIT.
   evidence_url: https://github.com/sudoriaa/game-asset-finder-mcp
+- name: enoch3712/unity-video-playtest
+  url: https://github.com/enoch3712/unity-video-playtest
+  date: '2026-12-09'
+  reason: No licence on GitHub; entire history on one day (2026-07-12).
+  evidence_url: https://github.com/enoch3712/unity-video-playtest
+- name: fracturedring/renpy-mcp
+  url: https://github.com/fracturedring/renpy-mcp
+  date: '2026-12-09'
+  reason: All commits on three days (2026-04-24 to 2026-04-26), nothing since; AGPL-3.0 browser-based Ren'Py editor with a 74-tool MCP server.
+  evidence_url: https://github.com/fracturedring/renpy-mcp
+- name: ysskrishna/ai-game-playtesting-agent
+  url: https://github.com/ysskrishna/ai-game-playtesting-agent
+  date: '2026-12-09'
+  reason: Demo scope only (an agent that plays 2048 in Chromium through Playwright with GPT-4o vision); 1 star. MIT.
+  evidence_url: https://github.com/ysskrishna/ai-game-playtesting-agent
