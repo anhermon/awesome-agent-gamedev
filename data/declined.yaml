@@ -1397,3 +1397,77 @@
   rule: Q1
   reason: Removed; repository archived by the owner on 2026-10-16 ("UE5Coro is complete").
   evidence_url: https://github.com/landelare/ue5coro
+- name: HErkanuzun/AssetForge
+  url: https://github.com/HErkanuzun/AssetForge
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-11-01). AGPL-3.0.
+  evidence_url: https://github.com/HErkanuzun/AssetForge
+- name: JaySpiffy/GameAssetStudio
+  url: https://github.com/JaySpiffy/GameAssetStudio
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-11-22); GitHub reports no recognised licence (NOASSERTION).
+  evidence_url: https://github.com/JaySpiffy/GameAssetStudio
+- name: Kismet (kismetai-io)
+  url: https://github.com/kismetai-io/Kismet
+  date: '2026-12-09'
+  rule: Q4
+  reason: 'Source opened under Apache-2.0 only from v0.10.0 (commit "Publish the KismetAI plugin source under Apache-2.0", 2026-11-16);
+    earlier releases were binaries only. Under 8 weeks as open source; revisit in 2027.'
+  evidence_url: https://github.com/kismetai-io/Kismet
+- name: marcushale/godot-ai-playtest
+  url: https://github.com/marcushale/godot-ai-playtest
+  date: '2026-12-09'
+  reason: Entire history on one day (created and last pushed 2026-04-01). MIT.
+  evidence_url: https://github.com/marcushale/godot-ai-playtest
+- name: masontmorris/unity-playtest-agent
+  url: https://github.com/masontmorris/unity-playtest-agent
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-10-26, a hackathon project). AGPL-3.0.
+  evidence_url: https://github.com/masontmorris/unity-playtest-agent
+- name: RSN Game QA (Roboter-Schlafen-Nicht/rsn-game-qa)
+  url: https://github.com/Roboter-Schlafen-Nicht/rsn-game-qa
+  date: '2026-12-09'
+  rule: Q2
+  reason: 'Alpha (0.1.0a1); 301 commits between 2026-02-18 and 2026-03-16, nothing since; supports three browser games
+    through headless Selenium. MIT.'
+  evidence_url: https://github.com/Roboter-Schlafen-Nicht/rsn-game-qa
+- name: sebastiankurvers-dev/agent-bridge-for-unity
+  url: https://github.com/sebastiankurvers-dev/agent-bridge-for-unity
+  date: '2026-12-09'
+  reason: 'Short burst: 5 commits between 2026-03-08 and 2026-03-09, nothing since. Apache-2.0. Four maintained Unity MCP
+    servers are already listed.'
+  evidence_url: https://github.com/sebastiankurvers-dev/agent-bridge-for-unity
+- name: wjrosa/game-qa-agent
+  url: https://github.com/wjrosa/game-qa-agent
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-12-01). MIT.
+  evidence_url: https://github.com/wjrosa/game-qa-agent
+- name: Azazel-Labs/Hoard
+  url: https://github.com/Azazel-Labs/Hoard
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-11-11). MIT-0.
+  evidence_url: https://github.com/Azazel-Labs/Hoard
+- name: InkOS (Narcooo/inkos)
+  url: https://github.com/Narcooo/inkos
+  date: '2026-12-09'
+  rule: Q6
+  reason: 'Story-writing agent aimed at novels, short fiction and scripts; its interactive-film export is its own project
+    package, with no export to ink, Yarn or Ren''Py. The default branch is the 2.0 development line (latest release v1.8.0,
+    2026-08-17). AGPL-3.0.'
+  evidence_url: https://github.com/Narcooo/inkos
+- name: kanaworksai-hue/sozai-search-mcp
+  url: https://github.com/kanaworksai-hue/sozai-search-mcp
+  date: '2026-12-09'
+  rule: Q4
+  reason: Under 8 weeks old (created 2026-11-08). MIT.
+  evidence_url: https://github.com/kanaworksai-hue/sozai-search-mcp
+- name: sudoriaa/game-asset-finder-mcp
+  url: https://github.com/sudoriaa/game-asset-finder-mcp
+  date: '2026-12-09'
+  reason: Entire history on one day (created and last pushed 2026-08-18). MIT.
+  evidence_url: https://github.com/sudoriaa/game-asset-finder-mcp

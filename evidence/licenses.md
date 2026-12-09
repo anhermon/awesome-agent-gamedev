@@ -64,6 +64,8 @@ on; this file is a starting point, not legal advice.
 - **unreal-engine-mcp (Remote Control)** (free, MIT) - [source](https://raw.githubusercontent.com/FFZackFair92/unreal-engine-mcp/HEAD/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **GDAI MCP** (paid, Proprietary plugin license (USD 19 one-time)) - [source](https://gdaimcp.com/license), read 2026-12-06: "this license includes the right to use the Plugin for commercial purposes."
 - **Godot MCP Pro (youichi-uda)** (paid, Editor plugin MIT; MCP server proprietary (one-time USD 15)) - [source](https://godot-mcp.abyo.net/terms), read 2026-12-06: "Your purchase grants you a non-exclusive, non-transferable license to: ... Use the Product in unlimited personal and commercial projects"
+- **UnrealBridge (TornLux)** (free, MIT) - [source](https://raw.githubusercontent.com/TornLux/UnrealBridge/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **PinWright (pinwright-ue)** (free, MIT) - [source](https://raw.githubusercontent.com/PinWright/pinwright-ue/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## MCP servers for assets and content
 
@@ -76,6 +78,7 @@ on; this file is a starting point, not legal advice.
 - **Hyper3D Rodin MCP** (paid, Proprietary service) - [source](https://hyper3d.ai/legal/terms), read 2026-12-06: "export such Content for private or commercial use depending on your subscription plan"
 - **Scenario MCP** (paid, Proprietary service) - [source](https://scenario.com/terms-and-conditions), read 2026-12-06: "You own your Generated Assets. You may use, modify, distribute, sell, license, and otherwise exploit your Generated Assets"
 - **MCP Servers for Genmedia (Vertex AI)** (paid, Apache-2.0) - [source](https://raw.githubusercontent.com/GoogleCloudPlatform/genmedia-creative-studio/HEAD/LICENSE), read 2026-12-06: "Licensed under the Apache License, Version 2.0"
+- **threenative-asset-mcp** (free, MIT) - [source](https://raw.githubusercontent.com/ThreeNativeHQ/threenative-asset-mcp/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Agent skills, plugins, and rules
 
@@ -1065,6 +1068,7 @@ on; this file is a starting point, not legal advice.
 - **Dialogue System for Unity (Pixel Crushers)** (paid, Standard Unity Asset Store EULA) - [source](https://assetstore.unity.com/packages/tools/behavior-ai/dialogue-system-for-unity-11672), read 2026-12-06: "Standard Unity Asset Store EULA"
 - **Wonderdraft** (paid, Proprietary EULA) - [source](https://wonderdraft.net/), read 2026-12-06: "No subscriptions  No additional commercial licensing"
 - **Dungeondraft** (paid, Proprietary EULA) - [source](https://dungeondraft.net/), read 2026-12-06: "I want to publish or sell my maps. Can I? Yes, as long as the maps are your original creation. There are no additional fees or royalties."
+- **AI4VisualNovel** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/ttsmallHot/AI4VisualNovel/HEAD/LICENSE), read 2026-12-09: "Licensed under the Apache License, Version 2.0"
 
 ## Localisation
 
@@ -1134,6 +1138,7 @@ on; this file is a starting point, not legal advice.
 - **modl.ai** (paid, Proprietary service) - [source](https://modl.ai), read 2026-12-06: "The agent's goal is to test, not to win."
 - **claude-video (watch skill)** (free, MIT) - [source](https://github.com/bradautomates/claude-video/blob/main/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy"
 - **Godot docs: Creating movies (Movie Maker mode)** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
+- **Playtester (Preponderous Software)** (free, MIT) - [source](https://raw.githubusercontent.com/Preponderous-Software/playtester/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Crash reporting and playtesting
 
