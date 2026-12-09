@@ -1156,6 +1156,25 @@
    "section_title": "MCP servers for engines and editors"
   },
   {
+   "name": "GameMaker MCP Server (yearningss)",
+   "url": "https://github.com/yearningss/gamemaker-mcp",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "Local stdio MCP server for GameMaker Studio .yyp projects that inspects assets, rooms and objects, runs GML static analysis, makes guarded edits with backups and SHA-256 concurrency checks, and runs Igor builds and GML unit tests.",
+   "license": "MIT",
+   "commercial": "Dev tool; it does not license your game.",
+   "evidence": {
+    "url": "https://github.com/yearningss/gamemaker-mcp/blob/main/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-11-16",
+   "agent_notes": "Node.js; install with npx gamemaker-mcp. 165 tools according to the README. Igor compile and package tools need GameMaker Studio and GAMEMAKER_MCP_ALLOW_BUILD=1; inspection and editing work without it. File operations are sandboxed to one project.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
    "name": "Meshy MCP Server",
    "url": "https://github.com/meshy-dev/meshy-mcp-server",
    "section": "mcp-assets",
@@ -1924,6 +1943,44 @@
    },
    "last_commit": "2026-06-17",
    "agent_notes": "Guidance only: it routes each runtime job (props, combat animation, ambient loops, cinematic ultimates) to a pipeline and adds runtime checks for anchors, compression and mobile texture limits.",
+   "group": "Agent tooling",
+   "section_title": "Agent skills, plugins, and rules"
+  },
+  {
+   "name": "NovelToGame (zenstory-ai)",
+   "url": "https://github.com/zenstory-ai/novel-to-game",
+   "section": "agent-skills",
+   "tier": "free",
+   "kind": "skill",
+   "description": "Five agent skills for Claude Code, Codex and Kimi Code that adapt a novel into a playable game through full-book analysis, gameplay and art design docs, a build with local tools, and a new-player blind playtest.",
+   "license": "MIT",
+   "commercial": "MIT skills; generated game code and design docs are yours, but rights in the source novel are separate.",
+   "evidence": {
+    "url": "https://github.com/zenstory-ai/novel-to-game/blob/main/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-11-27",
+   "agent_notes": "Install with npx skills add zenstory-ai/novel-to-game. Each stage writes one Markdown document and keeps cited source facts separate from invented content. Supports systems-driven genres, interactive fiction and interactive film. README is in Chinese with an English version (README_EN.md).",
+   "group": "Agent tooling",
+   "section_title": "Agent skills, plugins, and rules"
+  },
+  {
+   "name": "Roblox Dev Skill (MSayib)",
+   "url": "https://github.com/MSayib/roblox-dev-skill",
+   "section": "agent-skills",
+   "tier": "free",
+   "kind": "skill",
+   "description": "Agent skill with a routing file and 20 reference guides on Luau, client-server architecture, security, DataStores, UI, performance and driving Roblox Studio through its built-in MCP server.",
+   "license": "MIT",
+   "commercial": "MIT skill text; it does not license your game.",
+   "evidence": {
+    "url": "https://github.com/MSayib/roblox-dev-skill/blob/master/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-12-06",
+   "agent_notes": "Markdown only; not an MCP server and ships no tools. README says it was verified against Roblox Studio 0.749 on 2026-12-06, with examples type-checked under --!strict. Default branch is master.",
    "group": "Agent tooling",
    "section_title": "Agent skills, plugins, and rules"
   },
@@ -3920,6 +3977,25 @@
    },
    "last_commit": "2026-12-04",
    "agent_notes": "Decks are text files and there is a headless Lilt interpreter for scripting.",
+   "group": "Game design",
+   "section_title": "Planning, design documents, and prototyping"
+  },
+  {
+   "name": "GameDesignOS",
+   "url": "https://github.com/DY-2026/GameDesignOS",
+   "section": "planning",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Local-first CLI and seven agent skills that turn AI-assisted game design output into reviewable evidence, experiments, proposals and decisions, with human approval gates and rollback.",
+   "license": "MIT",
+   "commercial": "MIT tool and skills; design documents you produce are yours.",
+   "evidence": {
+    "url": "https://github.com/DY-2026/GameDesignOS/blob/main/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-08-17",
+   "agent_notes": "pip install -e .; the demo makes no model calls. Adapters for Codex and Claude Code. Latest stable tag v1.2.0; main also carries a v1.3.0.dev0 candidate. Workspace sections cover decisions, assumptions, evidence, experiments and learning.",
    "group": "Game design",
    "section_title": "Planning, design documents, and prototyping"
   },
@@ -15335,6 +15411,25 @@
    "section_title": "In-game LLMs and conversational NPCs"
   },
   {
+   "name": "OpenGameAgent",
+   "url": "https://github.com/EricSun0218/OpenGameAgent",
+   "section": "npc-ai",
+   "tier": "free",
+   "kind": "library",
+   "description": "TypeScript runtime for AI-native game characters that hosts an agent loop with durable state, memory and reliable actions while the game keeps its rules and world state, with Unity, Godot and Unreal integrations and optional speech adapters.",
+   "license": "MIT",
+   "commercial": "MIT runtime; hosted model, speech and media providers have their own terms.",
+   "evidence": {
+    "url": "https://github.com/EricSun0218/OpenGameAgent/blob/main/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-09-27",
+   "agent_notes": "README calls it a source preview and says to pin a commit. Needs Node.js 24. The local example uses a model fixture, so no API key is needed. Includes optional local VAD and OpenAI-compatible STT/TTS adapters.",
+   "group": "Generative AI",
+   "section_title": "In-game LLMs and conversational NPCs"
+  },
+  {
    "name": "Audacity",
    "url": "https://github.com/audacity/audacity",
    "section": "audio-tools",
@@ -21594,6 +21689,25 @@
    },
    "last_commit": "2026-12-07",
    "agent_notes": "Also offers a World Object Tree, semantic game actions, deterministic virtual time, recording and visual comparison. An exposure policy limits what AI players can see, and screenshots are denied to them by default.",
+   "group": "Testing and quality",
+   "section_title": "Testing and automation"
+  },
+  {
+   "name": "bevy_mcp_harness",
+   "url": "https://github.com/nchashch/bevy_mcp_harness",
+   "section": "testing",
+   "tier": "free",
+   "kind": "library",
+   "description": "Bevy plugin plus localhost MCP server for agent-driven QA playtesting that adds game-specific Bevy Remote Protocol methods for screenshots, UI tree inspection, keyboard, mouse and gamepad input, and game-state assertions.",
+   "license": "MIT OR Apache-2.0",
+   "commercial": "Dev/QA tool; it does not license your game.",
+   "evidence": {
+    "url": "https://github.com/nchashch/bevy_mcp_harness/blob/main/LICENSE-MIT",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
+    "checked": "2026-12-10"
+   },
+   "last_commit": "2026-10-28",
+   "agent_notes": "Dev/QA only; the README says never to enable it in player-facing builds because BRP is unauthenticated (both surfaces bind to 127.0.0.1). Version 0.4 targets Bevy 0.20; 0.1 to 0.3 target Bevy 0.19.1. Ships playtest and bug-report guides readable through read_guide. Dual-licensed, same as Bevy. Small project (5 stars).",
    "group": "Testing and quality",
    "section_title": "Testing and automation"
   }
