@@ -1486,3 +1486,23 @@
   date: '2026-12-09'
   reason: Demo scope only (an agent that plays 2048 in Chromium through Playwright with GPT-4o vision); 1 star. MIT.
   evidence_url: https://github.com/ysskrishna/ai-game-playtesting-agent
+- name: Fulviuus/defold-mcp
+  url: https://github.com/Fulviuus/defold-mcp
+  date: '2026-12-10'
+  reason: 5 commits on two days (2026-06-12 and 2026-06-29), nothing since; mcp-defold (haksanlulz) already covers Defold MCP. MIT.
+  evidence_url: https://github.com/Fulviuus/defold-mcp
+- name: zrnge/defold-mcp
+  url: https://github.com/zrnge/defold-mcp
+  date: '2026-12-10'
+  reason: No licence on GitHub; entire history on one day (2026-08-16).
+  evidence_url: https://github.com/zrnge/defold-mcp
+- name: SPHERE-HQ/GhostPlay
+  url: https://github.com/SPHERE-HQ/GhostPlay
+  date: '2026-12-10'
+  reason: Entire history on one day (2026-05-06); 1 star. MIT.
+  evidence_url: https://github.com/SPHERE-HQ/GhostPlay
+- name: kevinnie2003/playtest-agent
+  url: https://github.com/kevinnie2003/playtest-agent
+  date: '2026-12-10'
+  reason: Entire history on one day (2026-09-18); 0 stars. MIT.
+  evidence_url: https://github.com/kevinnie2003/playtest-agent

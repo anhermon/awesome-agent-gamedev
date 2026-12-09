@@ -70,6 +70,7 @@ on; this file is a starting point, not legal advice.
 - **soft-ue-cli** (free, MIT) - [source](https://raw.githubusercontent.com/softdaddy-o/soft-ue-cli/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 - **Beckett Godot MCP (Lite)** (free, MIT) - [source](https://raw.githubusercontent.com/beckettlab/beckett-godot-mcp/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 - **GoPeak (Doyunha)** (free, MIT) - [source](https://raw.githubusercontent.com/HaD0Yun/Doyunha-Gopeak/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **GameMaker MCP Server (yearningss)** (free, MIT) - [source](https://github.com/yearningss/gamemaker-mcp/blob/main/LICENSE), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## MCP servers for assets and content
 
@@ -117,6 +118,8 @@ on; this file is a starting point, not legal advice.
 - **GameDriver** (paid, Proprietary subscription) - [source](https://www2.gamedriver.io/en-us/pricing), read 2026-12-06: "Each license covers your entire project, including unlimited team members."
 - **JetBrains AI (Rider AI Assistant and Junie)** (paid, Proprietary service) - [source](https://www.jetbrains.com/legal/docs/terms/jetbrains-ai-service/), read 2026-12-06: "The Outputs and Suggestions generated for You will be considered Your Data"
 - **AI Game Art Pipeline Skill (Y Build)** (free, MIT) - [source](https://raw.githubusercontent.com/ybuild-ai/ai-game-art-pipeline-skill/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **NovelToGame (zenstory-ai)** (free, MIT) - [source](https://github.com/zenstory-ai/novel-to-game/blob/main/LICENSE), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **Roblox Dev Skill (MSayib)** (free, MIT) - [source](https://github.com/MSayib/roblox-dev-skill/blob/master/LICENSE), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## LLM-ready documentation
 
@@ -244,6 +247,7 @@ on; this file is a starting point, not legal advice.
 - **Excalidraw** (free, MIT) - [source](https://raw.githubusercontent.com/excalidraw/excalidraw/HEAD/LICENSE), read 2026-12-06: "MIT License Copyright (c) 2020 Excalidraw"
 - **PuzzleScript** (free, MIT) - [source](https://raw.githubusercontent.com/increpare/PuzzleScript/HEAD/LICENSE), read 2026-12-06: "MIT License Copyright (c) 2013 Stephen Lavelle"
 - **Decker** (free, MIT) - [source](https://raw.githubusercontent.com/JohnEarnest/Decker/HEAD/LICENSE.txt), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy"
+- **GameDesignOS** (free, MIT) - [source](https://github.com/DY-2026/GameDesignOS/blob/main/LICENSE), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Design fundamentals
 
@@ -965,6 +969,7 @@ on; this file is a starting point, not legal advice.
 - **Qwen3Guard** (free, Apache-2.0) - [source](https://huggingface.co/api/models/Qwen/Qwen3Guard-Gen-0.6B), read 2026-12-06: "license:apache-2.0"
 - **ShieldGemma** (free, Gemma Terms of Use) - [source](https://gemma.ai/resources/terms/), read 2026-12-06: "Google claims no rights in Outputs you generate using Gemma."
 - **Inworld (Runtime, TTS, Realtime API)** (paid, Proprietary ToS) - [source](https://inworld.ai/pricing), read 2026-12-06: "commercial license"
+- **OpenGameAgent** (free, MIT) - [source](https://github.com/EricSun0218/OpenGameAgent/blob/main/LICENSE), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Audio tools and middleware
 
@@ -1146,6 +1151,7 @@ on; this file is a starting point, not legal advice.
 - **Godot docs: Creating movies (Movie Maker mode)** (free, CC BY 3.0 (docs); MIT (class reference)) - [source](https://github.com/godotengine/godot-docs/blob/master/README.md), read 2026-12-09: "all the content of this repository is licensed under the Creative Commons Attribution 3.0 Unported license"
 - **Playtester (Preponderous Software)** (free, MIT) - [source](https://raw.githubusercontent.com/Preponderous-Software/playtester/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 - **Gua** (free, MIT) - [source](https://raw.githubusercontent.com/gua-project/gua/HEAD/LICENSE), read 2026-12-09: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
+- **bevy_mcp_harness** (free, MIT OR Apache-2.0) - [source](https://github.com/nchashch/bevy_mcp_harness/blob/main/LICENSE-MIT), read 2026-12-10: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction"
 
 ## Crash reporting and playtesting
 

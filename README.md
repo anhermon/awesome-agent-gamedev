@@ -6,7 +6,7 @@ For coding agents (and the people steering them) that are about to start a game 
 
 **The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
 
-**1184 entries** (1035 free, 149 paid) · **284 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+**1190 entries** (1041 free, 149 paid) · **288 researched and declined** · terms last read 2026-12-10 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
 
 Each line reads: `name - what it does. licence · commercial conditions.`
 
@@ -194,6 +194,7 @@ Let an agent drive a running editor: create scenes and nodes, edit scripts, run 
 - [soft-ue-cli](https://github.com/softdaddy-o/soft-ue-cli) - Python CLI and MCP server with 120+ commands and a UE plugin bridge that lets AI agents spawn actors, edit Blueprints, inspect materials and MetaSounds, build UMG screens, run Play-In-Editor sessions and capture output in Unreal Engine 5.7 and 5.8. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [Beckett Godot MCP (Lite)](https://github.com/beckettlab/beckett-godot-mcp) - Godot 4.2+ editor plugin (GDScript and C#) that is itself an MCP server over HTTP, with no Node or Python sidecar, exposing 56 reflection-based tools to inspect, author and run a project and watch the running game. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [GoPeak (Doyunha)](https://github.com/HaD0Yun/Doyunha-Gopeak) - Bun-based MCP server for Godot 4 that lets AI assistants edit projects, run and stop the game and read debug output, with optional runtime tools (live scene tree, screenshots, input injection) through a runtime addon and optional LSP and DAP debugging. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [GameMaker MCP Server (yearningss)](https://github.com/yearningss/gamemaker-mcp) - Local stdio MCP server for GameMaker Studio .yyp projects that inspects assets, rooms and objects, runs GML static analysis, makes guarded edits with backups and SHA-256 concurrency checks, and runs Igor builds and GML unit tests. _MIT · Dev tool; it does not license your game._
 
 **Paid**
 
@@ -255,6 +256,8 @@ Skills, Claude Code plugins, subagent packs, and editor rules that give a coding
 - [Three.js Skills for Claude Code](https://github.com/CloudAI-X/threejs-skills) - Skills pinned to three.js r186, React Three Fiber 9.8 and gltf-transform 4.5 so agents write code for the release you install. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [Awesome Claude Code Subagents (VoltAgent)](https://github.com/VoltAgent/awesome-claude-code-subagents) - Collection of 100+ Claude Code subagent definitions, including a game-developer subagent. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [AI Game Art Pipeline Skill (Y Build)](https://github.com/ybuild-ai/ai-game-art-pipeline-skill) - Provider-neutral agent skill for Codex, Claude Code and Cursor that helps agents plan, generate, clean, package and QA game-runtime art assets such as sprites, icons, backgrounds and video-to-frames animation. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [NovelToGame (zenstory-ai)](https://github.com/zenstory-ai/novel-to-game) - Five agent skills for Claude Code, Codex and Kimi Code that adapt a novel into a playable game through full-book analysis, gameplay and art design docs, a build with local tools, and a new-player blind playtest. _MIT · MIT skills; generated game code and design docs are yours, but rights in the source novel are separate._
+- [Roblox Dev Skill (MSayib)](https://github.com/MSayib/roblox-dev-skill) - Agent skill with a routing file and 20 reference guides on Luau, client-server architecture, security, DataStores, UI, performance and driving Roblox Studio through its built-in MCP server. _MIT · MIT skill text; it does not license your game._
 
 **Paid**
 
@@ -418,6 +421,7 @@ Turn an idea into a plan an agent can execute: design-document templates, task b
 - [Excalidraw](https://github.com/excalidraw/excalidraw) - Open-source hand-drawn style whiteboard for flow diagrams, level sketches and UI wireframes; scenes are JSON files and it is embeddable as an npm package. _MIT · MIT; free hosted app at excalidraw.com, Excalidraw+ is an optional paid tier._
 - [PuzzleScript](https://github.com/increpare/PuzzleScript) - Browser-based engine and editor for turn-based grid puzzle games described in a tiny rules language; ideal for prototyping puzzle mechanics in minutes. _MIT · MIT engine; games you make are yours._
 - [Decker](https://github.com/JohnEarnest/Decker) - HyperCard-style multimedia sketchpad with the Lil scripting language for card-based prototypes, interactive fiction and tools; runs in browser or native. _MIT · MIT; decks you build are yours._
+- [GameDesignOS](https://github.com/DY-2026/GameDesignOS) - Local-first CLI and seven agent skills that turn AI-assisted game design output into reviewable evidence, experiments, proposals and decisions, with human approval gates and rollback. _MIT · MIT tool and skills; design documents you produce are yours._
 
 ### Design fundamentals
 
@@ -1327,6 +1331,7 @@ Runtimes for running language models inside a game, and hosted NPC platforms. Th
 - [Granite Guardian](https://huggingface.co/ibm-granite/granite-guardian-3.3-8b) - IBM model that classifies prompts and responses for harm, jailbreaks and hallucination, usable as an NPC chat filter. _Apache-2.0 · Apache-2.0 weights; commercial use allowed._
 - [Qwen3Guard](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B) - Small multilingual safety-moderation models that label user prompts and model replies as safe, controversial or unsafe. _Apache-2.0 · Apache-2.0 weights; commercial use allowed._
 - [ShieldGemma](https://huggingface.co/google/shieldgemma-2b) - Gemma-based safety classifiers that score text for harassment, hate, sexual and dangerous content, for moderating player chat with NPCs. _Gemma Terms of Use · Gemma Terms allow commercial use subject to the Prohibited Use Policy; Google claims no rights in outputs._
+- [OpenGameAgent](https://github.com/EricSun0218/OpenGameAgent) - TypeScript runtime for AI-native game characters that hosts an agent loop with durable state, memory and reliable actions while the game keeps its rules and world state, with Unity, Godot and Unreal integrations and optional speech adapters. _MIT · MIT runtime; hosted model, speech and media providers have their own terms._
 
 **Paid**
 
@@ -1551,6 +1556,7 @@ Unit and integration test frameworks per engine, UI automation that an agent can
 - [Godot docs: Creating movies (Movie Maker mode)](https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html) - Official guide to recording a 2D or 3D scene offline to AVI, PNG sequence or OGV at a fixed frame rate with --write-movie, so every frame is captured regardless of render speed. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
 - [Playtester (Preponderous Software)](https://github.com/Preponderous-Software/playtester) - Standard-library Python toolkit (`pt`) where parallel AI agents (e.g. Claude Code subagents) each play a real game headless (Xvfb, xdotool) via a game profile and optional state/event probe, then merge findings into one report. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
 - [Gua](https://github.com/gua-project/gua) - Runtime automation protocol for games, modelled on Playwright, that exposes a running game's UI as a semantic tree so tests and AI agents find controls by ID, role, text and state; Godot 4.7 and Unity 6 integrations, with MCP and WebMCP bridges. _MIT · Open-source tool; no rights claimed over projects or output it helps create._
+- [bevy_mcp_harness](https://github.com/nchashch/bevy_mcp_harness) - Bevy plugin plus localhost MCP server for agent-driven QA playtesting that adds game-specific Bevy Remote Protocol methods for screenshots, UI tree inspection, keyboard, mouse and gamepad input, and game-state assertions. _MIT OR Apache-2.0 · Dev/QA tool; it does not license your game._
 
 **Paid**
 
