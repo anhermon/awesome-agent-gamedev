@@ -56,8 +56,8 @@ _FROZEN = r"(?:re)?frozen\b"
 _SKIP = r"(?!(?:but|however|though|although|and|or)\b)"
 _ADV = (r"(?:really|truly|actually|very|quite|completely|entirely|totally|fully|particularly|"
         r"especially|strictly|exactly|necessarily|wholly|purely|simply|genuinely|literally|"
-        r"utterly|much|even|just|only)")
-_ADV_COMMA_ADV = rf"{_ADV}{_OPT},{_OPT}(?:{_ADV}{_NO_COMMA}){{1,2}}"
+        r"utterly|much|even|just|only|so)")
+_ADV_COMMA_ADV = rf"{_ADV}(?:{_OPT},{_OPT}{_ADV}){{1,4}}{_NO_COMMA}"
 _FROZEN_WORD = re.compile(rf"\b{_FROZEN}", re.IGNORECASE)
 _NEGATED_FROZEN = re.compile(
     rf"\b{_NEG}{_SEP}{_FROZEN}"
