@@ -133,6 +133,44 @@
    "section_title": "MCP servers for engines and editors"
   },
   {
+   "name": "Monolith (tumourlove)",
+   "url": "https://github.com/tumourlove/monolith",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "Native C++ Unreal Engine 5.7 and 5.8 editor plugin that serves MCP and groups its editor actions behind a few per-namespace query tools, covering Blueprints, materials, animation, Niagara, UI, AI, GAS, audio and meshes.",
+   "license": "MIT",
+   "commercial": "Dev tool; it does not license your game.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/tumourlove/monolith/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-11-19",
+   "agent_notes": "Prebuilt plugin zips per engine version on Releases; a bundled proxy connects stdio MCP clients. Its SECURITY.md notes the MCP port 9316 is reachable from the LAN.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
+   "name": "VibeUE",
+   "url": "https://github.com/kevinpbuckley/VibeUE",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "plugin",
+   "description": "Unreal Engine editor plugin that extends Epic's built-in MCP server and toolsets with extra editor tools for landscape, foliage, animation, Niagara, StateTree, Enhanced Input and profiling, plus domain skills served through Unreal's AgentSkill system.",
+   "license": "MIT",
+   "commercial": "Dev tool; it does not license your game. Real-world terrain tools need a free VibeUE API key; everything else works without one.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/kevinpbuckley/VibeUE/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-12-09",
+   "agent_notes": "Requires Epic's Unreal MCP plugin to be enabled first; no separate server. The default branch targets UE 5.9 preview; use the 5-8 branch for UE 5.8.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
    "name": "EngineWire / Unreal_mcp (ChiR24)",
    "url": "https://github.com/ChiR24/Unreal_mcp",
    "section": "mcp-engines",
@@ -322,7 +360,7 @@
   },
   {
    "name": "blender-mcp / MCP for Blender (ahujasid)",
-   "url": "https://github.com/ahujasid/blender-mcp",
+   "url": "https://github.com/ahujasid/mcp-for-blender",
    "section": "mcp-engines",
    "tier": "free",
    "kind": "mcp",
@@ -330,7 +368,7 @@
    "license": "GPL-3.0",
    "commercial": "Dev tool; it does not license your game.",
    "evidence": {
-    "url": "https://github.com/ahujasid/blender-mcp/blob/main/LICENSE",
+    "url": "https://github.com/ahujasid/mcp-for-blender/blob/main/LICENSE",
     "quote": "You may make, run and propagate covered works that you do not convey, without conditions so long as your license otherwise remains in force.",
     "checked": "2026-12-06"
    },
@@ -453,6 +491,44 @@
    "section_title": "MCP servers for engines and editors"
   },
   {
+   "name": "Godot MCP Native (yurineko73)",
+   "url": "https://github.com/yurineko73/Godot-MCP-Native",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "Godot editor plugin that serves MCP from inside Godot with no Node.js or Python runtime, exposing scene, node, script, debugger and project tools, plus a gdmcp command-line interface for agents with shell access.",
+   "license": "MIT",
+   "commercial": "Dev tool; it does not license your game.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/yurineko73/Godot-MCP-Native/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-08-03",
+   "agent_notes": "Install from the Godot Asset Library or from GitHub releases. README lists 155 tools (30 core, 125 supplementary); the gdmcp CLI uses progressive discovery to keep tool schemas out of context.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
+   "name": "godot-mcp (satelliteoflove)",
+   "url": "https://github.com/satelliteoflove/godot-mcp",
+   "section": "mcp-engines",
+   "tier": "free",
+   "kind": "mcp",
+   "description": "Godot 4.5+ editor addon plus MCP server for agent playtesting: freeze and step game time, inject action, joypad, key and mouse input, read live entity state as JSON, and run GDScript in the running game to set up scenarios.",
+   "license": "MIT",
+   "commercial": "Dev tool; it does not license your game.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/satelliteoflove/godot-mcp/HEAD/LICENSE",
+    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-11-16",
+   "agent_notes": "Server via npx; addon installed with `npx @satelliteoflove/godot-mcp --install-addon <project>`. The addon reaches the running game over Godot's debugger protocol, so the game needs no extra port.",
+   "group": "Agent tooling",
+   "section_title": "MCP servers for engines and editors"
+  },
+  {
    "name": "gms-mcp (GameMaker)",
    "url": "https://github.com/Ampersand-Game-Studios/gms-mcp",
    "section": "mcp-engines",
@@ -492,7 +568,7 @@
   },
   {
    "name": "GIMP MCP",
-   "url": "https://github.com/maorcc/gimp-mcp",
+   "url": "https://github.com/gimp-mcp/gimp-mcp",
    "section": "mcp-engines",
    "tier": "free",
    "kind": "mcp",
@@ -500,7 +576,7 @@
    "license": "GPL-3.0 (plug-in tool; does not affect images you create)",
    "commercial": "GPL applies to the tool itself; output images are yours.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/maorcc/gimp-mcp/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/gimp-mcp/gimp-mcp/HEAD/LICENSE",
     "quote": "GNU GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
     "checked": "2026-12-06"
    },
@@ -739,7 +815,7 @@
   },
   {
    "name": "WEPPY Roblox MCP",
-   "url": "https://github.com/hope1026/roblox-mcp",
+   "url": "https://github.com/hope1026/weppy-roblox-mcp",
    "section": "mcp-engines",
    "tier": "free",
    "kind": "mcp",
@@ -747,7 +823,7 @@
    "license": "Proprietary freemium licence",
    "commercial": "Basic features free for personal, educational, business and commercial projects; Pro is paid.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/hope1026/roblox-mcp/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/hope1026/weppy-roblox-mcp/HEAD/LICENSE",
     "quote": "Basic features are free for personal, educational, business and commercial project use.",
     "checked": "2026-12-06"
    },
@@ -777,7 +853,7 @@
   },
   {
    "name": "bevy_fairy",
-   "url": "https://github.com/bevy-coven/bevy_fairy",
+   "url": "https://github.com/dark-incorporated/bevy_fairy",
    "section": "mcp-engines",
    "tier": "free",
    "kind": "mcp",
@@ -785,7 +861,7 @@
    "license": "MIT OR Apache-2.0",
    "commercial": "Open-source tool; no rights claimed over projects or output it helps create.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/bevy-coven/bevy_fairy/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/dark-incorporated/bevy_fairy/HEAD/LICENSE-MIT",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
     "checked": "2026-12-06"
    },
@@ -1043,7 +1119,7 @@
   },
   {
    "name": "ElevenLabs hosted MCP",
-   "url": "https://elevenlabs.io/docs/agents-platform/operate/hosted-mcp",
+   "url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
    "section": "mcp-assets",
    "tier": "paid",
    "kind": "mcp",
@@ -1061,7 +1137,7 @@
   },
   {
    "name": "fal MCP",
-   "url": "https://fal.ai/docs/model-apis/mcp",
+   "url": "https://fal.ai/docs/documentation/setting-up/mcp",
    "section": "mcp-assets",
    "tier": "paid",
    "kind": "mcp",
@@ -1115,7 +1191,7 @@
   },
   {
    "name": "MCP Servers for Genmedia (Vertex AI)",
-   "url": "https://github.com/GoogleCloudPlatform/vertex-ai-creative-studio",
+   "url": "https://github.com/GoogleCloudPlatform/genmedia-creative-studio",
    "section": "mcp-assets",
    "tier": "paid",
    "kind": "mcp",
@@ -1123,7 +1199,7 @@
    "license": "Apache-2.0",
    "commercial": "Tool is Apache-2.0; Google does not assert ownership of generated output under Vertex terms; usage billed.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/vertex-ai-creative-studio/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/GoogleCloudPlatform/genmedia-creative-studio/HEAD/LICENSE",
     "quote": "Licensed under the Apache License, Version 2.0",
     "checked": "2026-12-06"
    },
@@ -1456,7 +1532,7 @@
   },
   {
    "name": "Game Dev Agentic Skills (GDAS)",
-   "url": "https://github.com/thedivergentai/gd-agentic-skills",
+   "url": "https://github.com/thedivergentai/Game-Dev-Agentic-Skills",
    "section": "agent-skills",
    "tier": "free",
    "kind": "skill",
@@ -1464,12 +1540,12 @@
    "license": "LGPL-3.0",
    "commercial": "LGPL covers the skill text only; it does not apply to games you write with it.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/thedivergentai/gd-agentic-skills/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/thedivergentai/Game-Dev-Agentic-Skills/HEAD/LICENSE",
     "quote": "GNU LESSER GENERAL PUBLIC LICENSE Version 3, 29 June 2007",
     "checked": "2026-12-06"
    },
    "last_commit": "2026-10-16",
-   "agent_notes": "npx skills add thedivergentai/gd-agentic-skills --skill <name>.",
+   "agent_notes": "npx skills add thedivergentai/Game-Dev-Agentic-Skills --skill <name>.",
    "group": "Agent tooling",
    "section_title": "Agent skills, plugins, and rules"
   },
@@ -1508,6 +1584,25 @@
    },
    "last_commit": "2026-11-21",
    "agent_notes": "npx skills add htdt/godogen; screenshots/video capture give agents visual feedback.",
+   "group": "Agent tooling",
+   "section_title": "Agent skills, plugins, and rules"
+  },
+  {
+   "name": "OpenGame (CUHK MMLab)",
+   "url": "https://github.com/leigest519/OpenGame",
+   "section": "agent-skills",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Command-line coding agent that builds a playable web game end to end from a one-shot text prompt, using bundled game templates and docs, and writes the game into a local folder.",
+   "license": "Apache-2.0",
+   "commercial": "Apache-2.0 tool; generated game code is yours. Uses your own model API key (OpenAI-compatible endpoint) and optional asset-provider keys.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/leigest519/OpenGame/HEAD/LICENSE",
+    "quote": "Apache License Version 2.0, January 2004",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-09-03",
+   "agent_notes": "Headless mode: `opengame -p \"<prompt>\"`; shell commands stay off unless `--yolo` is passed. Not the same project as nexu-io/opengame.",
    "group": "Agent tooling",
    "section_title": "Agent skills, plugins, and rules"
   },
@@ -1664,7 +1759,7 @@
   },
   {
    "name": "JetBrains AI (Rider AI Assistant and Junie)",
-   "url": "https://www.jetbrains.com/ai/",
+   "url": "https://www.jetbrains.com/ai-ides/",
    "section": "agent-skills",
    "tier": "paid",
    "kind": "service",
@@ -1690,7 +1785,7 @@
    "license": "MIT (client/MCP server)",
    "commercial": "MIT server; hosted docs API is free with rate limits (free API key raises limits). Only retrieves docs, nothing shipped.",
    "evidence": {
-    "url": "https://github.com/upstash/context7/blob/main/LICENSE",
+    "url": "https://raw.githubusercontent.com/upstash/context7/master/LICENSE",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... to deal in the Software without restriction",
     "checked": "2026-12-06"
    },
@@ -3252,7 +3347,7 @@
   },
   {
    "name": "Meta Immersive Web SDK (IWSDK)",
-   "url": "https://github.com/facebook/immersive-web-sdk",
+   "url": "https://github.com/meta/immersive-web-sdk",
    "section": "xr",
    "tier": "free",
    "kind": "library",
@@ -3260,7 +3355,7 @@
    "license": "MIT",
    "commercial": "MIT licence; commercial use allowed.",
    "evidence": {
-    "url": "https://github.com/facebook/immersive-web-sdk/blob/HEAD/LICENSE",
+    "url": "https://github.com/meta/immersive-web-sdk/blob/HEAD/LICENSE",
     "quote": "MIT License Copyright (c) Meta Platforms, Inc. and affiliates. Permission is hereby granted, free of charge",
     "checked": "2026-12-06"
    },
@@ -4119,7 +4214,7 @@
   },
   {
    "name": "The Door Problem (Liz England)",
-   "url": "https://www.lizengland.com/blog/the-door-problem/",
+   "url": "https://lizengland.com/blog/the-door-problem/",
    "section": "design-fundamentals",
    "tier": "free",
    "kind": "knowledge",
@@ -4127,7 +4222,7 @@
    "license": "All rights reserved (free to read)",
    "commercial": "Reference reading; techniques are free to use.",
    "evidence": {
-    "url": "https://www.lizengland.com/blog/the-door-problem/",
+    "url": "https://lizengland.com/blog/the-door-problem/",
     "quote": "But when I start off with, \"Let me tell you about doors…\" it cuts straight to the everyday practical considerations.",
     "checked": "2026-12-06"
    },
@@ -4242,7 +4337,7 @@
   },
   {
    "name": "Mesa",
-   "url": "https://github.com/projectmesa/mesa",
+   "url": "https://github.com/mesa/mesa",
    "section": "balancing",
    "tier": "free",
    "kind": "library",
@@ -4250,7 +4345,7 @@
    "license": "Apache-2.0",
    "commercial": "Apache-2.0; dev-time tool.",
    "evidence": {
-    "url": "https://github.com/projectmesa/mesa/blob/main/LICENSE",
+    "url": "https://github.com/mesa/mesa/blob/main/LICENSE",
     "quote": "Apache License Version 2.0, January 2004",
     "checked": "2026-12-06"
    },
@@ -5512,24 +5607,6 @@
    "section_title": "Reusable gameplay systems and addons"
   },
   {
-   "name": "UE5Coro",
-   "url": "https://github.com/landelare/ue5coro",
-   "section": "gameplay-systems",
-   "tier": "free",
-   "kind": "plugin",
-   "description": "C++20 coroutine support for Unreal Engine 5: async latent actions, awaiting delays, tasks, asset loads and HTTP inside gameplay code.",
-   "license": "BSD-3-Clause",
-   "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
-   "evidence": {
-    "url": "https://raw.githubusercontent.com/landelare/ue5coro/HEAD/COPYING",
-    "quote": "Redistribution and use in source and binary forms, with or without modification, are permitted",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-10-16",
-   "group": "Systems",
-   "section_title": "Reusable gameplay systems and addons"
-  },
-  {
    "name": "Flow Graph",
    "url": "https://github.com/MothCocoon/FlowGraph",
    "section": "gameplay-systems",
@@ -5857,7 +5934,7 @@
     "checked": "2026-12-06"
    },
    "last_commit": "2026-10-10",
-   "agent_notes": "Ships a KinematicCharacterController; optional cross-platform determinism feature; npm @dimforge/rapier2d/3d for web (rapier.js repo last commit 2026-07-12).",
+   "agent_notes": "Ships a KinematicCharacterController; optional cross-platform determinism feature; npm @dimforge/rapier2d/3d for web (bindings now in bindings/typescript of this repo; the old rapier.js repo is archived).",
    "group": "Systems",
    "section_title": "Physics"
   },
@@ -6064,27 +6141,8 @@
    "section_title": "Physics"
   },
   {
-   "name": "Rapier.js",
-   "url": "https://github.com/dimforge/rapier.js",
-   "section": "physics",
-   "tier": "free",
-   "kind": "library",
-   "description": "Official JavaScript/WASM bindings of the Rapier 2D/3D physics engine for web games.",
-   "license": "Apache-2.0",
-   "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
-   "evidence": {
-    "url": "https://raw.githubusercontent.com/dimforge/rapier.js/HEAD/LICENSE",
-    "quote": "grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-07-12",
-   "agent_notes": "npm: @dimforge/rapier2d / rapier3d.",
-   "group": "Systems",
-   "section_title": "Physics"
-  },
-  {
    "name": "detect-collisions",
-   "url": "https://github.com/Prozi/detect-collisions",
+   "url": "https://github.com/nenjack/check2d",
    "section": "physics",
    "tier": "free",
    "kind": "library",
@@ -6092,7 +6150,7 @@
    "license": "MIT",
    "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/Prozi/detect-collisions/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/nenjack/check2d/HEAD/LICENSE",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
     "checked": "2026-12-06"
    },
@@ -6454,7 +6512,7 @@
   },
   {
    "name": "pathfinding (Rust crate)",
-   "url": "https://github.com/samueltardieu/pathfinding",
+   "url": "https://github.com/evenfurther/pathfinding",
    "section": "game-ai",
    "tier": "free",
    "kind": "library",
@@ -6462,7 +6520,7 @@
    "license": "MIT OR Apache-2.0",
    "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/samueltardieu/pathfinding/HEAD/Cargo.toml",
+    "url": "https://raw.githubusercontent.com/evenfurther/pathfinding/HEAD/Cargo.toml",
     "quote": "license = \"Apache-2.0/MIT\"",
     "checked": "2026-12-06"
    },
@@ -7099,7 +7157,7 @@
   },
   {
    "name": "Determinism in League of Legends (Riot Games, 4-part series)",
-   "url": "https://technology.riotgames.com/news/determinism-league-legends-introduction",
+   "url": "https://www.riotgames.com/en/news/determinism-league-legends-introduction",
    "section": "networking",
    "tier": "free",
    "kind": "knowledge",
@@ -7107,7 +7165,7 @@
    "license": "Free article",
    "commercial": "Free-to-read knowledge; ideas and techniques carry no licence restriction on your game.",
    "evidence": {
-    "url": "https://technology.riotgames.com/news/determinism-league-legends-introduction",
+    "url": "https://www.riotgames.com/en/news/determinism-league-legends-introduction",
     "quote": "Part 2: Implementing Determinism Part 3: Unified Clock Part 4: Fixing Divergences",
     "checked": "2026-12-06"
    },
@@ -7189,7 +7247,7 @@
   },
   {
    "name": "bevy_replicon",
-   "url": "https://github.com/projectharmonia/bevy_replicon",
+   "url": "https://github.com/simgine/bevy_replicon",
    "section": "networking",
    "tier": "free",
    "kind": "library",
@@ -7197,7 +7255,7 @@
    "license": "MIT OR Apache-2.0",
    "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/projectharmonia/bevy_replicon/HEAD/LICENSE-APACHE",
+    "url": "https://raw.githubusercontent.com/simgine/bevy_replicon/HEAD/LICENSE-APACHE",
     "quote": "grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license",
     "checked": "2026-12-06"
    },
@@ -7243,7 +7301,7 @@
   },
   {
    "name": "Agones",
-   "url": "https://github.com/googleforgames/agones",
+   "url": "https://github.com/agones-dev/agones",
    "section": "networking",
    "tier": "free",
    "kind": "tool",
@@ -7251,7 +7309,7 @@
    "license": "Apache-2.0",
    "commercial": "Apache-2.0; commercial use allowed.",
    "evidence": {
-    "url": "https://github.com/googleforgames/agones/blob/HEAD/LICENSE",
+    "url": "https://github.com/agones-dev/agones/blob/HEAD/LICENSE",
     "quote": "Apache License Version 2.0, January 2004",
     "checked": "2026-12-06"
    },
@@ -7559,7 +7617,7 @@
   },
   {
    "name": "LootLocker",
-   "url": "https://lootlocker.com/pricing",
+   "url": "https://lootlocker.com/pricing/",
    "section": "backend",
    "tier": "free",
    "kind": "service",
@@ -7567,7 +7625,7 @@
    "license": "Proprietary SaaS",
    "commercial": "Free Personal plan up to 10,000 MAU for orgs under $100K revenue plus funding (trailing 12 months); Pro $500/mo; consoles need Pro.",
    "evidence": {
-    "url": "https://lootlocker.com/pricing",
+    "url": "https://lootlocker.com/pricing/",
     "quote": "under $100,000 USD in combined revenue and funding over the trailing 12 months.",
     "checked": "2026-12-06"
    },
@@ -7576,7 +7634,7 @@
   },
   {
    "name": "brainCloud",
-   "url": "https://getbraincloud.com/pricing",
+   "url": "https://www.getbraincloud.com/pricing/",
    "section": "backend",
    "tier": "free",
    "kind": "service",
@@ -7584,7 +7642,7 @@
    "license": "Proprietary SaaS",
    "commercial": "Free in development; once live plans start at $15/app/mo plus usage.",
    "evidence": {
-    "url": "https://getbraincloud.com/pricing",
+    "url": "https://www.getbraincloud.com/pricing/",
     "quote": "brainCloud is free during development.",
     "checked": "2026-12-06"
    },
@@ -7593,7 +7651,7 @@
   },
   {
    "name": "PocketBase",
-   "url": "https://github.com/pocketbase/pocketbase",
+   "url": "https://pocketbase.io/",
    "section": "backend",
    "tier": "free",
    "kind": "service",
@@ -7606,7 +7664,7 @@
     "checked": "2026-12-06"
    },
    "last_commit": "2026-10-26",
-   "agent_notes": "One binary, REST + realtime API, JS/Dart SDKs; easy for an agent to stand up locally.",
+   "agent_notes": "One binary, REST + realtime API, JS/Dart SDKs; easy for an agent to stand up locally. Source moved off GitHub (the GitHub repo is archived) to the maintainer's own forge, ganigeorgiev.com/pocketbase/pocketbase; pocketbase.io links the current releases (v0.43.1).",
    "group": "Systems",
    "section_title": "Backend, LiveOps, and analytics"
   },
@@ -7722,7 +7780,7 @@
   },
   {
    "name": "PlayFab",
-   "url": "https://learn.microsoft.com/en-us/gaming/playfab/",
+   "url": "https://learn.microsoft.com/en-us/xbox/playfab/",
    "section": "backend",
    "tier": "paid",
    "kind": "service",
@@ -7730,7 +7788,7 @@
    "license": "Proprietary SaaS (Azure)",
    "commercial": "Free 'Evaluation Mode' is capped at 1,000 lifetime player accounts; production needs usage-based billing. Xbox-linked titles get foundational services free via Xbox Partner benefits.",
    "evidence": {
-    "url": "https://learn.microsoft.com/en-us/gaming/playfab/pricing/development-mode",
+    "url": "https://learn.microsoft.com/en-us/xbox/playfab/pricing/development-mode",
     "quote": "Evaluation Mode is a limited, no-charge title state for exploring PlayFab services, with a lifetime limit of 1,000 unique player accounts per title.",
     "checked": "2026-12-06"
    },
@@ -8938,7 +8996,7 @@
   },
   {
    "name": "Cozette",
-   "url": "https://github.com/slavfox/Cozette",
+   "url": "https://github.com/the-moonwitch/Cozette",
    "section": "assets-2d",
    "tier": "free",
    "kind": "asset",
@@ -8946,7 +9004,7 @@
    "license": "MIT",
    "commercial": "MIT allows commercial use with the licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/slavfox/Cozette/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/the-moonwitch/Cozette/HEAD/LICENSE",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
     "checked": "2026-12-06"
    },
@@ -9637,7 +9695,7 @@
   },
   {
    "name": "Myra",
-   "url": "https://github.com/rds1983/Myra",
+   "url": "https://github.com/MyraUI/Myra",
    "section": "ui",
    "tier": "free",
    "kind": "library",
@@ -9645,7 +9703,7 @@
    "license": "MIT",
    "commercial": "MIT.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/rds1983/Myra/HEAD/LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/MyraUI/Myra/HEAD/LICENSE.txt",
     "quote": "MIT License Copyright (c) 2017-2020 The Myra Team",
     "checked": "2026-12-06"
    },
@@ -9937,7 +9995,7 @@
    "license": "MIT",
    "commercial": "MIT allows commercial use with the licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/TokisanGames/Sky3D/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/TokisanGames/Sky3D/HEAD/LICENSE.txt",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
     "checked": "2026-12-06"
    },
@@ -9961,24 +10019,6 @@
    },
    "last_commit": "2026-11-01",
    "agent_notes": "npm i postprocessing",
-   "group": "2D art",
-   "section_title": "VFX, particles, and shaders"
-  },
-  {
-   "name": "ShaderV (Godot visual shader nodes)",
-   "url": "https://github.com/arkology/ShaderV",
-   "section": "vfx-shaders",
-   "tier": "free",
-   "kind": "plugin",
-   "description": "Collection of extra visual-shader nodes for Godot (blurs, distortions, noise, shapes, colour effects).",
-   "license": "MIT",
-   "commercial": "MIT allows commercial use with the licence notice.",
-   "evidence": {
-    "url": "https://raw.githubusercontent.com/arkology/ShaderV/HEAD/LICENSE",
-    "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-07-18",
    "group": "2D art",
    "section_title": "VFX, particles, and shaders"
   },
@@ -10074,7 +10114,7 @@
   },
   {
    "name": "Blockbench",
-   "url": "https://www.blockbench.net",
+   "url": "https://blockbench.net/",
    "section": "art-3d-tools",
    "tier": "free",
    "kind": "tool",
@@ -10428,7 +10468,7 @@
   },
   {
    "name": "RealityScan (formerly RealityCapture)",
-   "url": "https://www.realityscan.com/en-US/license",
+   "url": "https://www.realityscan.com/license",
    "section": "art-3d-tools",
    "tier": "free",
    "kind": "tool",
@@ -10436,7 +10476,7 @@
    "license": "Proprietary EULA",
    "commercial": "Free for individuals and companies under $1M USD revenue in the past 12 months; above that $1,250 per seat per year.",
    "evidence": {
-    "url": "https://www.realityscan.com/en-US/license",
+    "url": "https://www.realityscan.com/license",
     "quote": "For individuals and small businesses that made less than $1 million USD in revenue in the past 12 months",
     "checked": "2026-12-06"
    },
@@ -10502,7 +10542,7 @@
   },
   {
    "name": "OpenSplat",
-   "url": "https://github.com/pierotofy/OpenSplat",
+   "url": "https://github.com/WebODM/OpenSplat",
    "section": "art-3d-tools",
    "tier": "free",
    "kind": "tool",
@@ -10510,7 +10550,7 @@
    "license": "AGPL-3.0",
    "commercial": "AGPL tool run locally; the splat files you produce are yours.",
    "evidence": {
-    "url": "https://github.com/pierotofy/OpenSplat/blob/HEAD/LICENSE.txt",
+    "url": "https://github.com/WebODM/OpenSplat/blob/HEAD/LICENSE.txt",
     "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007",
     "checked": "2026-12-06"
    },
@@ -10521,7 +10561,7 @@
   },
   {
    "name": "InstaMAT",
-   "url": "https://www.instamaterial.com/",
+   "url": "https://instamaterial.com/",
    "section": "art-3d-tools",
    "tier": "free",
    "kind": "tool",
@@ -10919,7 +10959,7 @@
   },
   {
    "name": "Mesh2Motion",
-   "url": "https://github.com/scottpetrovic/mesh2motion-app",
+   "url": "https://github.com/Mesh2Motion/mesh2motion-app",
    "section": "assets-3d",
    "tier": "free",
    "kind": "tool",
@@ -10927,7 +10967,7 @@
    "license": "MIT (code) + CC0 (models, rigs, animations)",
    "commercial": "MIT code and CC0 animation content: commercial use OK.",
    "evidence": {
-    "url": "https://github.com/scottpetrovic/mesh2motion-app/blob/main/LICENSE-CC0.MD",
+    "url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/main/LICENSE-CC0.MD",
     "quote": "All 3d models, blend files, rigs, animations CC0 1.0 Universal",
     "checked": "2026-12-06"
    },
@@ -10956,7 +10996,7 @@
   },
   {
    "name": "Blendkit (formerly BlenderKit)",
-   "url": "https://www.blenderkit.com",
+   "url": "https://www.blendkit.com/",
    "section": "assets-3d",
    "tier": "free",
    "kind": "asset",
@@ -11397,7 +11437,7 @@
   },
   {
    "name": "Plask Motion",
-   "url": "https://plask.ai",
+   "url": "https://plask.ai/en-US",
    "section": "animation-3d",
    "tier": "paid",
    "kind": "service",
@@ -11523,7 +11563,7 @@
   },
   {
    "name": "VRM Add-on for Blender",
-   "url": "https://github.com/saturday06/VRM_Addon_for_Blender",
+   "url": "https://github.com/saturday06/VRM-Addon-for-Blender",
    "section": "characters",
    "tier": "free",
    "kind": "plugin",
@@ -11531,7 +11571,7 @@
    "license": "MIT OR GPL-3.0-or-later",
    "commercial": "Dual MIT/GPL; exported models are yours.",
    "evidence": {
-    "url": "https://github.com/saturday06/VRM_Addon_for_Blender/blob/HEAD/LICENSE_MAIN.txt",
+    "url": "https://github.com/saturday06/VRM-Addon-for-Blender/blob/HEAD/LICENSE_MAIN.txt",
     "quote": "MIT OR GPL-3.0-or-later",
     "checked": "2026-12-06"
    },
@@ -11905,7 +11945,7 @@
    "license": "MIT",
    "commercial": "Code MIT; check each bundled model (e.g. BRIA RMBG is non-commercial) and use u2net/isnet/birefnet for commercial work.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/danielgatis/rembg/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/danielgatis/rembg/HEAD/LICENSE.txt",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
     "checked": "2026-12-06"
    },
@@ -12014,7 +12054,7 @@
    "license": "MIT",
    "commercial": "MIT app; output rights follow model licences.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/mcmonkeyprojects/SwarmUI/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/mcmonkeyprojects/SwarmUI/HEAD/LICENSE.txt",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
     "checked": "2026-12-06"
    },
@@ -12078,7 +12118,7 @@
   },
   {
    "name": "Layer.ai",
-   "url": "https://www.layer.ai",
+   "url": "https://layer.ai/",
    "section": "genai-image",
    "tier": "paid",
    "kind": "service",
@@ -12113,7 +12153,7 @@
   },
   {
    "name": "OpenAI Image API (gpt-image)",
-   "url": "https://platform.openai.com/docs/guides/images",
+   "url": "https://developers.openai.com/api/docs/guides/images-vision",
    "section": "genai-image",
    "tier": "paid",
    "kind": "service",
@@ -12131,7 +12171,7 @@
   },
   {
    "name": "Google Gemini / Imagen image API",
-   "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+   "url": "https://aistudio.google.com/docs/image-generation",
    "section": "genai-image",
    "tier": "paid",
    "kind": "service",
@@ -12185,7 +12225,7 @@
   },
   {
    "name": "Retro Diffusion",
-   "url": "https://www.retrodiffusion.ai",
+   "url": "https://retrodiffusion.ai/",
    "section": "genai-image",
    "tier": "paid",
    "kind": "service",
@@ -12455,7 +12495,7 @@
   },
   {
    "name": "Polycam AI Texture Generator",
-   "url": "https://poly.cam/material-generator",
+   "url": "https://poly.cam/tools/ai-texture-generator",
    "section": "genai-3d",
    "tier": "paid",
    "kind": "service",
@@ -12561,7 +12601,7 @@
   },
   {
    "name": "Runway (Gen-4 / Aleph)",
-   "url": "https://runwayml.com",
+   "url": "https://runway.com/",
    "section": "genai-video",
    "tier": "free",
    "kind": "service",
@@ -12596,7 +12636,7 @@
   },
   {
    "name": "Gemini Omni Flash (Gemini API)",
-   "url": "https://ai.google.dev/gemini-api/docs",
+   "url": "https://aistudio.google.com/docs",
    "section": "genai-video",
    "tier": "free",
    "kind": "service",
@@ -12836,7 +12876,7 @@
   },
   {
    "name": "ComfyUI",
-   "url": "https://github.com/comfyanonymous/ComfyUI",
+   "url": "https://github.com/Comfy-Org/ComfyUI",
    "section": "genai-models",
    "tier": "free",
    "kind": "tool",
@@ -12844,7 +12884,7 @@
    "license": "GPL-3.0",
    "commercial": "GPL covers the tool only. Images and meshes you generate are not GPL, but the licence of each model you load still applies.",
    "evidence": {
-    "url": "https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE",
+    "url": "https://github.com/Comfy-Org/ComfyUI/blob/master/LICENSE",
     "quote": "GNU GENERAL PUBLIC LICENSE Version 3",
     "checked": "2026-12-06"
    },
@@ -12855,7 +12895,7 @@
   },
   {
    "name": "Llama 3.1 (text models)",
-   "url": "https://www.llama.com/llama3_1/license/",
+   "url": "https://dev.meta.ai/llama/llama3_1/license",
    "section": "genai-models",
    "tier": "free",
    "kind": "library",
@@ -12863,7 +12903,7 @@
    "license": "Llama 3.1 Community License",
    "commercial": "Commercial use is allowed. You must show 'Built with Llama' and follow the AUP. Products with more than 700M monthly active users (as of the release date) need a separate licence from Meta. Llama 3.2 vision and Llama 4 multimodal models exclude EU-based licensees, so they are excluded here.",
    "evidence": {
-    "url": "https://www.llama.com/llama3_1/license/",
+    "url": "https://dev.meta.ai/llama/llama3_1/license",
     "quote": "greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
     "checked": "2026-12-06"
    },
@@ -12892,7 +12932,7 @@
   },
   {
    "name": "Gemma 4",
-   "url": "https://ai.google.dev/gemma",
+   "url": "https://deepmind.google/models/gemma/",
    "section": "genai-models",
    "tier": "free",
    "kind": "library",
@@ -13161,7 +13201,7 @@
   },
   {
    "name": "Hi3DGen (Stable3DGen)",
-   "url": "https://github.com/Stable-X/Hi3DGen",
+   "url": "https://github.com/Stable-X/Stable3DGen",
    "section": "genai-models",
    "tier": "free",
    "kind": "model",
@@ -13169,7 +13209,7 @@
    "license": "MIT",
    "commercial": "MIT code and weights; commercial use stated.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/Stable-X/Hi3DGen/HEAD/README.md",
+    "url": "https://raw.githubusercontent.com/Stable-X/Stable3DGen/HEAD/README.md",
     "quote": "we have specifically removed its dependencies on certain NVIDIA libraries (kaolin, nvdiffrast, flexicube) to ensure this adapted version can be used commercially.",
     "checked": "2026-12-06"
    },
@@ -13481,24 +13521,6 @@
     "checked": "2026-12-06"
    },
    "last_commit": "2026-11-24",
-   "group": "Generative AI",
-   "section_title": "Open models to self-host"
-  },
-  {
-   "name": "Mochi 1",
-   "url": "https://github.com/genmoai/mochi",
-   "section": "genai-models",
-   "tier": "free",
-   "kind": "model",
-   "description": "Genmo 10B open text-to-video model with strong motion, 480p; LoRA fine-tuner included.",
-   "license": "Apache-2.0",
-   "commercial": "Apache-2.0 weights; commercial use allowed.",
-   "evidence": {
-    "url": "https://raw.githubusercontent.com/genmoai/mochi/HEAD/README.md",
-    "quote": "We're releasing the model under a permissive Apache 2.0 license.",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-10-22",
    "group": "Generative AI",
    "section_title": "Open models to self-host"
   },
@@ -13838,7 +13860,7 @@
   },
   {
    "name": "CosyVoice (FunAudioLLM)",
-   "url": "https://github.com/FunAudioLLM/CosyVoice",
+   "url": "https://github.com/QwenAudio/CosyVoice",
    "section": "genai-audio",
    "tier": "free",
    "kind": "model",
@@ -13913,25 +13935,6 @@
    "section_title": "Voice, sound effect, and music generation"
   },
   {
-   "name": "Supertonic (Supertone)",
-   "url": "https://github.com/supertone-inc/supertonic",
-   "section": "genai-audio",
-   "tier": "free",
-   "kind": "model",
-   "description": "Very fast on-device ONNX TTS with ready-made runtimes for C++, C#, Java, Swift, Rust, Go, Web and Python.",
-   "license": "MIT (code); OpenRAIL-M (weights)",
-   "commercial": "MIT code; OpenRAIL weights permit commercial use subject to the licence's use-based restrictions.",
-   "evidence": {
-    "url": "https://huggingface.co/Supertone/supertonic-2",
-    "quote": "license: openrail",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-09-09",
-   "agent_notes": "C# and C++ examples drop straight into Unity/Unreal via ONNX Runtime.",
-   "group": "Generative AI",
-   "section_title": "Voice, sound effect, and music generation"
-  },
-  {
    "name": "Higgs Audio v2 (Boson AI)",
    "url": "https://github.com/boson-ai/higgs-audio",
    "section": "genai-audio",
@@ -13990,7 +13993,7 @@
   },
   {
    "name": "ACE-Step 1.5",
-   "url": "https://github.com/ace-step/ACE-Step-1.5",
+   "url": "https://github.com/ACE-Music/ACE-Step-1.5",
    "section": "genai-audio",
    "tier": "free",
    "kind": "model",
@@ -14266,7 +14269,7 @@
   },
   {
    "name": "Cartesia",
-   "url": "https://cartesia.ai",
+   "url": "https://www.cartesia.ai/",
    "section": "genai-audio",
    "tier": "paid",
    "kind": "service",
@@ -14746,7 +14749,7 @@
   },
   {
    "name": "Sentence Transformers",
-   "url": "https://github.com/UKPLab/sentence-transformers",
+   "url": "https://github.com/huggingface/sentence-transformers",
    "section": "npc-ai",
    "tier": "free",
    "kind": "library",
@@ -14754,7 +14757,7 @@
    "license": "Apache-2.0",
    "commercial": "Apache-2.0; permissive, commercial use allowed.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/UKPLab/sentence-transformers/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/huggingface/sentence-transformers/HEAD/LICENSE",
     "quote": "Apache License Version 2.0",
     "checked": "2026-12-06"
    },
@@ -16565,7 +16568,7 @@
   },
   {
    "name": "Bitsy",
-   "url": "https://github.com/le-doux/bitsy",
+   "url": "https://codeberg.org/adamledoux/bitsy",
    "section": "narrative",
    "tier": "free",
    "kind": "engine",
@@ -16573,11 +16576,11 @@
    "license": "MIT",
    "commercial": "MIT licence.",
    "evidence": {
-    "url": "https://github.com/le-doux/bitsy/blob/HEAD/LICENSE.md",
+    "url": "https://codeberg.org/adamledoux/bitsy/raw/branch/main/LICENSE.md",
     "quote": "MIT License Copyright (c) 2016-present, Bitsy authors",
     "checked": "2026-12-06"
    },
-   "last_commit": "2026-07-22",
+   "last_commit": "2026-02-11",
    "group": "Narrative, localisation, and accessibility",
    "section_title": "Narrative and dialogue"
   },
@@ -16889,7 +16892,7 @@
   },
   {
    "name": "Wonderdraft",
-   "url": "https://www.wonderdraft.net/",
+   "url": "https://wonderdraft.net/",
    "section": "narrative",
    "tier": "paid",
    "kind": "tool",
@@ -16897,7 +16900,7 @@
    "license": "Proprietary EULA",
    "commercial": "One-time purchase; the vendor states no additional commercial licensing is needed.",
    "evidence": {
-    "url": "https://www.wonderdraft.net/",
+    "url": "https://wonderdraft.net/",
     "quote": "No subscriptions  No additional commercial licensing",
     "checked": "2026-12-06"
    },
@@ -17275,7 +17278,7 @@
   },
   {
    "name": "AbleGamers Accessible Player Experiences (APX)",
-   "url": "https://ablegamers.org/apx",
+   "url": "https://ablegamers.org/our-programs/accessibility-unlocked/apx/",
    "section": "accessibility",
    "tier": "free",
    "kind": "knowledge",
@@ -17283,7 +17286,7 @@
    "license": "Free reference",
    "commercial": "Free public reference.",
    "evidence": {
-    "url": "https://ablegamers.org/apx",
+    "url": "https://ablegamers.org/our-programs/accessibility-unlocked/apx/",
     "quote": "22 design patterns ... divided into two broad categories: Access and Challenge",
     "checked": "2026-12-06"
    },
@@ -17323,24 +17326,6 @@
    },
    "last_commit": "2026-12-06",
    "agent_notes": "In Godot, set accessibility names/descriptions on Controls; DisplayServer exposes accessibility_* methods for custom nodes.",
-   "group": "Narrative, localisation, and accessibility",
-   "section_title": "Accessibility"
-  },
-  {
-   "name": "SRAL (Screen Reader Abstraction Library)",
-   "url": "https://github.com/m1maker/SRAL",
-   "section": "accessibility",
-   "tier": "free",
-   "kind": "library",
-   "description": "Cross-platform C library that sends speech and braille output to the active screen reader (NVDA, JAWS, VoiceOver, Speech Dispatcher) or OS TTS, for blind-accessible games.",
-   "license": "MIT",
-   "commercial": "MIT.",
-   "evidence": {
-    "url": "https://raw.githubusercontent.com/m1maker/SRAL/HEAD/LICENSE",
-    "quote": "MIT License Copyright (c) 2024 M_maker",
-    "checked": "2026-12-06"
-   },
-   "last_commit": "2026-08-06",
    "group": "Narrative, localisation, and accessibility",
    "section_title": "Accessibility"
   },
@@ -17491,7 +17476,7 @@
   },
   {
    "name": "GdUnit4",
-   "url": "https://github.com/MikeSchulze/gdUnit4",
+   "url": "https://github.com/godot-gdunit-labs/gdUnit4",
    "section": "testing",
    "tier": "free",
    "kind": "tool",
@@ -17499,7 +17484,7 @@
    "license": "MIT",
    "commercial": "MIT; dev-only addon.",
    "evidence": {
-    "url": "https://github.com/MikeSchulze/gdUnit4/blob/master/LICENSE",
+    "url": "https://github.com/godot-gdunit-labs/gdUnit4/blob/master/LICENSE",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software... to deal in the Software without restriction",
     "checked": "2026-12-06"
    },
@@ -17691,6 +17676,44 @@
    "section_title": "Testing and automation"
   },
   {
+   "name": "GameCraft-Bench",
+   "url": "https://github.com/FreedomIntelligence/gamecraft-bench",
+   "section": "testing",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Benchmark of 140 tasks in 15 game families that asks a coding agent to turn a natural-language spec into a complete, playable Godot project with replayable input traces, scored from replayed gameplay by a hidden rubric and a multimodal judge.",
+   "license": "Apache-2.0",
+   "commercial": "Apache-2.0 code and data; a benchmark, nothing ships in your game.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/FreedomIntelligence/gamecraft-bench/HEAD/LICENSE",
+    "quote": "Apache License Version 2.0, January 2004",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-10-22",
+   "agent_notes": "Runs on Harbor, with a local-subprocess environment for hosts without Docker. Use it to compare agent setups on end-to-end Godot game generation.",
+   "group": "Testing and quality",
+   "section_title": "Testing and automation"
+  },
+  {
+   "name": "GameDevBench",
+   "url": "https://github.com/waynchi/gamedevbench",
+   "section": "testing",
+   "tier": "free",
+   "kind": "tool",
+   "description": "Benchmark of 333 Godot game-development tasks derived from web and video tutorials, spanning 2D and 3D graphics and animation and other categories, with deterministic validation of each solution (ICML 2026).",
+   "license": "Apache-2.0",
+   "commercial": "Apache-2.0 code and data; a benchmark, nothing ships in your game.",
+   "evidence": {
+    "url": "https://raw.githubusercontent.com/waynchi/gamedevbench/HEAD/LICENSE",
+    "quote": "Apache License Version 2.0, January 2004",
+    "checked": "2026-12-09"
+   },
+   "last_commit": "2026-10-19",
+   "agent_notes": "Needs exactly Godot 4.4.1 for official validation. Built-in plans for Claude Code, Codex and Gemini CLI; OpenHands needs your own API keys.",
+   "group": "Testing and quality",
+   "section_title": "Testing and automation"
+  },
+  {
    "name": "GodotTestDriver (Chickensoft)",
    "url": "https://github.com/chickensoft-games/GodotTestDriver",
    "section": "testing",
@@ -17821,7 +17844,7 @@
   },
   {
    "name": "gdUnit4 GitHub Action",
-   "url": "https://github.com/MikeSchulze/gdUnit4-action",
+   "url": "https://github.com/godot-gdunit-labs/gdUnit4-action",
    "section": "testing",
    "tier": "free",
    "kind": "tool",
@@ -17829,7 +17852,7 @@
    "license": "MIT",
    "commercial": "Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/MikeSchulze/gdUnit4-action/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/godot-gdunit-labs/gdUnit4-action/HEAD/LICENSE",
     "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software",
     "checked": "2026-12-06"
    },
@@ -18200,7 +18223,7 @@
   },
   {
    "name": "Games User Research SIG (IGDA)",
-   "url": "https://gamesur.com/",
+   "url": "https://www.gamesur.com/",
    "section": "crash-reporting",
    "tier": "free",
    "kind": "knowledge",
@@ -18208,7 +18231,7 @@
    "license": "All rights reserved (free to read)",
    "commercial": "Reference reading; techniques are free to use.",
    "evidence": {
-    "url": "https://gamesur.com/",
+    "url": "https://www.gamesur.com/",
     "quote": "Games User Research (GUR) fosters a vibrant community for research professionals.",
     "checked": "2026-12-06"
    },
@@ -18583,7 +18606,7 @@
   },
   {
    "name": "ID@Xbox",
-   "url": "https://developer.microsoft.com/en-us/games/publish",
+   "url": "https://developer.microsoft.com/en-us/games/partner",
    "section": "ci-distribution",
    "tier": "free",
    "kind": "knowledge",
@@ -18591,7 +18614,7 @@
    "license": "Program agreement (NDA)",
    "commercial": "Free to apply, certify and publish; small one-time Partner Center fee may apply.",
    "evidence": {
-    "url": "https://developer.microsoft.com/en-us/games/publish",
+    "url": "https://developer.microsoft.com/en-us/games/partner",
     "quote": "There are no fees to apply to ID@Xbox, to submit a game to certification, publish, or update your games.",
     "checked": "2026-12-06"
    },
@@ -18803,7 +18826,7 @@
   },
   {
    "name": "butler-publish-itchio-action",
-   "url": "https://github.com/manleydev/butler-publish-itchio-action",
+   "url": "https://github.com/yeslayla/butler-publish-itchio-action",
    "section": "ci-distribution",
    "tier": "free",
    "kind": "tool",
@@ -18811,7 +18834,7 @@
    "license": "GPL-3.0",
    "commercial": "Copyleft: commercial sale allowed, but a game built on this code must be released under the same GPL licence with source; art may be licensed separately.",
    "evidence": {
-    "url": "https://raw.githubusercontent.com/manleydev/butler-publish-itchio-action/HEAD/LICENSE",
+    "url": "https://raw.githubusercontent.com/yeslayla/butler-publish-itchio-action/HEAD/LICENSE",
     "quote": "you can redistribute it and/or modify it under the terms of the GNU General Public License",
     "checked": "2026-12-06"
    },
@@ -18933,7 +18956,7 @@
   },
   {
    "name": "Codemagic",
-   "url": "https://codemagic.io/",
+   "url": "https://codemagic.io/start/",
    "section": "ci-distribution",
    "tier": "free",
    "kind": "service",
@@ -19205,7 +19228,7 @@
   },
   {
    "name": "Godot Foundation console ports",
-   "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games",
+   "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
    "section": "platforms",
    "tier": "free",
    "kind": "knowledge",
@@ -19213,7 +19236,7 @@
    "license": "MIT (except elements subject to other licences, e.g. console SDKs)",
    "commercial": "Free of charge; access restricted to developers licensed by the console manufacturer; available 2027.",
    "evidence": {
-    "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games",
+    "url": "https://godotengine.org/article/godot-foundation-receives-donation-of-console-porting-technology-from-w4-games/",
     "quote": "free of charge to authorized developers",
     "checked": "2026-12-06"
    },
@@ -19428,7 +19451,7 @@
   },
   {
    "name": "Facebook Instant Games",
-   "url": "https://developers.facebook.com/docs/games/build/instant-games",
+   "url": "https://developers.facebook.com/documentation/games",
    "section": "platforms",
    "tier": "free",
    "kind": "service",
@@ -19436,7 +19459,7 @@
    "license": "Meta Platform Terms",
    "commercial": "Commercial distribution under Meta platform terms.",
    "evidence": {
-    "url": "https://developers.facebook.com/docs/games/build/instant-games",
+    "url": "https://developers.facebook.com/documentation/games",
     "quote": "the primary game platform on Facebook and Messenger",
     "checked": "2026-12-06"
    },
@@ -20444,7 +20467,7 @@
   },
   {
    "name": "Lurkit",
-   "url": "https://lurkit.gg/",
+   "url": "https://www.lurkit.gg/",
    "section": "community",
    "tier": "paid",
    "kind": "service",
@@ -20461,7 +20484,7 @@
   },
   {
    "name": "Terminals.io",
-   "url": "https://terminals.io/",
+   "url": "https://www.terminals.io/",
    "section": "community",
    "tier": "paid",
    "kind": "service",
@@ -20747,7 +20770,7 @@
   },
   {
    "name": "AppLovin MAX Unity Plugin",
-   "url": "https://support.applovin.com/en/unity/overview/integration",
+   "url": "https://support.applovin.com/en/max/unity/overview/integration",
    "section": "monetization",
    "tier": "free",
    "kind": "plugin",
@@ -20755,7 +20778,7 @@
    "license": "Proprietary (AppLovin terms)",
    "commercial": "Free SDK; revenue comes from ads served, with AppLovin's share set in its publisher terms.",
    "evidence": {
-    "url": "https://support.applovin.com/en/unity/overview/integration",
+    "url": "https://support.applovin.com/en/max/unity/overview/integration",
     "quote": "This page shows you how to download, import, and configure the AppLovin MAX Unity Plugin.",
     "checked": "2026-12-06"
    },
@@ -20819,7 +20842,7 @@
   },
   {
    "name": "Unity In-App Purchasing",
-   "url": "https://docs.unity.com/ugs/en-us/manual/iap/manual/overview",
+   "url": "https://docs.unity.com/en-us/iap",
    "section": "monetization",
    "tier": "free",
    "kind": "plugin",
@@ -20827,7 +20850,7 @@
    "license": "Unity package (Unity Terms of Service)",
    "commercial": "Free package; store fees (Apple, Google, payment provider) still apply.",
    "evidence": {
-    "url": "https://docs.unity.com/ugs/en-us/manual/iap/manual/overview",
+    "url": "https://docs.unity.com/en-us/iap",
     "quote": "Unity In-App Purchasing (IAP) provides a unified system for you to implement and manage in-app purchases across multiple stores.",
     "checked": "2026-12-06"
    },
@@ -20873,7 +20896,7 @@
   },
   {
    "name": "IARC (International Age Rating Coalition)",
-   "url": "https://www.globalratings.com",
+   "url": "https://globalratings.com/",
    "section": "business",
    "tier": "free",
    "kind": "standard",
@@ -20881,7 +20904,7 @@
    "license": "Free rating service",
    "commercial": "Free for developers; ratings are generated inside participating storefronts (Google Play, Microsoft, Nintendo, PlayStation, Epic, Meta Horizon and others).",
    "evidence": {
-    "url": "https://www.globalratings.com",
+    "url": "https://globalratings.com/",
     "quote": "A streamlined global age rating system for digitally delivered games and apps",
     "checked": "2026-12-06"
    },
@@ -20999,7 +21022,7 @@
   },
   {
    "name": "iubenda",
-   "url": "https://www.iubenda.com",
+   "url": "https://www.iubenda.com/en/",
    "section": "business",
    "tier": "free",
    "kind": "service",

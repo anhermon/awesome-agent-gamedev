@@ -1359,3 +1359,41 @@
   date: '2026-12-06'
   reason: 'Stale: last commit 2021-01-30 (MIT). ZzFX itself is listed.'
   evidence_url: https://github.com/keithclark/ZzFXM
+- name: Mochi 1
+  url: https://github.com/genmoai/mochi
+  date: '2026-12-09'
+  rule: Q1
+  reason: 'Removed: repository returns 404 and the genmoai Hugging Face org returns 404; no maintained successor found.'
+  evidence_url: https://github.com/genmoai/mochi
+- name: Rapier.js
+  url: https://github.com/dimforge/rapier.js
+  date: '2026-12-09'
+  rule: Q1
+  reason: 'Removed: repository archived; the JS/WASM bindings moved into dimforge/rapier (bindings/typescript), which is listed
+    as Rapier. npm @dimforge/rapier2d 0.21.0 published 2026-09-25.'
+  evidence_url: https://github.com/dimforge/rapier/tree/master/bindings/typescript
+- name: ShaderV (Godot visual shader nodes)
+  url: https://github.com/arkology/ShaderV
+  date: '2026-12-09'
+  rule: Q1
+  reason: Removed; repository archived by the owner on 2026-08-21, no successor named.
+  evidence_url: https://github.com/arkology/ShaderV
+- name: SRAL (Screen Reader Abstraction Library)
+  url: https://github.com/m1maker/SRAL
+  date: '2026-12-09'
+  rule: Q1
+  reason: Removed; repository archived on 2026-08-05 and its README points to Prism, which is listed.
+  evidence_url: https://github.com/ethindp/prism
+- name: Supertonic (Supertone)
+  url: https://github.com/supertone-inc/supertonic
+  date: '2026-12-09'
+  rule: Q3
+  reason: 'Removed: moved to supertone-oss-archive/supertonic, which is archived with the notice "Development and support have
+    ended."'
+  evidence_url: https://github.com/supertone-oss-archive/supertonic
+- name: UE5Coro
+  url: https://github.com/landelare/ue5coro
+  date: '2026-12-09'
+  rule: Q1
+  reason: Removed; repository archived by the owner on 2026-10-16 ("UE5Coro is complete").
+  evidence_url: https://github.com/landelare/ue5coro
