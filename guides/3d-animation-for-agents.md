@@ -71,9 +71,11 @@ main list; anything a strict project should avoid is flagged in
    redistributing raw files, so it is out for projects with that rule (and a problem
    in any public repository). Newer Quaternius packs use the Quaternius Asset
    License (QAL), not CC0. KayKit, Kenney and the Quaternius Universal Animation
-   Library (CC0 per its pack page) are safe. Generated output from paid services
-   is "yours" under proprietary terms, which is not one of the four licences:
-   decide once whether self-generated output counts.
+   Library (CC0 per its pack page) are safe. For emberswarm, Angel decided on
+   2026-12-09 that animation output we generate and own from paid tools (Meshy
+   paid, Cascadeur, Rokoko, DeepMotion, Move, Plask, Uthana, Kimodo and similar)
+   is allowed too, provided that tool's own terms grant us ownership. Most free
+   tiers do not grant it.
 
 ## 2. The recommended pipeline
 
@@ -82,7 +84,7 @@ For a Godot 4.7 project whose assets must be CC0, MIT, OFL or CC-BY.
 | Step | What happens | Who | Tool |
 | --- | --- | --- | --- |
 | 1. Rig | One humanoid rig for every character, with a root bone at foot level and extra chains for scarf, cape or hair. | Agent (Blender, bpy) | [KayKit](https://kaylousberg.itch.io/kaykit-character-animations) or [Quaternius UAL](https://quaternius.com/packs/universalanimationlibrary.html) rigs; [Godot retargeting](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html) with `SkeletonProfileHumanoid` |
-| 2. Source | Pull the nearest library clip for each move (heavy attack, slam, spin, lunge). For hero attacks, add one key-pose pass: Angel acts the move on video, or a cheap Cascadeur pose pass. | Agent; human for hero poses | CC0 packs; [Move One](https://move.ai) / [Rokoko Vision](https://www.rokoko.com/pricing) / Cascadeur (licence caveats below) |
+| 2. Source | Pull the nearest library clip for each move (heavy attack, slam, spin, lunge). For hero attacks, add one key-pose pass: Angel acts the move on video, or a cheap Cascadeur pose pass. Allowed: CC0 packs and generated output we own (section 7). | Agent; human for hero poses | CC0 packs; [Move One](https://move.ai) / [Rokoko Vision](https://www.rokoko.com/pricing) / Cascadeur (licence caveats below) |
 | 3. Spec | Write a timing sheet per move as data: anticipation, hold, strike, contact frame, recovery, root distance, hit-stop, shake. | Agent, reviewed by human once | `data/anim_timing.json` (example below) |
 | 4. Retime | Apply the sheet to the clip: insert the hold, compress the strike, extend the recovery settle. Bake to a new resource; never edit the import. | Agent | [`anim_retime.gd`](3d-animation/anim_retime.gd) |
 | 5. Root motion | Root bone carries the step into the attack; the `AnimationTree` root-motion track drives `CharacterBody3D`. | Agent | [Using AnimationTree: root motion](https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html) |
@@ -133,7 +135,8 @@ add procedural layers, sync events, then measure and watch the result.
    first (anticipation, hold, strike, contact_frame, recovery, root_distance_m,
    hitstop_frames, shake, vfx, planted_feet) and show it before animating.
 2. Source: use an existing library clip on our rig. Allowed sources are CC0,
-   MIT, OFL or CC-BY only; record every file in the credits manifest. Never
+   MIT, OFL or CC-BY, plus animation output we generated and own from a paid tool
+   whose terms grant ownership (not Mixamo, QAL packs, CMU/Truebones, research models); record every file in the credits manifest. Never
    use Mixamo or a Quaternius QAL pack. Never commit raw third-party files whose
    terms forbid redistribution.
 3. Retime with `anim_retime.gd` into a new resource. Never edit the imported clip.
@@ -335,15 +338,15 @@ Quality tiers relative to the reference reels: **A** = hand-keyed reference qual
 **B** = commercial indie, weighty and readable; **C** = serviceable, generic or floaty;
 **D** = not shippable for hero moves.
 
-| Source | What it is | Ceiling alone | Ceiling after this pipeline | Agent-drivable | Licence for a CC0/MIT/OFL/CC-BY project |
+| Source | What it is | Ceiling alone | Ceiling after this pipeline | Agent-drivable | Licence for emberswarm (CC0/MIT/OFL/CC-BY + owned generated output) |
 | --- | --- | --- | --- | --- | --- |
 | [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations) | 161 humanoid clips incl. 1H/2H melee, dodges, spellcasting; Rig_Medium/Rig_Large; FBX/glTF | C | B for regular attacks | Yes (files) | CC0, OK |
 | [Quaternius Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) | 250+ clips on one rig (locomotion, combat, parkour) | C | B | Yes | CC0 on the pack page, OK; check newer packs, which may be QAL |
 | [Kenney Animated Characters](https://kenney.nl/assets/animated-characters-protagonists) | 10 characters, 10 animations, 4 body types, GLB | C- | C+ | Yes | CC0, OK |
 | [Mixamo](https://www.mixamo.com) | Large mocap library plus auto-rigger | C (realistic, floaty for stylized) | B- | Web only, no API | Adobe terms: not one of the four licences; no raw-file redistribution. **Not OK** |
-| Text-to-motion: [Meshy](https://www.meshy.ai) Text to Motion and animation presets, DeepMotion SayMotion, [Uthana](https://uthana.com), [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) | Prompt to humanoid motion, trained on mocap | C- for attacks (no weapon contact, realistic timing, foot skate) | C+; useful for blocking idles and reactions | Yes (APIs; Kimodo self-hosted) | Meshy free output CC BY 4.0, OK with credit; paid outputs user-owned under proprietary terms (decide). Tencent HY-Motion and HumanML3D-trained models (MoMask, MDM) are declined in this list: territorial ban or non-commercial training data |
-| Video-to-motion: [Move One](https://move.ai), [Rokoko Vision](https://www.rokoko.com/pricing), [DeepMotion Animate 3D](https://www.deepmotion.com/animate-3d), [Plask](https://plask.ai) | Phone video of a person acting the move to FBX/BVH | C (jitter, contact errors) | B, A- for timing if the actor exaggerates and an agent retimes | Partly (APIs for DeepMotion, Move, Plask) | Proprietary terms, output licensed or owned by you (decide) |
-| [Cascadeur](https://cascadeur.com) | Physics-assisted keyframing with AutoPosing, AutoPhysics, inbetweening | Human-dependent | A- to B+ with a person posing | No (desktop tool) | Free plan non-commercial; Indie ($19/month) under $100k revenue; output yours (decide) |
+| Text-to-motion: [Meshy](https://www.meshy.ai) Text to Motion and animation presets, DeepMotion SayMotion, [Uthana](https://uthana.com), [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) | Prompt to humanoid motion, trained on mocap | C- for attacks (no weapon contact, realistic timing, foot skate) | C+; useful for blocking idles and reactions | Yes (APIs; Kimodo self-hosted) | Meshy free output CC BY 4.0, OK with credit; owned paid-plan outputs OK (emberswarm, 2026-12-09). Tencent HY-Motion and HumanML3D-trained models (MoMask, MDM) are declined in this list: territorial ban or non-commercial training data |
+| Video-to-motion: [Move One](https://move.ai), [Rokoko Vision](https://www.rokoko.com/pricing), [DeepMotion Animate 3D](https://www.deepmotion.com/animate-3d), [Plask](https://plask.ai) | Phone video of a person acting the move to FBX/BVH | C (jitter, contact errors) | B, A- for timing if the actor exaggerates and an agent retimes | Partly (APIs for DeepMotion, Move, Plask) | Owned output allowed (emberswarm, 2026-12-09); per-tool free-tier answer in section 7 |
+| [Cascadeur](https://cascadeur.com) | Physics-assisted keyframing with AutoPosing, AutoPhysics, inbetweening | Human-dependent | A- to B+ with a person posing | No (desktop tool) | Free plan non-commercial; Indie ($19/month) under $100k revenue; paid-plan output yours: OK (2026-12-09) |
 | Blender by agent ([blender-mcp](https://github.com/ahujasid/blender-mcp), bpy, NLA) | Agent writes keyframes and edits clips | D for poses from scratch | Excellent for retargeting, retiming, NLA assembly, adding cloth bones, baking and export | Yes | Tool is GPL; output is yours |
 
 How to read this: **use libraries for 80% of moves, put human key poses into the
@@ -401,19 +404,36 @@ match to what agents can do well.
 
 ## 7. Licence fit
 
-For a project that ships only CC0, MIT, OFL or CC-BY assets:
+emberswarm may ship CC0, MIT, OFL or CC-BY assets **plus** animation output we
+generate and own from paid tools. Angel decided this on 2026-12-09. Two limits
+apply to the second group:
 
-| Source | Status |
-| --- | --- |
-| KayKit (free tiers), Kenney, Quaternius packs marked CC0 (including UAL and Universal Base Characters) | OK. CC0 needs no credit; record source anyway. |
-| Meshy free-plan output | OK with credit ("Model created with Meshy - CC BY 4.0"). |
-| Khronos sample models (CesiumMan) | CC-BY 4.0; fine for tests, credit if shipped. |
-| Mixamo | **Not OK**: Adobe terms, not a listed licence; no free redistribution of raw files (a public repo counts). |
-| Quaternius packs under QAL | **Not OK** under a strict reading: QAL is a custom licence (commercial use fine, no redistribution as assets). |
-| CMU mocap, Truebones | **Not OK**: custom terms. |
-| Paid generators and capture services (Meshy paid, DeepMotion, Move One, Rokoko, Plask, Uthana, Cascadeur, Kimodo) | **Decision needed**: output is owned or licensed to you under proprietary terms. If "self-generated output we own" is allowed, record service, plan, date and prompt per file. |
-| HY-Motion, MoMask, MDM, T2M-GPT | **Not OK**: territorial ban or non-commercial training data (see DECLINED.md). |
-| Tools (Godot, Blender, blender-mcp, claude-video, Cascadeur app) | Not shipped; their licences do not reach the game. |
+- **The tool's terms must actually grant ownership.** Some only give a licence to
+  use the output, or restrict it to compiled builds. Check the tool's terms for
+  the plan you use before shipping, and record service, plan, date and prompt for
+  each file in the credits manifest.
+- **Free tiers often do not grant ownership.** Use a plan that does.
+
+| Source | Status for emberswarm | Free tier grants ownership? |
+| --- | --- | --- |
+| KayKit (free tiers), Kenney, Quaternius packs marked CC0 (including UAL and Universal Base Characters) | OK (CC0). CC0 needs no credit; record source anyway. | n/a (the free packs are the product) |
+| Khronos sample models (CesiumMan) | OK (CC-BY 4.0); fine for tests, credit if shipped. | n/a |
+| [Meshy](https://www.meshy.ai) | OK. Paid plans: user-owned. Free plan: CC BY 4.0, so OK with credit ("Model created with Meshy - CC BY 4.0"). | Free plan output is **licensed** CC BY 4.0, not owned; still allowed under CC BY. |
+| [Cascadeur](https://cascadeur.com) | OK for output made on Indie (up to US$100k/yr revenue) or Pro. Free-plan output is non-commercial: not OK. | **No**: free plan is non-commercial and exports CASC only. |
+| [Rokoko](https://www.rokoko.com/pricing) Studio and Vision | OK: Rokoko's pricing page says exports can be used "in any of your projects, including commercial ones". We did not see an explicit ownership sentence; confirm before shipping a hero move. | Free Starter exists and the quoted wording is plan-neutral, but the free Vision allowance is 30 s/month. Treat as **unconfirmed** until the terms are read. |
+| [DeepMotion](https://www.deepmotion.com/animate-3d) | Paid plans only: commercial use granted while subscribed to Starter and up. Output may be shipped inside a compiled build, not as raw files. | **No**: freemium is personal use only. |
+| [Move One (Move AI)](https://move.ai) | **Question**: Move AI owns the output and grants you a royalty-free, sublicensable licence. That fits "commercial use" but not "we own it". The EULA also licences uploaded video to Move AI for training. | Unclear: public pricing page missing. Ask Angel whether "we hold a licence" counts. |
+| [Plask](https://plask.ai) | OK for subscribers: "animations created by subscribers in Plask belong to the users themselves". | **No**: the Freemium tier (15 s/day) is not clearly covered; use Standard (USD 18/month, annual) or higher. |
+| [Uthana](https://uthana.com) | OK for paid usage: "paid usage includes commercial use of generated outputs". | **No**: free-tier commercial rights are not granted. |
+| [NVIDIA Kimodo](https://github.com/nv-tlabs/kimodo) | OK for the Kimodo-SOMA and G1 weights (NVIDIA Open Model License, commercial). Not a paid tool; we run it ourselves. | Yes, for SOMA/G1. **No** for the SMPLX variant (R&D only, research licence). |
+| Mixamo | **Not OK**: Adobe terms, not a listed licence and not output we generated; no free redistribution of raw files (a public repo counts). | n/a |
+| Quaternius packs under QAL | **Not OK**: QAL is a custom licence (commercial use fine, no redistribution as assets). | n/a |
+| CMU mocap, Truebones | **Not OK**: custom terms. | n/a |
+| HY-Motion, MoMask, MDM, T2M-GPT, Kimodo-SMPLX | **Not OK**: territorial ban, non-commercial training data or R&D-only weights (see DECLINED.md). | n/a |
+| Tools (Godot, Blender, blender-mcp, claude-video, Cascadeur app) | Not shipped; their licences do not reach the game. | n/a |
+
+The awesome-agent-gamedev list itself keeps its stricter commercial-use rules
+for entries; this section is emberswarm's project rule.
 
 ## 8. Prompting and steering: what works
 
