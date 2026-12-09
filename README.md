@@ -6,7 +6,7 @@ For coding agents (and the people steering them) that are about to start a game 
 
 **The commercial-use rule.** Every entry was checked against its primary source (licence file, EULA, terms of service, or the vendor's licensing page) for the right to ship a commercial game. Non-commercial licences, territorial bans, and free tiers that forbid commercial use are excluded: a service whose free plan is non-commercial is listed only under **Paid**, with the minimum plan named. Royalties, revenue caps, attribution, and share-alike obligations are allowed and stated on each line. Every exclusion and its reason is in [DECLINED.md](DECLINED.md); every source, quote, and read date is in [evidence/licenses.md](evidence/licenses.md). Terms change, so re-read the source of anything you depend on before release. This is not legal advice.
 
-**1155 entries** (1006 free, 149 paid) · **263 researched and declined** · terms last read 2026-12-06 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
+**1167 entries** (1018 free, 149 paid) · **263 researched and declined** · terms last read 2026-12-09 · re-audited weekly ([rules](CONTRIBUTING.md#rules)).
 
 Each line reads: `name - what it does. licence · commercial conditions.`
 
@@ -28,7 +28,7 @@ Each line reads: `name - what it does. licence · commercial conditions.`
 | Give the agent game-dev workflows | [Agent skills, plugins, and rules](#agent-skills-plugins-and-rules) |
 | Get placeholder art that can ship | CC0 packs under [2D assets](#2d-assets-icons-and-fonts) and [3D models, materials, and HDRIs](#3d-models-materials-and-hdris) |
 | Generate art, models, or sound for a commercial game | [Generative AI](#generative-ai): read each entry's minimum plan, then Steam's AI disclosure in [Distribution](#build-cicd-and-distribution) |
-| Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation) |
+| Animate a character | [3D animation, rigging, and motion capture](#3d-animation-rigging-and-motion-capture) or [2D animation](#2d-animation); for agent-made 3D attacks, the [3D animation guide](guides/3d-animation-for-agents.md) |
 | Balance numbers, drop rates, or an economy | [Balancing and economy](#balancing-and-economy) and the simulation recipe below |
 | Make combat and movement feel good | [Combat, movement, and game feel](#combat-movement-and-game-feel), [Physics](#physics) |
 | Reuse inventory, dialogue, save, quest, or state-machine code | [Reusable gameplay systems and addons](#reusable-gameplay-systems-and-addons) |
@@ -54,6 +54,8 @@ Patterns from a production game built by several coding agents in Godot, using t
 **Check the look with numbers.** Capture frames from a fixed seed and camera, measure the art-direction targets that matter (share of deep-dark pixels, warm light around the action, contrast in key areas), and fail the check when a change drifts out of the bands. It catches lighting regressions that unit tests cannot.
 
 **Build sound effects by layering, then match loudness.** Layer a transient, a body, and a tail from CC0 recordings, pitch for weight, normalise each category to a target loudness (EBU R128 / LUFS via ffmpeg's `loudnorm` or pyloudnorm) with a peak limit, and record each layer's source in the credits manifest.
+
+**Retime library clips, then let the agent watch.** Agents should not invent attack keyframes. Start from a CC0 clip, write the move's timing as data (anticipation, pose hold, strike frames, contact frame, hit-stop), retime the clip in code, fire effects, sound, and shake from one method-track key on the contact frame, and add IK foot locks and spring bones. Then measure foot slide and hold lengths headlessly, record the move with Godot's Movie Maker, slow it down, and have the agent review the frames with a watch skill against a checklist. The full pipeline, two ready-to-paste skills, and the scripts are in the [3D animation guide](guides/3d-animation-for-agents.md).
 
 **Profile against a fixed scenario and diff refs.** Profile the same seeded late-game scenario on two git refs and produce differential flamegraphs (what grew, what shrank) before claiming a performance win.
 
@@ -1008,6 +1010,15 @@ Auto-rigging, keyframe and physics-assisted animation, video and suit motion cap
 - [FreeMoCap](https://github.com/freemocap/freemocap) - Markerless multi-webcam motion capture system that outputs 3D skeleton data and Blender-ready animation from ordinary cameras. _AGPL-3.0 · AGPL tool run locally; the motion data you capture is yours (the licence covers the software)._
 - [OpenVAT](https://github.com/sharpen3d/openvat) - Blender add-on that bakes animated meshes, cloth and simulations into vertex animation textures (VAT) with engine shaders for Unity, Unreal and Godot. _GPL-3.0 · GPL Blender add-on; baked textures and meshes are yours._
 - [Expy Kit](https://github.com/pKrime/Expy-Kit) - Blender add-on for converting skeleton naming between rig types (Mixamo, Unreal, Rigify) and retargeting animations between them. _GPL-3.0 · GPL Blender add-on; converted animations are yours._
+- [KayKit Character Animations](https://kaylousberg.itch.io/kaykit-character-animations) - 161 humanoid animations for KayKit Rig_Medium and Rig_Large characters (movement, one- and two-handed melee, blocking, ranged, spellcasting, emotes) in FBX and glTF, retargetable to other humanoids. _CC0 1.0 · CC0, no attribution; the author asks not to resell unmodified copies. Paid tier adds .blend sources._
+- [Godot docs: Using AnimationTree (state machines, blend trees, root motion)](https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html) - Official guide to AnimationTree blend trees, state machines, one-shots and root motion extraction with get_root_motion_position() for CharacterBody3D movement. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
+- [Godot docs: Retargeting 3D skeletons](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/retargeting_3d_skeletons.html) - Official guide to sharing animations between rigs at import time with BoneMap and SkeletonProfileHumanoid, including rest-pose fixing and bone renaming. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
+- [Godot docs: Animation track types](https://docs.godotengine.org/en/stable/tutorials/animation/animation_track_types.html) - Official reference for AnimationPlayer track types, including Call Method, Audio Playback and Bezier tracks used to fire effects, sounds and camera shake on an exact animation frame. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
+- [Godot docs: SpringBoneSimulator3D](https://docs.godotengine.org/en/stable/classes/class_springbonesimulator3d.html) - Class reference for the SkeletonModifier3D that adds spring-driven secondary motion to bone chains such as hair, scarves, capes and tails, with stiffness, drag, gravity and collision shapes per chain. _CC BY 3.0 (docs); MIT (class reference) · Class reference text is MIT; docs content is CC BY 3.0._
+- [Inverse Kinematics Returns to Godot 4.6 (Godot blog)](https://godotengine.org/article/inverse-kinematics-returns-to-godot-4-6/) - Engine developer's explanation of the Godot 4.6 IK modifiers (TwoBoneIK3D, FABRIK3D, CCDIK3D, JacobianIK3D, SplineIK3D), which are deterministic, and how they combine with BoneConstraint3D and other SkeletonModifier3D nodes. _Free to read (Godot website) · Free-to-read knowledge; the engine features it describes are MIT._
+- [Animation Bootcamp: An Indie Approach to Procedural Animation (David Rosen, GDC 2014)](https://www.youtube.com/watch?v=LNidsMesxSE) - Talk on getting fluid, responsive character animation from very few keyframes using interpolation, physics and IK, with examples from Overgrowth and Receiver. _Free on GDC's YouTube channel (all rights reserved) · Free-to-read knowledge; nothing ships in your game, so commercial use of the ideas is unrestricted._
+- [Game Anim (Jonathan Cooper)](https://www.gameanim.com/) - Articles by the author of Game Anim, Video Game Animation Explained on game-specific animation craft such as responsiveness versus anticipation, cancel windows, root motion and combat animation. _Free to read (all rights reserved) · Free-to-read knowledge; the book of the same name is sold separately._
+- [godot-motion-matching](https://github.com/GuilhermeGSousa/godot-motion-matching) - GDExtension that adds motion matching to Godot 4.4+ AnimationTree, picking the best-matching frame from a pose database built from root-motion locomotion clips. _MIT · Permissive licence: commercial use allowed; keep the licence notice._
 
 **Paid**
 
@@ -1035,6 +1046,7 @@ Character creators and base meshes. Several restrict export or engine use; the t
 - [Anny (NAVER)](https://github.com/naver/anny) - Parametric human body model derived from MakeHuman, covering all ages and body shapes, with a PyTorch API for generating meshes. _Apache-2.0 · Apache-2.0 allows commercial use; MakeHuman-derived assets are CC0._
 - [Open Source Avatars (ToxSam)](https://github.com/ToxSam/open-source-avatars) - Registry of free VRM avatars (including the 100Avatars collection) with metadata and download links. _CC0 (registry); per-collection licences (CC0/CC-BY) · Registry is CC0; check each collection, most are CC0 or CC-BY._
 - [Blender Studio characters & rigs](https://studio.blender.org) - Production characters, rigs and assets from Blender open movies and training, downloadable as .blend files. _CC-BY-4.0 · Commercial use allowed with attribution, unless an asset states otherwise._
+- [Kenney Animated Characters (Protagonists)](https://kenney.nl/assets/animated-characters-protagonists) - Ten skinnable low-poly hero characters with four body types and ten shared animations, in FBX and GLB. _CC0 1.0 · CC0, no attribution required._
 
 **Paid**
 
@@ -1520,6 +1532,8 @@ Unit and integration test frameworks per engine, UI automation that an agent can
 - [godot-tester](https://github.com/croconut/godot-tester) - GitHub Action that runs GUT unit tests for Godot projects headless in CI. _MIT · Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice._
 - [GameCI unity-test-runner](https://github.com/game-ci/unity-test-runner) - GitHub Action that runs Unity Test Framework edit-mode and play-mode tests in CI and uploads results and coverage. _MIT · Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice._
 - [GDScript Formatter (GDQuest)](https://github.com/GDQuest/GDScript-formatter) - Fast GDScript formatter written in Rust using Tree-sitter, with CLI and editor integration. _MIT · Permissive licence: commercial use, modification and closed-source distribution allowed; keep the copyright/licence notice._
+- [claude-video (watch skill)](https://github.com/bradautomates/claude-video) - Agent skill and Claude Code/Codex plugin that turns a local or online video into timestamped frames and a transcript for the agent to read, or hands it to Gemini, so an agent can review recorded gameplay or animation. _MIT · Dev tool; nothing ships in your game. The optional Gemini engine is billed by Google per token._
+- [Godot docs: Creating movies (Movie Maker mode)](https://docs.godotengine.org/en/stable/tutorials/animation/creating_movies.html) - Official guide to recording a 2D or 3D scene offline to AVI, PNG sequence or OGV at a fixed frame rate with --write-movie, so every frame is captured regardless of render speed. _CC BY 3.0 (docs); MIT (class reference) · Docs content is CC BY 3.0; reuse needs attribution to the Godot community._
 
 **Paid**
 
