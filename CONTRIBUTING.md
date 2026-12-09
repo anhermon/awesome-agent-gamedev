@@ -27,7 +27,6 @@ request edits the YAML and commits the regenerated files.
     checked: 2026-12-06
   last_commit: 2026-12-05     # GitHub projects only
   agent_notes: Headless export with `godot --headless --export-release`.
-  frozen: true                # optional; knowledge entries only, see the Q1 exception
 ```
 
 `python3 scripts/query.py` filters the data from the command line.
@@ -55,7 +54,7 @@ anything you depend on before release.
 
 | # | Rule | Test | Action when it fails |
 |---|------|------|----------------------|
-| Q1 | Alive | The link resolves and the repository is not archived. *Exception:* a `knowledge` entry that points at an intentionally frozen reference (for example a released game's source, a paper or a talk) may stay if its link still resolves. Mark it `frozen: true`, and its `agent_notes` must say it is frozen. The weekly audit does not flag such entries as archived. | Fix the link or remove. |
+| Q1 | Alive | The link resolves and the repository is not archived. *Exception:* a `knowledge` entry that points at an intentionally frozen reference (for example a released game's source, a paper or a talk) may stay if its link still resolves. Mark it `frozen: true`, and its `agent_notes` must say it is frozen. The weekly audit lists archived repositories for such entries as `note`, not `remove`. | Fix the link or remove. |
 | Q2 | Maintained | Last commit within 12 months (watch list at 9). Knowledge entries and stable standards are exempt. | Remove. |
 | Q3 | Not end-of-life | No sunset, shutdown, or maintenance-only notice. | Remove, citing the notice. |
 | Q4 | Old enough to judge | At least 8 weeks since creation or first public release. | Decline; resubmit later. |

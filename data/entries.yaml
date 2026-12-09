@@ -3647,18 +3647,18 @@
     quote: The Glicko and Glicko-2 systems are in the public domain.
     checked: '2026-12-06'
 - name: 'Engineering Emergence: Applied Theory for Game Design (Joris Dormans, 2012)'
-  url: https://eprints.illc.uva.nl/id/eprint/2118/
+  url: https://dare.uva.nl/id/40b1a42a-4291-48a3-80a1-c85dfe927f50
   section: balancing
   tier: free
   kind: knowledge
   description: Free PhD thesis that introduces the Machinations resource-flow notation and Mission/Space progression grammars
     for designing economies and levels.
-  license: All rights reserved (free to read)
-  commercial: Reference reading; techniques are free to use.
+  license: Free to read
+  commercial: Apply its methods freely; the text is CC BY-NC 3.0 NL, so do not republish or sell it.
   evidence:
-    url: https://eprints.illc.uva.nl/id/eprint/2118/
-    quote: 'DS-2012-12: Engineering emergence: applied theory for game design'
-    checked: '2026-12-06'
+    url: https://dare.uva.nl/id/40b1a42a-4291-48a3-80a1-c85dfe927f50
+    quote: 'Engineering emergence: applied theory for game design'
+    checked: '2026-12-09'
 - name: Deconstructor of Fun
   url: https://www.deconstructoroffun.com/
   section: balancing

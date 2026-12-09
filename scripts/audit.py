@@ -25,7 +25,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from lib import GITHUB_REPO, load
+from lib import GITHUB_REPO, load, says_frozen
 
 STALE_DAYS = 365
 WARN_DAYS = 270
@@ -72,10 +72,14 @@ def github(owner: str, repo: str):
         return None, None
 
 
+SEVERITY_ORDER = ["remove", "fix", "recheck", "check", "watch", "note"]
+ACTIONABLE = ("remove", "fix", "recheck")
+
+
 def is_frozen_knowledge(e) -> bool:
     """Q1 exception: a knowledge entry marked frozen: true and saying so in agent_notes."""
     return (e.get("frozen") is True and e.get("kind") == "knowledge"
-            and "frozen" in str(e.get("agent_notes", "")).lower())
+            and says_frozen(e.get("agent_notes", "")))
 
 
 def check(e) -> list[tuple[str, str]]:
@@ -102,6 +106,10 @@ def check(e) -> list[tuple[str, str]]:
                 findings.append(("watch", f"no push in {age} days"))
         elif status is None:
             findings.append(("check", "GitHub API unreachable"))
+        else:
+            # Any other API answer (403 rate limit, 410, 451, 5xx) or a 200
+            # without a body: the entry was not checked, so say so.
+            findings.append(("check", f"GitHub API HTTP {status}; not checked"))
     else:
         status, location = http_status(e["url"])
         if status in (404, 410):
@@ -123,7 +131,7 @@ def main(argv) -> int:
     for e in entries:
         for severity, msg in check(e):
             rows.append((severity, e["name"], e["url"], msg))
-    order = ["remove", "fix", "recheck", "check", "watch", "note"]
+    order = SEVERITY_ORDER
     rows.sort(key=lambda r: (order.index(r[0]), r[1].lower()))
     print(f"# Entry audit {TODAY}\n")
     print(f"Checked {len(entries)} entries.\n")
@@ -133,7 +141,7 @@ def main(argv) -> int:
             print(f"| {severity} | [{name}]({url}) | {msg} |")
     else:
         print("Nothing to act on.")
-    actionable = any(r[0] in ("remove", "fix", "recheck") for r in rows)
+    actionable = any(r[0] in ACTIONABLE for r in rows)
     if status_file:
         with open(status_file, "w") as fh:
             fh.write("actionable" if actionable else "clean")
