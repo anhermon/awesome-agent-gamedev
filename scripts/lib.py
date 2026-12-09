@@ -31,6 +31,12 @@ FORBIDDEN_LICENCE = re.compile(
     r"research only|non-production",
     re.IGNORECASE,
 )
+# agent_notes for a frozen knowledge entry (Q1 exception) must contain the word
+# "frozen" on its own, not negated: "not frozen" and "unfrozen" do not count.
+FROZEN_NOTE = re.compile(
+    r"(?<!\bnot\s)(?<!\bun)(?<!\bno longer\s)(?<!\bnever\s)\bfrozen\b",
+    re.IGNORECASE,
+)
 GITHUB_REPO = re.compile(r"^https://github\.com/([^/\s]+)/([^/\s#?]+)/?$")
 REQUIRED = ("name", "url", "section", "tier", "kind", "description",
             "license", "commercial", "evidence")
@@ -93,7 +99,7 @@ def validate(sections, entries, declined) -> list[str]:
                 problems.append(f"{where}: frozen must be true, or omitted")
             if e["kind"] != "knowledge":
                 problems.append(f"{where}: frozen is only allowed on kind: knowledge")
-            if "frozen" not in str(e.get("agent_notes", "")).lower():
+            if not FROZEN_NOTE.search(str(e.get("agent_notes", ""))):
                 problems.append(f"{where}: frozen: true needs agent_notes saying it is frozen")
         if not str(e["url"]).startswith(("https://", "http://")):
             problems.append(f"{where}: url must be http(s)")
