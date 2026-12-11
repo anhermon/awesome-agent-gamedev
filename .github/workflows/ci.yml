@@ -30,12 +30,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # 502/503/504 are accepted because slow hosts (Routledge, googlesource) return
+      # them for minutes at a time and failed unrelated PRs (Dec 2026). A link that
+      # stays dead shows up as 404/410 here, and scripts/audit.py rechecks every
+      # entry weekly.
       - name: Check README links (blocking)
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
-            --verbose --no-progress --max-concurrency 8 --timeout 20 --max-retries 3
-            --accept 200,204,206,301,302,307,308,403,429
+            --verbose --no-progress --max-concurrency 8 --timeout 45
+            --max-retries 4 --retry-wait-time 5
+            --accept 200,204,206,301,302,307,308,403,429,502,503,504
             README.md
           fail: true
         env:
