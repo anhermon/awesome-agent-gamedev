@@ -12018,7 +12018,7 @@
   last_commit: '2026-11-25'
   agent_notes: npm install node-llama-cpp; CLI 'npx node-llama-cpp chat'.
 - name: llama-cpp-rs
-  url: https://github.com/utilityai/llama-cpp-rs
+  url: https://github.com/dialai-ca/llama-cpp-rs
   section: npc-ai
   tier: free
   kind: library
@@ -12026,7 +12026,7 @@
   license: MIT/Apache-2.0
   commercial: MIT/Apache-2.0; permissive, commercial use allowed.
   evidence:
-    url: https://raw.githubusercontent.com/utilityai/llama-cpp-rs/HEAD/LICENSE-MIT
+    url: https://raw.githubusercontent.com/dialai-ca/llama-cpp-rs/HEAD/LICENSE-MIT
     quote: Permission is hereby granted, free of charge, to any person obtaining a copy of this software
     checked: '2026-12-06'
   last_commit: '2026-11-19'

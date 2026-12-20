@@ -934,7 +934,7 @@ Query locally: python3 scripts/query.py --help
 - [vLLM](https://github.com/vllm-project/vllm) [free, tool, Apache-2.0]: High-throughput LLM inference server with an OpenAI-compatible API, for hosting NPC dialogue backends. Agent: pip install vllm; 'vllm serve <model>'.
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) [free, library, MIT]: Python bindings for llama.cpp with an OpenAI-compatible server and grammar-constrained output. Agent: pip install llama-cpp-python.
 - [node-llama-cpp](https://github.com/withcatai/node-llama-cpp) [free, library, MIT]: Node.js bindings for llama.cpp with JSON-schema enforcement and function calling, for Electron or server games. Agent: npm install node-llama-cpp; CLI 'npx node-llama-cpp chat'.
-- [llama-cpp-rs](https://github.com/utilityai/llama-cpp-rs) [free, library, MIT/Apache-2.0]: Rust bindings for llama.cpp, usable from Bevy or other Rust engines. Agent: cargo add llama-cpp-2.
+- [llama-cpp-rs](https://github.com/dialai-ca/llama-cpp-rs) [free, library, MIT/Apache-2.0]: Rust bindings for llama.cpp, usable from Bevy or other Rust engines. Agent: cargo add llama-cpp-2.
 - [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) [free, library, Apache-2.0]: Google's on-device LLM runtime (C++/Kotlin) for running Gemma-class models on Android, iOS, desktop and web. Agent: C++ API and CLI.
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe) [free, library, Apache-2.0]: Cross-platform on-device ML pipelines: LLM inference, face/hand/pose tracking and audio classification for player input. Agent: pip/npm/Android/iOS packages.
 - [MLX LM](https://github.com/ml-explore/mlx-lm) [free, library, MIT]: Run and fine-tune LLMs on Apple silicon with MLX. Agent: pip install mlx-lm; 'mlx_lm.generate'.
