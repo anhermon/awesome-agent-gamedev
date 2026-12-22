@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Is this a finished game? Hard checks for a small browser game, pass or fail, exit code 0 only if all pass.
-//   node evals/grade.mjs <game folder> [--out result.json] [--shots folder] [--clip clip.mp4] [--adapter adapter.mjs]
+//   node evals/grade.mjs <game folder> [--out result.json] [--shots folder] [--clip clip.mp4 [--fps 30] [--phone]] [--adapter adapter.mjs]
 // The game exposes a read-only hook (see FACTORY.md, step 3). The bot answers "which keys now?"; this script presses them.
 import { createServer } from 'node:http';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -17,13 +17,14 @@ const TITLE_SETTLE_S = 1, START_TRIES = 6, START_GAP_S = 0.5;
 const AUDIBLE = 0.001;
 const KEYS = [' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's'];
 const KEY_HOLD_S = 0.3;
-const CLIP = { fps: 30, title: 2, early: 14, middle: 8, end: 6, middleAt: 0.6 };
+const CLIP = { title: 2, early: 14, middle: 8, end: 6, middleAt: 0.6 };
 const OVER = ['won', 'lost'];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
 const here = dirname(fileURLToPath(import.meta.url));
 
-const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' }, shots: { type: 'string' }, clip: { type: 'string' }, adapter: { type: 'string' }, 'max-round': { type: 'string', default: '420' } } });
+const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' }, shots: { type: 'string' }, clip: { type: 'string' }, adapter: { type: 'string' }, fps: { type: 'string', default: '30' }, phone: { type: 'boolean' }, 'max-round': { type: 'string', default: '420' } } });
 if (!positionals[0]) { console.error('usage: node evals/grade.mjs <game folder> [--out f.json] [--shots dir] [--clip f.mp4] [--adapter f.mjs]'); process.exit(2); }
+const FPS = Number(opt.fps);
 const MAX_ROUND_S = Number(opt['max-round']); // game time, not waiting time
 const gameDir = resolve(positionals[0]);
 const adapter = opt.adapter ? (await import(pathToFileURL(resolve(opt.adapter)))).default : {};
@@ -58,8 +59,8 @@ if (built.error) {
   const keyTable = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz0123456789 ', ...KEYS, 'Enter', 'Escape', 'Shift'].map((k) => [k, keyInit(k)]));
   const inpage = readFileSync(join(here, 'inpage.js'), 'utf8');
 
-  async function open({ seed = 1, virtual = true, view = DESKTOP, random = 0 } = {}) {
-    const cfg = JSON.stringify({ virtual, random, keyTable });
+  async function open({ seed = 1, virtual = true, view = DESKTOP, random = 0, paint = true } = {}) {
+    const cfg = JSON.stringify({ virtual, random, paint, keyTable });
     const page = await browser.newPage({ view, preload: [inpage.replace('(() => {', `(() => { const cfg = ${cfg};`), adapter.probe || ''] });
     await page.goto(server.base + (adapter.query ? adapter.query(seed) : `?seed=${seed}`));
     page.wait = (s) => (virtual ? page.eval(`__grade.run({ seconds: ${s} }).then(() => 1)`) : sleep(s * 1000));
@@ -96,7 +97,7 @@ if (built.error) {
   const shot = async (page, name) => { if (opt.shots) { mkdirSync(opt.shots, { recursive: true }); writeFileSync(join(opt.shots, name + '.jpg'), await page.shot()); } };
 
   async function winRound(seed) {
-    const page = await open({ seed });
+    const page = await open({ seed, paint: false });
     const ok = await begin(page, 'key');
     const r = ok ? await page.play({ policy: 'win', seconds: MAX_ROUND_S, until: OVER }) : { phase: await page.phase(), seconds: 0, trace: [] };
     await page.done();
@@ -176,16 +177,16 @@ if (built.error) {
   /** 30 seconds: title, the first moments, a later stretch, the ending. Rendered frame by frame, so it is smooth on any machine. */
   async function clip() {
     const total = clipSource?.phase ? clipSource.seconds : 0;
-    const page = await open({ seed: clipSource?.seed || 1 });
-    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(CLIP.fps), '-i', '-', '-pix_fmt', 'yuv420p', '-crf', '23', opt.clip]);
+    const page = await open({ seed: clipSource?.seed || 1, view: opt.phone ? PHONE : DESKTOP });
+    const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', '-pix_fmt', 'yuv420p', '-crf', '23', opt.clip]);
     const ended = new Promise((r) => { ff.on('close', r); ff.on('error', () => r(-1)); });
     ff.stdin.on('error', () => {});
     let at = 0;
     const roll = async (seconds, film) => {
       const policy = (await page.phase()) === 'playing' && (await page.eval('__grade.hasBot("win")')) ? 'win' : null;
       if (!film) { at += seconds; if (seconds > 0) await page.play({ policy, seconds, until: OVER }); return; }
-      for (let i = 0; i < seconds * CLIP.fps; i++) {
-        await page.eval(`__grade.film(${JSON.stringify(policy)}, ${1000 / CLIP.fps})`);
+      for (let i = 0; i < seconds * FPS; i++) {
+        await page.eval(`__grade.film(${JSON.stringify(policy)}, ${1000 / FPS})`);
         ff.stdin.write(await page.shot(75));
       }
       at += seconds;

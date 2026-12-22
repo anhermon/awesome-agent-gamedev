@@ -48,7 +48,7 @@ child.on('close', (code) => {
   const report = {
     ref, model: MODEL, effort: EFFORT, stopped: stopped || 'finished', exit: code, minutes: +((Date.now() - started) / 60_000).toFixed(1), turns: turns.size,
     tokens: result?.usage || { output_tokens: sum('output_tokens'), input_tokens: sum('input_tokens'), cache_read_input_tokens: sum('cache_read_input_tokens'), cache_creation_input_tokens: sum('cache_creation_input_tokens') },
-    cost_usd: result?.total_cost_usd ?? null, questions: tools.filter((t) => t.tool === 'AskUserQuestion').length, final: result?.result ?? null, tools,
+    tokens_with_helpers: result?.modelUsage ?? null, cost_usd: result?.total_cost_usd ?? null, questions: tools.filter((t) => t.tool === 'AskUserQuestion').length, final: result?.result ?? null, tools,
   };
   writeFileSync(join(out, 'run.json'), JSON.stringify(report, null, 1));
   console.log(JSON.stringify({ ...report, tools: tools.length, final: undefined }));

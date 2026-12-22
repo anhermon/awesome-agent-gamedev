@@ -42,6 +42,14 @@
     for (const cb of run) guard(cb, now);
   }
 
+  // Rounds that nobody looks at are not painted: software drawing is most of the waiting time.
+  // ponytail: a game that reads pixels back to decide its rules would see blanks; paint those rounds if one turns up.
+  if (!cfg.paint) {
+    const skip = (proto, names) => { for (const n of names) if (proto?.[n]) proto[n] = () => {}; };
+    skip(CanvasRenderingContext2D.prototype, ['fill', 'stroke', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage']);
+    for (const gl of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) skip(gl?.prototype, ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'clear']);
+  }
+
   // Sound: listen to what reaches the speakers, not to what the code claims to play.
   const meters = [];
   let mediaPlayed = false;
