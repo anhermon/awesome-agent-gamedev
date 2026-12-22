@@ -82,7 +82,7 @@ if (built.error) {
           const says = (e) => /start|play|begin|again|retry|restart|continue|new game|tap|touch/i.test(e.textContent + e.id) && e.getClientRects().length;
           const el = [...document.querySelectorAll('button,a,[role=button],[data-start]')].find(says) || [...document.querySelectorAll('body *')].filter((e) => !e.children.length && e.tagName !== 'SCRIPT').find(says);
           const r = el?.getBoundingClientRect(); return r ? [r.x + r.width / 2, r.y + r.height / 2] : [innerWidth / 2, innerHeight / 2]; })()`);
-        await page.touch('touchStart', ...at); await page.touch('touchEnd');
+        await page.touch('touchStart', ...at); await page.wait(0.05); await page.touch('touchEnd');
       } else {
         const keys = adapter.startKeys || ['Enter', ' ', 'r'];
         const k = keys[i % keys.length];
@@ -194,12 +194,13 @@ if (built.error) {
     at = 0;
     await begin(page, 'key');
     await roll(CLIP.early, true);
-    if (total > CLIP.early + CLIP.middle + CLIP.end) {
+    const long = total > CLIP.early + CLIP.middle + CLIP.end; // a short round is filmed in one go
+    if (long) {
       await roll(Math.max(0, total * CLIP.middleAt - at), false);
       await roll(Math.min(CLIP.middle, total - at), true);
       await roll(Math.max(0, total - CLIP.end / 2 - at), false);
     }
-    await roll(total ? CLIP.end : CLIP.middle + CLIP.end, true);
+    await roll(long ? CLIP.end : CLIP.middle + CLIP.end, true);
     ff.stdin.end();
     info.clip = (await ended) === 0 ? opt.clip : 'ffmpeg failed or missing';
     await page.done();

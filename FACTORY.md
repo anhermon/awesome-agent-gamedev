@@ -49,9 +49,12 @@ window.__game = {
 };
 ```
 
-`?seed=5` in the address fixes the round. Enter or Space starts and restarts.
-Add tests, and a `CREDITS.md` that names source and licence for the code and for
-every shipped font, picture, sound and package.
+`?seed=5` in the address fixes the round. Enter, Space or a tap starts and
+restarts. It plays both with the keyboard (arrows, WASD or Space) and by touch on
+a 390 by 844 phone. Give the main action a simple sound now. Add tests that
+`npm test` or `node --test` runs, and a `CREDITS.md` with one line per item: the
+game code and every shipped font, picture, sound and package, each with its
+source (a URL or "original") and licence.
 
 Gate: `node evals/grade.mjs ../game` from this repository exits 0 (Node 22+, Chrome). If a check fails,
 fix the game, not the check.

@@ -71,7 +71,7 @@
   const fireKey = (type, init) => (document.activeElement || document.body || document).dispatchEvent(new KeyboardEvent(type, { ...init, bubbles: true, cancelable: true }));
   const firePointer = (kind, p) => {
     const el = document.elementFromPoint(p.x, p.y) || document.body;
-    const init = { clientX: p.x, clientY: p.y, bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: 'mouse', button: 0, buttons: kind === 'up' ? 0 : 1 };
+    const init = { clientX: p.x, clientY: p.y, bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: 'mouse', button: 0, buttons: p.down ? 1 : 0 };
     el.dispatchEvent(new PointerEvent('pointer' + kind, init));
     el.dispatchEvent(new MouseEvent('mouse' + kind, init));
     if (kind === 'up') el.dispatchEvent(new MouseEvent('click', init));
@@ -80,10 +80,10 @@
     const want = new Set(a?.keys || []);
     for (const [k, init] of held) if (!want.has(k)) { held.delete(k); fireKey('keyup', init); }
     for (const k of want) if (!held.has(k)) { const init = cfg.keyTable[k] || { key: k }; held.set(k, init); fireKey('keydown', init); }
-    const p = a?.pointer?.down ? a.pointer : null;
-    if (p && !pointer) firePointer('down', p);
-    else if (p && (p.x !== pointer.x || p.y !== pointer.y)) firePointer('move', p);
-    else if (!p && pointer) firePointer('up', pointer);
+    const p = a?.pointer || (pointer && { ...pointer, down: false });
+    if (!p) return;
+    if (p.x !== pointer?.x || p.y !== pointer?.y) firePointer('move', p);
+    if (!!p.down !== !!pointer?.down) firePointer(p.down ? 'down' : 'up', p);
     pointer = p;
   }
 
@@ -94,7 +94,8 @@
   async function run({ policy = null, seconds, until = [] }) {
     const trace = [], max = Math.round((seconds * 1000) / FRAME_MS);
     let i = 0, tampered = false;
-    for (; i < max && !until.includes(phase()); i++) {
+    const startedAt = performance.now(), more = () => (cfg.virtual ? i < max : performance.now() - startedAt < seconds * 1000);
+    for (; more() && !until.includes(phase()); i++) {
       let a = null;
       if (policy) {
         const before = i % 60 === 0 ? snap() : null;

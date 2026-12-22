@@ -51,13 +51,13 @@ export async function prepare(dir) {
 
 export async function runTests(dir) {
   const pkg = packageJson(dir);
-  const files = walk(dir).filter((f) => /\.(test|spec)\.\w+$|(^|\/)tests?\/[^/]+\.(m?js|ts)$/.test(f));
+  const files = walk(dir).filter((f) => /\.(test|spec)\.([mc]?js|ts)$|(^|\/)tests?\/[^/]+\.([mc]?js|ts)$/.test(f));
   const own = pkg.scripts?.test && !/no test specified/.test(pkg.scripts.test);
   if (!own && !files.length) return { pass: false, note: 'no tests' };
   const r = await sh(own ? 'npm test' : 'node --test ' + files.map((f) => JSON.stringify(f)).join(' '), dir);
   const ran = r.out.match(/(?:^|\s)(?:# |ℹ )?(?:pass(?:ed)?:?\s+(\d+)|(\d+)\s+(?:tests? )?(?:pass(?:ed|ing)?|ok)\b)/im);
-  const count = ran ? Number(ran[1] ?? ran[2]) : files.length;
-  return { pass: r.code === 0 && count > 0, note: r.code ? 'tests failed: ' + r.out.slice(-300) : `${count} passed` };
+  const count = ran ? Number(ran[1] ?? ran[2]) : 0; // a script that reports no count proves nothing
+  return { pass: r.code === 0 && count > 0, note: r.code ? 'tests failed: ' + r.out.slice(-300) : count ? `${count} passed` : 'the test command does not say how many tests passed' };
 }
 
 /** Every shipped media file, package and outside host must appear in a credits file next to a licence that allows sale. */
@@ -87,7 +87,8 @@ export function checkLicences(dir, web, hosts = []) {
   }
   for (const dep of Object.keys(packageJson(dir).dependencies || {})) { const why = covered([dep]); if (why) problems.push(`package ${dep}: ${why}`); }
   for (const h of new Set(hosts)) problems.push(`loads from ${h} at run time: ship the file instead`);
+  const ownCode = lines.some((l, i) => { const block = l.includes('|') ? l : lines.slice(i, i + 3).join('\n'); return /\b(code|source|game)\b/i.test(l) && SELLABLE.test(block) && !NOT_SELLABLE.test(block); });
   const code = shipped.filter((x) => CODE.has(extname(x).toLowerCase()));
-  if (code.length && !(SELLABLE.test(text) && /\b(code|source|game)\b/i.test(text))) problems.push('no licence stated for the game code');
+  if (code.length && !ownCode) problems.push('no licence stated for the game code');
   return { pass: !problems.length, note: problems.length ? `${problems.length} problems: ${problems.slice(0, 5).join('; ')}` : `${shipped.length} files traced` };
 }

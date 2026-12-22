@@ -3,7 +3,7 @@
 // and screenshots under neutral names: never the repository, the round or the builder's notes.
 //   node evals/judge.mjs <clip.mp4> <shots folder> [--out judge.json] [--times 3]
 // Set JUDGE_CMD to a command line that can watch video; {prompt} is replaced by the prompt. It runs in the folder with the files.
-//   JUDGE_CMD='agy -p {prompt} --model gemini-4-neon-high --mode plan --sandbox --print-timeout 240s'
+//   JUDGE_CMD='your-video-model-cli --print {prompt}'
 import { execFile } from 'node:child_process';
 import { copyFileSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
