@@ -57,7 +57,9 @@ game code and every shipped font, picture, sound and package, each with its
 source (a URL or "original") and licence.
 
 Gate: `node evals/grade.mjs ../game` from this repository exits 0 (Node 22+, Chrome). If a check fails,
-fix the game, not the check.
+fix the game, not the check. It takes about half a minute; run it after every change.
+If you start a server of your own, let it pick a free port (port 0): a fixed one
+may already belong to another program on the machine.
 
 ## 4. Feedback pass
 
@@ -82,24 +84,30 @@ a smaller version. The danger is announced before it lands, in the scene itself.
 - Each stage changes the whole scene: colour, weather or crowd, sound. The last
   fifth of the round is the busiest. After the opening, never leave two seconds
   with nothing to do.
-- Nothing passes over or under the score and meters. Text stays readable at 390
-  pixels wide.
+- Nothing passes over or under the score and meters: keep threats and their
+  entrances out of that strip. Text stays readable at 390 pixels wide, and the
+  scene fills a tall phone screen down to its lower edge.
+- A hint leaves the moment the player has done what it says or something else
+  becomes more urgent. A new threat is explained when it first appears, in a line
+  under eight words. Clear floating words before the ending comes up.
 - The ending is a scene, not a box over a frozen game: what was won is seen. It
   shows score, best score, one line on why the round ended, and how to play again.
+  Check the losing screen as well: praise or numbers that contradict it look broken.
 
 ## 6. Watch it move, then fix it
 
 A still cannot show feedback. Film the bot's round and look at the motion:
 
 ```sh
-node evals/grade.mjs ../game --clip clip.mp4 --shots shots
+node evals/grade.mjs ../game --clip clip.mp4 --fps 12 --shots shots   # add --phone to film at phone size
 ffmpeg -y -i clip.mp4 -vf "fps=1,scale=390:-1,tile=5x6" -frames:v 1 round.jpg
 ffmpeg -y -ss 8 -t 1 -i clip.mp4 -vf "fps=12,scale=390:-1,tile=4x3" -frames:v 1 hit.jpg
 ```
 
 `round.jpg`: could a stranger order the frames from early to late? `hit.jpg` (set
 `-ss` to a moment something is hit): is the hit obvious in three frames, without
-sound? Look at the phone screenshots too.
+sound? Film once more with `--phone` and look at both sizes. `shots/end.jpg` is the
+losing screen.
 
 Then get a fresh pair of eyes: another model if you have one, otherwise a new
 agent that has not seen the code. Give it only the pictures and ask for a score
