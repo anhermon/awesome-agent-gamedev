@@ -55,7 +55,7 @@ export async function runTests(dir) {
   const own = pkg.scripts?.test && !/no test specified/.test(pkg.scripts.test);
   if (!own && !files.length) return { pass: false, note: 'no tests' };
   const r = await sh(own ? 'npm test' : 'node --test ' + files.map((f) => JSON.stringify(f)).join(' '), dir);
-  const ran = r.out.match(/(?:^|\s)(?:# |ℹ )?(?:pass(?:ed)?:?\s+(\d+)|(\d+)\s+(?:tests? )?(?:pass(?:ed|ing)?|ok)\b)/im);
+  const ran = [...r.out.replace(/\x1b\[[\d;]*m/g, '').matchAll(/(?:^|\s)(?:# |ℹ )?(?:pass(?:ed)?:?\s+(\d+)|(\d+)\s+(?:tests? )?(?:pass(?:ed|ing)?|ok)\b)/gim)].at(-1); // the summary comes last
   const count = ran ? Number(ran[1] ?? ran[2]) : 0; // a script that reports no count proves nothing
   return { pass: r.code === 0 && count > 0, note: r.code ? 'tests failed: ' + r.out.slice(-300) : count ? `${count} passed` : 'the test command does not say how many tests passed' };
 }
@@ -66,7 +66,7 @@ export function checkLicences(dir, web, hosts = []) {
   const text = all.filter((f) => CREDIT_FILE.test(f) && /\.(md|txt|json|csv|html)$|\/?[A-Z_-]+$/.test(f) && f.split('/').length <= 4)
     .map((f) => readFileSync(join(dir, f), 'utf8')).join('\n\n');
   const lines = text.split('\n');
-  const shipped = walk(web).filter((f) => !NOT_SHIPPED.test(f) && !CREDIT_FILE.test(basename(f)));
+  const shipped = walk(web).filter((f) => !NOT_SHIPPED.test(f) && (MEDIA.has(extname(f).toLowerCase()) || !CREDIT_FILE.test(basename(f))));
   const problems = [];
   const covered = (names) => {
     let seen = false;
@@ -74,7 +74,7 @@ export function checkLicences(dir, web, hosts = []) {
       if (!names.some((n) => lines[i].toLowerCase().includes(n.toLowerCase()))) continue;
       seen = true;
       // the licence may stand on the same line, or on the heading or lines around it
-      const block = lines[i].includes('|') ? lines[i] : lines.slice(Math.max(0, i - 4), i + 5).join('\n');
+      const block = /\||^\s*[-*•].*(https?:|licen[sc]e)/i.test(lines[i]) ? lines[i] : lines.slice(Math.max(0, i - 4), i + 5).join('\n');
       if (SELLABLE.test(block) && SOURCE.test(block) && !NOT_SELLABLE.test(block)) return null;
     }
     return seen ? 'listed without a source and a licence that allows sale' : 'not in any credits file';
@@ -87,7 +87,7 @@ export function checkLicences(dir, web, hosts = []) {
   }
   for (const dep of Object.keys(packageJson(dir).dependencies || {})) { const why = covered([dep]); if (why) problems.push(`package ${dep}: ${why}`); }
   for (const h of new Set(hosts)) problems.push(`loads from ${h} at run time: ship the file instead`);
-  const ownCode = lines.some((l, i) => { const block = l.includes('|') ? l : lines.slice(i, i + 3).join('\n'); return /\b(code|source|game)\b/i.test(l) && SELLABLE.test(block) && !NOT_SELLABLE.test(block); });
+  const ownCode = lines.some((l, i) => { const block = l.includes('|') ? l : lines.slice(i, i + 3).join('\n'); return /\bcode\b|\b(this|the) game\b/i.test(l) && SELLABLE.test(block) && !NOT_SELLABLE.test(block); });
   const code = shipped.filter((x) => CODE.has(extname(x).toLowerCase()));
   if (code.length && !ownCode) problems.push('no licence stated for the game code');
   return { pass: !problems.length, note: problems.length ? `${problems.length} problems: ${problems.slice(0, 5).join('; ')}` : `${shipped.length} files traced` };

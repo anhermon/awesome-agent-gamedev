@@ -11,11 +11,11 @@ import { parseArgs } from 'node:util';
 import { DESKTOP, PHONE, keyInit, launch, sleep } from './cdp.mjs';
 import { checkLicences, prepare, runTests } from './static.mjs';
 
-const REAL_PLAY_S = 8, RESTART_IDLE_S = 3, RESTART_MAX_TIME_S = 6;
+const REAL_PLAY_S = 8, RESTART_IDLE_S = 1, RESTART_MAX_TIME_S = 4;
 const WIN_SEEDS = [1, 2, 3], INPUT_RANDOM = 7;
 const TITLE_SETTLE_S = 1, START_TRIES = 6, START_GAP_S = 0.5;
 const AUDIBLE = 0.001;
-const KEYS = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's', ' '];
+const KEYS = [' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's'];
 const KEY_HOLD_S = 0.3;
 const CLIP = { fps: 30, title: 2, early: 14, middle: 8, end: 6, middleAt: 0.6 };
 const OVER = ['won', 'lost'];
@@ -214,7 +214,7 @@ if (built.error) {
     guarded(['keyboard'], () => inputMatters('key')),
     guarded(['touch'], () => inputMatters('touch')),
   ]);
-  await guarded(['sound'], realTime); // alone: it runs on the real clock
+  await guarded(['sound'], realTime); // after the others: it runs on the real clock
   await filmed;
   set('loads_clean', !errors.size, errors.size ? [...errors].slice(0, 4).join(' | ') : 'no console errors');
   const lic = checkLicences(gameDir, built.web, hosts);

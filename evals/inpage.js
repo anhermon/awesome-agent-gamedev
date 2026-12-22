@@ -1,7 +1,7 @@
 // Runs inside the game page before any game code. `cfg` is prepended by grade.mjs.
 // Virtual mode: the game's clock only moves when the grader steps it, so a two-minute round takes seconds.
 (() => {
-  const FRAME_MS = 1000 / 60, YIELD_EVERY = 120, EPOCH = Date.UTC(2026, 0, 1);
+  const FRAME_MS = 1000 / 60, YIELD_EVERY = 120, METER_SAMPLES = 8192, EPOCH = Date.UTC(2026, 0, 1);
   const native = { setTimeout: window.setTimeout.bind(window), raf: window.requestAnimationFrame.bind(window) };
   let now = 0, nextId = 1;
   const frames = new Map(), timers = new Map();
@@ -49,7 +49,7 @@
   AudioNode.prototype.connect = function (dest, ...rest) {
     if (dest instanceof AudioDestinationNode && !(this.context instanceof OfflineAudioContext)) {
       const ctx = this.context;
-      if (!ctx.__meter) { ctx.__meter = ctx.createAnalyser(); meters.push(ctx.__meter); }
+      if (!ctx.__meter) { ctx.__meter = ctx.createAnalyser(); ctx.__meter.fftSize = METER_SAMPLES; meters.push(ctx.__meter); }
       connect.call(this, ctx.__meter);
     }
     return connect.call(this, dest, ...rest);
@@ -57,21 +57,23 @@
   const play = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     const el = this;
-    el.addEventListener('timeupdate', () => { if (el.currentTime > 0 && !el.muted && el.volume > 0) mediaPlayed = true; }, { once: true });
+    el.addEventListener('timeupdate', () => { if (el.currentTime > 0 && !el.muted && el.volume > 0) mediaPlayed = true; });
     return play.call(this);
   };
   const peak = () => Math.max(mediaPlayed ? 1 : 0, ...meters.map((m) => { const b = new Float32Array(m.fftSize); m.getFloatTimeDomainData(b); return Math.max(...b.map(Math.abs)); }));
 
   // A page cannot capture a pointer that the grader made up; real players are not affected.
-  const capture = Element.prototype.setPointerCapture;
-  Element.prototype.setPointerCapture = function (id) { try { capture.call(this, id); } catch {} };
+  for (const name of ['setPointerCapture', 'releasePointerCapture']) {
+    const real = Element.prototype[name];
+    Element.prototype[name] = function (id) { try { real.call(this, id); } catch {} };
+  }
 
   // Input: the bot only says which keys or pointer to hold; the grader sends ordinary DOM events.
   let held = new Map(), pointer = null;
   const fireKey = (type, init) => (document.activeElement || document.body || document).dispatchEvent(new KeyboardEvent(type, { ...init, bubbles: true, cancelable: true }));
-  const firePointer = (kind, p) => {
+  const firePointer = (kind, p, pressed) => {
     const el = document.elementFromPoint(p.x, p.y) || document.body;
-    const init = { clientX: p.x, clientY: p.y, bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: 'mouse', button: 0, buttons: p.down ? 1 : 0 };
+    const init = { clientX: p.x, clientY: p.y, bubbles: true, cancelable: true, pointerId: 1, isPrimary: true, pointerType: 'mouse', button: 0, buttons: pressed ? 1 : 0 };
     el.dispatchEvent(new PointerEvent('pointer' + kind, init));
     el.dispatchEvent(new MouseEvent('mouse' + kind, init));
     if (kind === 'up') el.dispatchEvent(new MouseEvent('click', init));
@@ -82,8 +84,8 @@
     for (const k of want) if (!held.has(k)) { const init = cfg.keyTable[k] || { key: k }; held.set(k, init); fireKey('keydown', init); }
     const p = a?.pointer || (pointer && { ...pointer, down: false });
     if (!p) return;
-    if (p.x !== pointer?.x || p.y !== pointer?.y) firePointer('move', p);
-    if (!!p.down !== !!pointer?.down) firePointer(p.down ? 'down' : 'up', p);
+    if (p.x !== pointer?.x || p.y !== pointer?.y) firePointer('move', p, pointer?.down);
+    if (!!p.down !== !!pointer?.down) firePointer(p.down ? 'down' : 'up', p, p.down);
     pointer = p;
   }
 
