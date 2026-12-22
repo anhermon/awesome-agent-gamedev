@@ -20,7 +20,7 @@ Answer each one. Your step is the highest one that at least two answers reach.
 | Where is it sold? | a web page | itch.io | one store | two stores | several stores with certification | all stores with a publisher | a worldwide launch |
 
 **Micro or tiny:** follow [FACTORY.md](FACTORY.md) as it stands. **Small:** follow it for
-one round of play first, and add a [reference study](guides/reference-study.md).
+one round of play first, and consider a [reference study](guides/reference-study.md).
 **Above that:** use the list to choose tools, and build the smallest step that proves
 the idea before you commit to the rest.
 
@@ -56,14 +56,14 @@ factor of up to 100. Most of the volume is an agent rereading its own conversati
 | AAA | no useful number (guess) | no useful number (guess) | no useful number (guess) | no useful number (guess) |
 
 - **measured:** the range of the runs below, rounded, for one attempt. Plan for two or
-  more attempts: with the guide, 2 of 6 passed. **scaled:** worked out on a constant
-  ratio between the measured games and one private project, a big-indie 3D
+  more attempts: with the guide, 2 of 6 passed. **scaled:** worked out
+  from the measured games and one private project, a big-indie 3D
   action game that had used tens of millions of output tokens about 25 days in and was not
   finished. Expect to be off by a factor of three. **guess:** no measurement behind it.
 - Much of the private project's use was rework and coordination between agents. A
   smaller, tidier team of agents may need clearly less.
-- The longer a session, the more is reread for every token written: 23 to 57 times in the
-  measured games, and more than that in a large one. Short sessions
+- For every token written, 23 to 57 were reread in the measured games, and more than that
+  in the large one. Short sessions
   with a written brief are the cheapest saving there is.
 
 ## Everything else
@@ -96,9 +96,10 @@ Prices read on 2026-12-22, before tax:
 ## The runs behind "measured"
 
 Each run is a new agent (Claude Sonnet 5.6, medium effort) with this repository,
-one sentence of task and no help. "Checks" is [evals/grade.mjs](evals/grade.mjs);
+one short task and no human help. "Checks" is [evals/grade.mjs](evals/grade.mjs);
 "Quality" is a score from 1 to 5 by a model from another family that sees only the
-clip and pictures; 4.0 is a pass.
+clip and pictures. A pass here is an average of 4.0 with nothing under 3.5. That is higher
+than the 3.5 in FACTORY.md because this judge scored kinder than the one that bar was set with.
 
 | Run | Step | Minutes | Output tokens | Fresh input | Written to cache | Read from cache | Checks | Quality | Passed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -113,7 +114,8 @@ clip and pictures; 4.0 is a pass.
 Read these as single tries, not averages. Scores this close together can differ by chance.
 Token counts include helper agents.
 
-**How wrong the first guess was.** It was written down before any run had finished:
+**How wrong the first guess was.** It was written down, outside this repository,
+before any run had finished:
 
 |  | Micro, guess | Micro, measured | Tiny, guess | Tiny, measured |
 | --- | --- | --- | --- | --- |
@@ -121,10 +123,10 @@ Token counts include helper agents.
 | Fresh input | 1 to 20 thousand | under 16 thousand | 1 to 50 thousand | under 10 thousand |
 | Written to cache | 60 to 150 thousand | 171 to 327 thousand | 100 to 300 thousand | 86 to 296 thousand |
 | Read from cache | 1 to 4 million | 1.9 to 5.6 million | 3 to 12 million | 0.95 to 4.5 million |
-| Minutes | 6 to 20 | 14 to 38 | 15 to 45 | 6 to 44 |
+| Minutes | 6 to 20 | 13.6 to 38.4 | 15 to 45 | 5.5 to 43.6 |
 | Tries to pass with the guide | 1 to 2 | neither of 2 passed | 1 to 2 | 2 of 4 passed |
 
-- **Micro was guessed too low.** It was expected to need a third of a tiny game's output. With
+- **Micro was guessed too low.** Its output guess was a third of the tiny guess. With
   the same guide and no reference study it needed about 70%: the rules are smaller, but
   filming, looking and fixing remain.
 - **Tiny was guessed too high**, mostly in what is reread from the cache.

@@ -1,7 +1,7 @@
 # Reference study: learn from a game that already feels right
 
-Skip it for a micro or tiny game: measured once on a micro game, it took almost three times as
-long and did not raise the score ([SCOPES.md](../SCOPES.md)). Try it when someone says "like in
+Skip it for a micro game: measured once, it took almost three times as long and did not raise the
+score ([SCOPES.md](../SCOPES.md)). Try it when someone says "like in
 that game", or when a feel pass keeps failing on something larger; nobody has measured that yet. It takes behaviour from the reference:
 timing, counts, sizes, order. Never its art, colours, names, screens or sound.
 

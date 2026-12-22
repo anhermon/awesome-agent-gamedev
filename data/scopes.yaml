@@ -121,5 +121,5 @@ guesses:
 - {what: Fresh input, micro: [1 to 20 thousand, under 16 thousand], tiny: [1 to 50 thousand, under 10 thousand]}
 - {what: Written to cache, micro: [60 to 150 thousand, 171 to 327 thousand], tiny: [100 to 300 thousand, 86 to 296 thousand]}
 - {what: Read from cache, micro: [1 to 4 million, 1.9 to 5.6 million], tiny: [3 to 12 million, 0.95 to 4.5 million]}
-- {what: Minutes, micro: [6 to 20, 14 to 38], tiny: [15 to 45, 6 to 44]}
+- {what: Minutes, micro: [6 to 20, 13.6 to 38.4], tiny: [15 to 45, 5.5 to 43.6]}
 - {what: Tries to pass with the guide, micro: [1 to 2, neither of 2 passed], tiny: [1 to 2, 2 of 4 passed]}
