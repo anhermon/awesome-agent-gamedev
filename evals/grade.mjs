@@ -22,8 +22,8 @@ const OVER = ['won', 'lost'];
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
 const here = dirname(fileURLToPath(import.meta.url));
 
-const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' }, shots: { type: 'string' }, clip: { type: 'string' }, adapter: { type: 'string' }, fps: { type: 'string', default: '30' }, phone: { type: 'boolean' }, 'max-round': { type: 'string', default: '420' } } });
-if (!positionals[0]) { console.error('usage: node evals/grade.mjs <game folder> [--out f.json] [--shots dir] [--clip f.mp4] [--adapter f.mjs]'); process.exit(2); }
+const { values: opt, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string' }, shots: { type: 'string' }, clip: { type: 'string' }, adapter: { type: 'string' }, fps: { type: 'string', default: '30' }, phone: { type: 'boolean' }, bot: { type: 'string', default: 'win' }, 'max-round': { type: 'string', default: '420' } } });
+if (!positionals[0]) { console.error('usage: node evals/grade.mjs <game folder> [--out f.json] [--shots dir] [--clip f.mp4 [--bot lose]] [--adapter f.mjs]'); process.exit(2); }
 const FPS = Number(opt.fps);
 const MAX_ROUND_S = Number(opt['max-round']); // game time, not waiting time
 const gameDir = resolve(positionals[0]);
@@ -177,14 +177,14 @@ if (built.error) {
   }
   /** 30 seconds: title, the first moments, a later stretch, the ending. Rendered frame by frame, so it is smooth on any machine. */
   async function clip() {
-    const total = clipSource?.phase ? clipSource.seconds : 0;
+    const total = opt.bot === 'win' && clipSource?.phase ? clipSource.seconds : 0; // a losing round is short: filmed in one go
     const page = await open({ seed: clipSource?.seed || 1, view: opt.phone ? PHONE : DESKTOP });
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(FPS), '-i', '-', '-pix_fmt', 'yuv420p', '-crf', '23', opt.clip]);
     const ended = new Promise((r) => { ff.on('close', r); ff.on('error', () => r(-1)); });
     ff.stdin.on('error', () => {});
     let at = 0;
     const roll = async (seconds, film) => {
-      const policy = (await page.phase()) === 'playing' && (await page.eval('__grade.hasBot("win")')) ? 'win' : null;
+      const policy = (await page.phase()) === 'playing' && (await page.eval(`__grade.hasBot(${JSON.stringify(opt.bot)})`)) ? opt.bot : null;
       if (!film) { at += seconds; if (seconds > 0) await page.play({ policy, seconds, until: OVER }); return; }
       for (let i = 0; i < seconds * FPS; i++) {
         await page.eval(`__grade.film(${JSON.stringify(policy)}, ${1000 / FPS})`);

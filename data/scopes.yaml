@@ -24,7 +24,7 @@ steps:
     output: {value: 42 to 91 thousand, basis: measured}
     fresh: {value: under 100, basis: measured}
     written: {value: 86 to 296 thousand, basis: measured}
-    read: {value: 1.0 to 3.5 million, basis: measured}
+    read: {value: 0.95 to 3.5 million, basis: measured}
     models: {value: 'one mid-size model does everything; a model of another family scores the clip', basis: measured}
     resources: {value: 'none, or one open font', basis: measured}
     plans: {value: 'entry plan, 1 month', basis: scaled}
@@ -110,3 +110,4 @@ prices:
 runs:
 - {name: 'Arcade, list only, no guide', step: tiny, minutes: '5.5', output: '41,631', fresh: '32', written: '86,156', read: '953,363', checks: 11/11, quality: '3.7', passed: 'no'}
 - {name: 'Arcade, first guide', step: tiny, minutes: '43.6', output: '85,007', fresh: '84', written: '237,598', read: '3,462,491', checks: 11/11, quality: '4.1', passed: 'yes'}
+- {name: 'Arcade, second guide', step: tiny, minutes: '27.3', output: '90,956', fresh: '89', written: '295,740', read: '3,421,442', checks: 11/11, quality: '3.9', passed: 'no, 0.1 short'}

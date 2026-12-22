@@ -2,9 +2,9 @@
 # How big is your game?
 
 Pick the step before you plan anything. It decides how many tokens, tools, months
-and people the game needs, and whether agents can finish it at all. Micro and tiny
-were measured with agents that had only this repository. Everything above them is
-worked out or guessed, and says so.
+and people the game needs, and whether agents can finish it at all. Tiny was
+measured with agents that had only this repository. Everything else is worked out
+or guessed, and says so.
 
 ## Six questions
 
@@ -48,20 +48,20 @@ factor of up to 100. Most of the volume is an agent rereading its own conversati
 | Step | Output tokens | Fresh input | Written to cache | Read from cache |
 | --- | --- | --- | --- | --- |
 | Micro | 20 to 60 thousand (guess) | 1 to 20 thousand (guess) | 60 to 150 thousand (guess) | 1 to 4 million (guess) |
-| Tiny | 42 to 91 thousand (**measured**) | under 100 (**measured**) | 86 to 296 thousand (**measured**) | 1.0 to 3.5 million (**measured**) |
+| Tiny | 42 to 91 thousand (**measured**) | under 100 (**measured**) | 86 to 296 thousand (**measured**) | 0.95 to 3.5 million (**measured**) |
 | Small indie | 0.6 to 3 million (scaled) | 0.1 to 2 million (guess) | 5 to 25 million (scaled) | 40 to 200 million (scaled) |
 | Medium indie | 6 to 30 million (scaled) | 5 to 50 million (guess) | 30 to 200 million (scaled) | 0.8 to 4 billion (scaled) |
 | Big indie | 100 to 300 million (scaled) | 50 to 500 million (guess) | 0.4 to 1.5 billion (scaled) | 20 to 90 billion (scaled) |
 | AA | 0.3 to 2 billion (guess) | 0.2 to 3 billion (guess) | 1 to 10 billion (guess) | 50 to 500 billion (guess) |
 | AAA | no useful number (guess) | no useful number (guess) | no useful number (guess) | no useful number (guess) |
 
-- **measured:** the range of the runs below. **scaled:** worked out on a constant
+- **measured:** the range of the runs below, rounded. **scaled:** worked out on a constant
   ratio between the measured tiny games and one private project, a big-indie 3D
   action game that had used tens of millions of output tokens about 25 days in and was not
   finished. Expect to be off by a factor of three. **guess:** no measurement behind it.
 - Much of the private project's use was rework and coordination between agents. A
   smaller, tidier team of agents may need clearly less.
-- The larger the game, the more is reread for every line written: about 25 to 40
+- The larger the game, the more is reread for every line written: about 23 to 41
   times in a tiny game, and many times that in a large one. Short sessions
   with a written brief are the cheapest saving there is.
 
@@ -97,9 +97,10 @@ Prices read on 2026-12-22, before tax:
 Each run is a new agent (Claude Sonnet 5.6, medium effort) with this repository,
 one sentence of task and no help. "Checks" is [evals/grade.mjs](evals/grade.mjs);
 "Quality" is a score from 1 to 5 by a model from another family that sees only the
-clip and pictures.
+clip and pictures; 4.0 is a pass.
 
 | Run | Step | Minutes | Output tokens | Fresh input | Written to cache | Read from cache | Checks | Quality | Passed |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Arcade, list only, no guide | tiny | 5.5 | 41,631 | 32 | 86,156 | 953,363 | 11/11 | 3.7 | no |
 | Arcade, first guide | tiny | 43.6 | 85,007 | 84 | 237,598 | 3,462,491 | 11/11 | 4.1 | yes |
+| Arcade, second guide | tiny | 27.3 | 90,956 | 89 | 295,740 | 3,421,442 | 11/11 | 3.9 | no, 0.1 short |
