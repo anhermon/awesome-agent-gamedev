@@ -9935,6 +9935,19 @@
       on any platform
     checked: '2026-12-06'
   agent_notes: Best for rapid prototyping, not for shipping a final build.
+- name: Seele AI
+  url: https://www.seeles.ai/
+  section: genai-image
+  tier: paid
+  kind: service
+  description: Creates playable 2D and 3D games with code and assets from prompts, with browser playtesting and web publishing.
+  license: Proprietary ToS
+  commercial: Commercial use starts at Pro. Games published while covered remain licensed after the subscription ends under section 4.2. Third-party rights still apply.
+  evidence:
+    url: https://www.seeles.ai/terms-of-service
+    quote: you may publish, distribute, sell, advertise within, and otherwise commercially exploit the games and other User Content you create with the Services.
+    checked: '2026-12-21'
+  agent_notes: Check the plan at first publication and verify licences for third-party assets.
 - name: Retro Diffusion
   url: https://retrodiffusion.ai/
   section: genai-image
