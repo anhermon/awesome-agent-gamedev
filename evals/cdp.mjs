@@ -12,6 +12,7 @@ const CHROMES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
 ];
 const START_TIMEOUT_MS = 30_000;
+const INTERRUPTED = 130;
 const CALL_TIMEOUT_MS = 120_000;
 const IGNORED_ERRORS = /favicon\.ico/;
 const BROWSER_ADVICE = 'intervention'; // Chrome commenting on listeners, not the game failing
@@ -29,6 +30,12 @@ export async function launch() {
     '--disable-gpu', '--enable-unsafe-swiftshader', '--disable-background-timer-throttling',
     '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
+  // An interrupted grader must not leave a browser running.
+  process.on('exit', () => {
+    proc.kill('SIGKILL');
+    try { rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* leftovers in the temp folder are harmless */ }
+  });
+  for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => process.exit(INTERRUPTED));
   const url = await new Promise((ok, bad) => {
     let err = '';
     const timer = setTimeout(() => bad(new Error('Chrome did not start: ' + err.slice(-400))), START_TIMEOUT_MS);
