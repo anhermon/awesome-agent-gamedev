@@ -8,12 +8,12 @@ steps:
   anchor: {name: Flappy Bird, team: 1 person, time: 2 to 3 days, url: 'https://www.macrumors.com/2014/02/11/flappy-bird-pulled-addictive-product/'}
   counts: {mechanics: '1', content: 1 to 5, play: under 5 minutes, art: 'shapes or simple 2D', animations: 0 to 5, audio: 3 to 6 sounds, platforms: '1', saves: best score, online: none, store: web page}
   estimate:
-    output: {value: 20 to 60 thousand, basis: guess}
-    fresh: {value: 1 to 20 thousand, basis: guess}
-    written: {value: 60 to 150 thousand, basis: guess}
-    read: {value: 1 to 4 million, basis: guess}
-    models: {value: 'one mid-size model does everything; a second model looks at the pictures', basis: guess}
-    resources: {value: 'none: canvas, generated sound', basis: guess}
+    output: {value: 61 to 98 thousand, basis: measured}
+    fresh: {value: under 16 thousand, basis: measured}
+    written: {value: 171 to 327 thousand, basis: measured}
+    read: {value: 1.9 to 5.6 million, basis: measured}
+    models: {value: 'one mid-size model does everything; a model of another family scores the clip', basis: measured}
+    resources: {value: 'none: drawn in code, generated sound', basis: measured}
     plans: {value: 'entry plan, 1 month', basis: scaled}
     human: {value: '10 minutes: play it, say yes or no', basis: guess}
 - id: tiny
@@ -22,9 +22,9 @@ steps:
   counts: {mechanics: 2 to 3, content: 5 to 30, play: 5 to 30 minutes, art: 2D, animations: 5 to 20, audio: '6 to 15 sounds, 1 loop', platforms: 1 to 2, saves: best score, online: none, store: itch.io}
   estimate:
     output: {value: 42 to 91 thousand, basis: measured}
-    fresh: {value: under 100, basis: measured}
+    fresh: {value: under 10 thousand, basis: measured}
     written: {value: 86 to 296 thousand, basis: measured}
-    read: {value: 0.95 to 3.5 million, basis: measured}
+    read: {value: 0.95 to 4.5 million, basis: measured}
     models: {value: 'one mid-size model does everything; a model of another family scores the clip', basis: measured}
     resources: {value: 'none, or one open font', basis: measured}
     plans: {value: 'entry plan, 1 month', basis: scaled}
@@ -34,10 +34,10 @@ steps:
   anchor: {name: Vampire Survivors (early access), team: 1 person, time: about 1 year, url: 'https://en.wikipedia.org/wiki/Vampire_Survivors'}
   counts: {mechanics: 3 to 6, content: 30 to 150, play: 1 to 5 hours, art: '2D, or simple 3D', animations: 20 to 100, audio: '30 to 80 sounds, 3 to 8 tracks', platforms: 1 to 3, saves: unlocks between rounds, online: leaderboard at most, store: Steam or one phone store}
   estimate:
-    output: {value: '0.6 to 3 million', basis: scaled}
-    fresh: {value: '0.1 to 2 million', basis: guess}
-    written: {value: '5 to 25 million', basis: scaled}
-    read: {value: '40 to 200 million', basis: scaled}
+    output: {value: '0.6 to 6 million', basis: scaled}
+    fresh: {value: '0.05 to 1 million', basis: guess}
+    written: {value: '5 to 40 million', basis: scaled}
+    read: {value: '40 to 600 million', basis: scaled}
     models: {value: 'large model plans and judges; mid-size builds; small one does lookups; another family reviews', basis: guess}
     resources: {value: 'CC0 packs or one art generator, one sound generator, store fee', basis: guess}
     plans: {value: 'one mid plan, 1 to 2 months; 1 month each of art and voice tools', basis: scaled}
@@ -47,10 +47,10 @@ steps:
   anchor: {name: Celeste, team: small team, time: about 2.5 years, url: 'https://en.wikipedia.org/wiki/Celeste_(video_game)'}
   counts: {mechanics: 6 to 12, content: 150 to 700, play: 5 to 15 hours, art: 'detailed 2D or modest 3D', animations: 100 to 400, audio: '100 to 300 sounds, 10 to 25 tracks', platforms: 2 to 4, saves: full save files, online: optional, store: Steam plus a console or phone store}
   estimate:
-    output: {value: '6 to 30 million', basis: scaled}
+    output: {value: '10 to 100 million', basis: scaled}
     fresh: {value: '5 to 50 million', basis: guess}
-    written: {value: '30 to 200 million', basis: scaled}
-    read: {value: '0.8 to 4 billion', basis: scaled}
+    written: {value: '50 to 400 million', basis: scaled}
+    read: {value: '1 to 25 billion', basis: scaled}
     models: {value: 'as small, with a fixed art direction and one agent that only integrates', basis: guess}
     resources: {value: 'an engine, a consistent art source, a composer or licensed music, test devices, signing', basis: guess}
     plans: {value: 'one top plan plus an entry plan from a second vendor, 2 to 4 months', basis: scaled}
@@ -110,4 +110,16 @@ prices:
 runs:
 - {name: 'Arcade, list only, no guide', step: tiny, minutes: '5.5', output: '41,631', fresh: '32', written: '86,156', read: '953,363', checks: 11/11, quality: '3.7', passed: 'no'}
 - {name: 'Arcade, first guide', step: tiny, minutes: '43.6', output: '85,007', fresh: '84', written: '237,598', read: '3,462,491', checks: 11/11, quality: '4.1', passed: 'yes'}
-- {name: 'Arcade, second guide', step: tiny, minutes: '27.3', output: '90,956', fresh: '89', written: '295,740', read: '3,421,442', checks: 11/11, quality: '3.9', passed: 'no, 0.1 short'}
+- {name: 'Arcade, second guide', step: tiny, minutes: '27.3', output: '91,459', fresh: '9,745', written: '295,740', read: '3,421,442', checks: 11/11, quality: '3.9', passed: 'no, 0.1 short'}
+- {name: 'Arcade, final guide', step: tiny, minutes: '27.9', output: '86,004', fresh: '72', written: '279,543', read: '2,972,098', checks: 11/11, quality: '3.9', passed: 'no, 0.1 short'}
+- {name: 'Turn-based puzzle, final guide, a game the guide was never tuned on', step: tiny, minutes: '28.9', output: '84,810', fresh: '94', written: '230,525', read: '4,513,778', checks: 11/11, quality: '4.0', passed: 'yes'}
+- {name: 'One button, final guide', step: micro, minutes: '13.6', output: '61,287', fresh: '63', written: '171,184', read: '1,875,979', checks: 11/11, quality: '3.9', passed: 'no, 0.1 short'}
+- {name: 'One button, final guide and a reference study', step: micro, minutes: '38.4', output: '98,371', fresh: '15,440', written: '327,487', read: '5,586,162', checks: 11/11, quality: '3.5', passed: 'no, 0.5 short'}
+# The guess written down before any run had finished, against what the runs above used.
+guesses:
+- {what: Output tokens, micro: [20 to 60 thousand, 61 to 98 thousand], tiny: [60 to 150 thousand, 42 to 91 thousand]}
+- {what: Fresh input, micro: [1 to 20 thousand, under 16 thousand], tiny: [1 to 50 thousand, under 10 thousand]}
+- {what: Written to cache, micro: [60 to 150 thousand, 171 to 327 thousand], tiny: [100 to 300 thousand, 86 to 296 thousand]}
+- {what: Read from cache, micro: [1 to 4 million, 1.9 to 5.6 million], tiny: [3 to 12 million, 0.95 to 4.5 million]}
+- {what: Minutes, micro: [6 to 20, 14 to 38], tiny: [15 to 45, 6 to 44]}
+- {what: Tries to pass with the guide, micro: [1 to 2, neither of 2 passed], tiny: [1 to 2, 2 of 4 passed]}
