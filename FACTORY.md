@@ -7,6 +7,9 @@ and stop there: the first complete version is usually about half of the work.
 What is missing by then is feedback, a finale and a picture worth looking at,
 so steps 4 to 6 are where most of your effort goes.
 
+This is for micro and tiny games: one screen, under half an hour of play. If the idea
+is larger, find its size in [SCOPES.md](SCOPES.md) and build the smallest slice that proves it.
+
 ## 1. One-page design
 
 Write `DESIGN.md` in the game folder, under a page:

@@ -1,0 +1,112 @@
+# The scale of game scopes behind SCOPES.md. Edit here, then run scripts/build.py.
+# basis: measured (we ran it), scaled (worked out from a measurement), sourced (read on the
+# linked page), guess (experience, no measurement). Every estimate carries one.
+checked: '2026-12-22'
+steps:
+- id: micro
+  name: Micro
+  anchor: {name: Flappy Bird, team: 1 person, time: 2 to 3 days, url: 'https://www.macrumors.com/2014/02/11/flappy-bird-pulled-addictive-product/'}
+  counts: {mechanics: '1', content: 1 to 5, play: under 5 minutes, art: 'shapes or simple 2D', animations: 0 to 5, audio: 3 to 6 sounds, platforms: '1', saves: best score, online: none, store: web page}
+  estimate:
+    output: {value: 20 to 60 thousand, basis: guess}
+    fresh: {value: 1 to 20 thousand, basis: guess}
+    written: {value: 60 to 150 thousand, basis: guess}
+    read: {value: 1 to 4 million, basis: guess}
+    models: {value: 'one mid-size model does everything; a second model looks at the pictures', basis: guess}
+    resources: {value: 'none: canvas, generated sound', basis: guess}
+    plans: {value: 'entry plan, 1 month', basis: scaled}
+    human: {value: '10 minutes: play it, say yes or no', basis: guess}
+- id: tiny
+  name: Tiny
+  anchor: {name: Celeste Classic, team: 2 people, time: 4 days, url: 'https://en.wikipedia.org/wiki/Celeste_(video_game)'}
+  counts: {mechanics: 2 to 3, content: 5 to 30, play: 5 to 30 minutes, art: 2D, animations: 5 to 20, audio: '6 to 15 sounds, 1 loop', platforms: 1 to 2, saves: best score, online: none, store: itch.io}
+  estimate:
+    output: {value: 42 to 91 thousand, basis: measured}
+    fresh: {value: under 100, basis: measured}
+    written: {value: 86 to 296 thousand, basis: measured}
+    read: {value: 1.0 to 3.5 million, basis: measured}
+    models: {value: 'one mid-size model does everything; a model of another family scores the clip', basis: measured}
+    resources: {value: 'none, or one open font', basis: measured}
+    plans: {value: 'entry plan, 1 month', basis: scaled}
+    human: {value: '1 to 3 hours: play on a real phone, listen, choose between two versions', basis: guess}
+- id: small
+  name: Small indie
+  anchor: {name: Vampire Survivors (early access), team: 1 person, time: about 1 year, url: 'https://en.wikipedia.org/wiki/Vampire_Survivors'}
+  counts: {mechanics: 3 to 6, content: 30 to 150, play: 1 to 5 hours, art: '2D, or simple 3D', animations: 20 to 100, audio: '30 to 80 sounds, 3 to 8 tracks', platforms: 1 to 3, saves: unlocks between rounds, online: leaderboard at most, store: Steam or one phone store}
+  estimate:
+    output: {value: '0.6 to 3 million', basis: scaled}
+    fresh: {value: '0.1 to 2 million', basis: guess}
+    written: {value: '5 to 25 million', basis: scaled}
+    read: {value: '40 to 200 million', basis: scaled}
+    models: {value: 'large model plans and judges; mid-size builds; small one does lookups; another family reviews', basis: guess}
+    resources: {value: 'CC0 packs or one art generator, one sound generator, store fee', basis: guess}
+    plans: {value: 'one mid plan, 1 to 2 months; 1 month each of art and voice tools', basis: scaled}
+    human: {value: '2 to 4 weeks part time: taste, outside playtests, store page', basis: guess}
+- id: medium
+  name: Medium indie
+  anchor: {name: Celeste, team: small team, time: about 2.5 years, url: 'https://en.wikipedia.org/wiki/Celeste_(video_game)'}
+  counts: {mechanics: 6 to 12, content: 150 to 700, play: 5 to 15 hours, art: 'detailed 2D or modest 3D', animations: 100 to 400, audio: '100 to 300 sounds, 10 to 25 tracks', platforms: 2 to 4, saves: full save files, online: optional, store: Steam plus a console or phone store}
+  estimate:
+    output: {value: '6 to 30 million', basis: scaled}
+    fresh: {value: '5 to 50 million', basis: guess}
+    written: {value: '30 to 200 million', basis: scaled}
+    read: {value: '0.8 to 4 billion', basis: scaled}
+    models: {value: 'as small, with a fixed art direction and one agent that only integrates', basis: guess}
+    resources: {value: 'an engine, a consistent art source, a composer or licensed music, test devices, signing', basis: guess}
+    plans: {value: 'one top plan plus an entry plan from a second vendor, 2 to 4 months', basis: scaled}
+    human: {value: '3 to 9 months, close to full time; some hired art or music', basis: guess}
+- id: big
+  name: Big indie
+  anchor: {name: Hades, team: under 20 people, time: about 3 years, url: 'https://gamedeveloper.com/design/supergiant-s-fourth-outing-i-hades-i-introduces-a-more-mature-organized-dev-process'}
+  counts: {mechanics: 12 to 25, content: 700 to 3000, play: 15 to 60 hours, art: rigged 3D or painted 2D, animations: 400 to 2000, audio: '300 to 2000 sounds, voices, full score', platforms: 3 to 5, saves: long progression, online: optional co-op, store: several stores with certification}
+  estimate:
+    output: {value: '100 to 300 million', basis: scaled}
+    fresh: {value: '50 to 500 million', basis: guess}
+    written: {value: '0.4 to 1.5 billion', basis: scaled}
+    read: {value: '20 to 90 billion', basis: scaled}
+    models: {value: 'large model for design, combat feel and review; mid-size for most code; vision model watching clips all day', basis: scaled}
+    resources: {value: 'an engine, 3D generation or artists, motion library, voice, music, several devices, signing, certification', basis: scaled}
+    plans: {value: 'two or three top plans, 3 to 8 months; art, 3D and voice tools for most of them', basis: scaled}
+    human: {value: '1 to 2 years full time for a director, plus artists, testers and a sound person', basis: guess}
+- id: aa
+  name: AA
+  anchor: {name: "Hellblade: Senua's Sacrifice", team: about 20 people, time: length not given there, url: 'https://news.xbox.com/en-us/2018/12/19/10-things-hellblade-xbox-one/'}
+  counts: {mechanics: 10 to 30, content: 1000 to 5000, play: 8 to 40 hours, art: realistic 3D with captured motion, animations: 2000 to 10000, audio: 'actors, recorded score', platforms: 3 to 5, saves: long progression, online: often, store: all stores plus a publisher}
+  estimate:
+    output: {value: '0.3 to 2 billion', basis: guess}
+    fresh: {value: '0.2 to 3 billion', basis: guess}
+    written: {value: '1 to 10 billion', basis: guess}
+    read: {value: '50 to 500 billion', basis: guess}
+    models: {value: 'no longer the question', basis: guess}
+    resources: {value: 'motion capture, actors, licensed tools, console kits, lawyers', basis: guess}
+    plans: {value: 'company contracts, not subscriptions', basis: guess}
+    human: {value: 'a team of 15 to 60 for 2 to 4 years; agents shorten parts of their work', basis: guess}
+- id: aaa
+  name: AAA
+  anchor: {name: Grand Theft Auto VI, team: 'team size not published; the company has 4711 people', time: about 8 years, url: 'https://gtaboom.com/rockstar-nearly-doubled-its-workforce-and-built-a-whole-la-office-just-for-gta-6-npcs-3bc2'}
+  counts: {mechanics: 50 or more, content: 10000 or more, play: 40 hours to years, art: photorealistic open world, animations: 50000 or more, audio: 'hundreds of actors, licensed music', platforms: '2 to 3, highest certification', saves: account based, online: a live service, store: worldwide launch}
+  estimate:
+    output: {value: 'no useful number', basis: guess}
+    fresh: {value: 'no useful number', basis: guess}
+    written: {value: 'no useful number', basis: guess}
+    read: {value: 'no useful number', basis: guess}
+    models: {value: 'no longer the question', basis: guess}
+    resources: {value: 'studios, capture stages, licensed music and brands, servers, worldwide legal and rating work', basis: guess}
+    plans: {value: 'company contracts, not subscriptions', basis: guess}
+    human: {value: 'thousands of people for most of a decade', basis: sourced}
+questions:
+- {ask: 'How many different things can the player do, in rules rather than buttons?', answers: {micro: '1', tiny: 2 to 3, small: 3 to 6, medium: 6 to 12, big: 12 to 25, aa: 10 to 30, aaa: 50 or more}}
+- {ask: 'How long until a player has seen everything once?', answers: {micro: under 5 minutes, tiny: under 30 minutes, small: 1 to 5 hours, medium: 5 to 15 hours, big: 15 to 60 hours, aa: 8 to 40 hours, aaa: 40 hours or more}}
+- {ask: 'How many levels, enemies, items and tools must be made?', answers: {micro: up to 5, tiny: up to 30, small: up to 150, medium: up to 700, big: up to 3000, aa: up to 5000, aaa: 10000 or more}}
+- {ask: 'How many separate animations?', answers: {micro: up to 5, tiny: up to 20, small: up to 100, medium: up to 400, big: up to 2000, aa: up to 10000, aaa: 50000 or more}}
+- {ask: 'What must be remembered between rounds or shared between players?', answers: {micro: a best score, tiny: a best score, small: unlocks, medium: full save files, big: 'long progression, maybe co-op', aa: 'long progression, often online', aaa: accounts and a live service}}
+- {ask: 'Where is it sold?', answers: {micro: a web page, tiny: itch.io, small: one store, medium: two stores, big: several stores with certification, aa: all stores with a publisher, aaa: a worldwide launch}}
+prices:
+- {item: 'Claude Pro / Max', price: '$20 / from $100 a month', url: 'https://claude.com/pricing'}
+- {item: ElevenLabs Starter (first plan with a commercial licence), price: $6 a month, url: 'https://elevenlabs.io/pricing'}
+- {item: Steam, price: $100 per game, url: 'https://partner.steamgames.com/steamdirect'}
+- {item: Apple Developer Program, price: $99 a year, url: 'https://developer.apple.com/programs/'}
+- {item: Google Play, price: $25 once, url: 'https://support.google.com/googleplay/android-developer/answer/6112435'}
+runs:
+- {name: 'Arcade, list only, no guide', step: tiny, minutes: '5.5', output: '41,631', fresh: '32', written: '86,156', read: '953,363', checks: 11/11, quality: '3.7', passed: 'no'}
+- {name: 'Arcade, first guide', step: tiny, minutes: '43.6', output: '85,007', fresh: '84', written: '237,598', read: '3,462,491', checks: 11/11, quality: '4.1', passed: 'yes'}

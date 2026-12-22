@@ -3,7 +3,7 @@
 
 Usage:
   python3 scripts/build.py           write README.md, DECLINED.md,
-                                     evidence/licenses.md, llms.txt,
+                                     evidence/licenses.md, llms.txt, SCOPES.md,
                                      data/entries.json
   python3 scripts/build.py --check   exit 1 if any generated file is stale
                                      or the data does not validate (CI)
@@ -15,7 +15,7 @@ import re
 import sys
 from collections import OrderedDict
 
-from lib import ROOT, load, validate
+from lib import ROOT, load, load_yaml, validate
 
 TEMPLATES = ROOT / "templates"
 REPO_URL = "https://github.com/anhermon/awesome-agent-gamedev"
@@ -169,6 +169,46 @@ def render_llms(sections, entries) -> str:
     return "\n".join(lines)
 
 
+SCOPE_COUNTS = OrderedDict(mechanics="Core mechanics", content="Content pieces", play="Unique play",
+                           art="Art", animations="Animations", audio="Audio and voice", platforms="Platforms",
+                           saves="Saves", online="Online", store="Release")
+SCOPE_ESTIMATE = OrderedDict(output="Output tokens", fresh="Fresh input", written="Written to cache", read="Read from cache",
+                             models="Models", resources="Outside resources", plans="Subscriptions", human="People")
+BASIS_MARK = {"measured": "**measured**", "scaled": "scaled", "sourced": "sourced", "guess": "guess"}
+
+
+def table(head, rows) -> list[str]:
+    return ["| " + " | ".join(map(str, r)) + " |" for r in [head, ["---"] * len(head), *rows]] + [""]
+
+
+def render_scopes(scopes) -> str:
+    steps, body = scopes["steps"], (TEMPLATES / "SCOPES.md").read_text(encoding="utf-8")
+    names = [s["name"] for s in steps]
+
+    def anchor(s):
+        a = s["anchor"]
+        return f"[{a['name']}]({a['url']}): {a['team']}, {a['time']}"
+
+    def cells(s, keys):
+        return [f"{s['estimate'][k]['value']} ({BASIS_MARK[s['estimate'][k]['basis']]})" for k in keys]
+
+    keys = list(SCOPE_ESTIMATE)
+    parts = {
+        "QUESTIONS": table(["Question", *names], [[q["ask"], *(q["answers"][s["id"]] for s in steps)] for q in scopes["questions"]]),
+        "COUNTS": table(["", *names], [["Known game", *map(anchor, steps)]]
+                        + [[label, *(s["counts"][k] for s in steps)] for k, label in SCOPE_COUNTS.items()]),
+        "TOKENS": table(["Step", *(SCOPE_ESTIMATE[k] for k in keys[:4])], [[s["name"], *cells(s, keys[:4])] for s in steps]),
+        "NEEDS": table(["Step", *(SCOPE_ESTIMATE[k] for k in keys[4:])], [[s["name"], *cells(s, keys[4:])] for s in steps]),
+        "PRICES": table(["Item", "Price"], [[f"[{p['item']}]({p['url']})", p["price"]] for p in scopes["prices"]]),
+        "RUNS": table(["Run", "Step", "Minutes", *(SCOPE_ESTIMATE[k] for k in keys[:4]), "Checks", "Quality", "Passed"],
+                      [[r[k] for k in ("name", "step", "minutes", "output", "fresh", "written", "read", "checks", "quality", "passed")]
+                       for r in scopes["runs"]]),
+    }
+    for name, lines in parts.items():
+        body = body.replace("{{" + name + "}}", "\n".join(lines).rstrip())
+    return body.replace("{{CHECKED}}", str(scopes["checked"]))
+
+
 def render_json(sections, entries) -> str:
     titles = {s["id"]: (s["group"], s["title"]) for s in sections}
     out = []
@@ -196,6 +236,7 @@ def main(argv) -> int:
         ROOT / "DECLINED.md": render_declined(declined),
         ROOT / "evidence" / "licenses.md": render_evidence(sections, entries),
         ROOT / "llms.txt": render_llms(sections, entries),
+        ROOT / "SCOPES.md": render_scopes(load_yaml("scopes.yaml")),
         ROOT / "data" / "entries.json": render_json(sections, entries),
     }
     stale = []
