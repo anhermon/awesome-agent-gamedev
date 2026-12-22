@@ -38,7 +38,7 @@ const ask = () => new Promise((ok) => {
   const [bin, ...args] = JUDGE.split(' ').map((a) => (a === '{prompt}' ? PROMPT : a));
   execFile(bin, args, { cwd: dir, timeout: LIMIT_MS, maxBuffer: 1e7 }, (err, out) => {
     try {
-      const s = JSON.parse(out.slice(out.lastIndexOf('{"understandable"'), out.lastIndexOf('}') + 1));
+      const s = JSON.parse([...out.matchAll(/\{[^{}]*"understandable"[^{}]*\}/g)].at(-1)[0]);
       ok(AXES.every((a) => s[a] >= 1 && s[a] <= 5) ? s : { error: 'bad scores: ' + out.slice(0, 200) });
     } catch { ok({ error: String(err || out).slice(0, 300) || 'empty answer' }); }
   });

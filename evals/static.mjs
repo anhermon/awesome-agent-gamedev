@@ -60,6 +60,9 @@ export async function runTests(dir) {
   return { pass: r.code === 0 && count > 0, note: r.code ? 'tests failed: ' + r.out.slice(-300) : count ? `${count} passed` : 'the test command does not say how many tests passed' };
 }
 
+/** Does the game read its own picture back, for example to find collisions? */
+export const readsPixels = (web) => walk(web).some((f) => CODE.has(extname(f).toLowerCase()) && /getImageData|readPixels/.test(readFileSync(join(web, f), 'utf8')));
+
 /** Every shipped media file, package and outside host must appear in a credits file next to a licence that allows sale. */
 export function checkLicences(dir, web, hosts = []) {
   const all = walk(dir);

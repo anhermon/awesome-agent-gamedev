@@ -9,7 +9,7 @@ import { dirname, extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { DESKTOP, PHONE, keyInit, launch, sleep } from './cdp.mjs';
-import { checkLicences, prepare, runTests } from './static.mjs';
+import { checkLicences, prepare, readsPixels, runTests } from './static.mjs';
 
 const REAL_PLAY_S = 8, RESTART_IDLE_S = 1, RESTART_MAX_TIME_S = 4;
 const WIN_SEEDS = [1, 2, 3], INPUT_RANDOM = 7;
@@ -54,6 +54,7 @@ if (built.error) {
   for (const n of ['loads_clean', 'title_to_play', 'bot_can_win', 'bot_can_lose', 'restart', 'same_seed_same_result', 'sound', 'keyboard', 'touch']) set(n, false, built.error);
   set('licences', false, built.error);
 } else {
+  const mustPaint = readsPixels(built.web);
   const server = await serve(built.web);
   const browser = await launch();
   const keyTable = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz0123456789 ', ...KEYS, 'Enter', 'Escape', 'Shift'].map((k) => [k, keyInit(k)]));
@@ -97,7 +98,7 @@ if (built.error) {
   const shot = async (page, name) => { if (opt.shots) { mkdirSync(opt.shots, { recursive: true }); writeFileSync(join(opt.shots, name + '.jpg'), await page.shot()); } };
 
   async function winRound(seed) {
-    const page = await open({ seed, paint: false });
+    const page = await open({ seed, paint: mustPaint });
     const ok = await begin(page, 'key');
     const r = ok ? await page.play({ policy: 'win', seconds: MAX_ROUND_S, until: OVER }) : { phase: await page.phase(), seconds: 0, trace: [] };
     await page.done();

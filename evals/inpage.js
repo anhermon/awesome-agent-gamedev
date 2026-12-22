@@ -42,8 +42,7 @@
     for (const cb of run) guard(cb, now);
   }
 
-  // Rounds that nobody looks at are not painted: software drawing is most of the waiting time.
-  // ponytail: a game that reads pixels back to decide its rules would see blanks; paint those rounds if one turns up.
+  // Rounds that nobody looks at are not painted (unless the game reads pixels back): drawing is most of the waiting time.
   if (!cfg.paint) {
     const skip = (proto, names) => { for (const n of names) if (proto?.[n]) proto[n] = () => {}; };
     skip(CanvasRenderingContext2D.prototype, ['fill', 'stroke', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage']);
