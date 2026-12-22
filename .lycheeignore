@@ -14,3 +14,5 @@
 # archived working on 2026-11-25. scripts/audit.py still checks it weekly: remove the
 # entry if it stays down.
 ^http://mocap\.cs\.cmu\.edu/?
+# www.cgtrader.com answers 202 with a bot check to command-line clients (checked 2026-12-22).
+^https://www\.cgtrader\.com/?$
