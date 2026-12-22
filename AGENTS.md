@@ -4,6 +4,9 @@ This list is written for coding agents that are about to build, or are in
 the middle of building, a game. Everything here can ship in a commercial
 game; restricted options are in `DECLINED.md` with the reason.
 
+**Making a small game from an idea? Open [`FACTORY.md`](FACTORY.md) and follow
+it.** It has a default stack, so skip "How to choose" below.
+
 ## Fastest paths
 
 - **Whole list, one file:** `llms.txt` (every entry with tier, kind, licence,

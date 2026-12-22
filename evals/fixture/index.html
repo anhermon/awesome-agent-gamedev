@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Fixture</title>
+<body style="margin:0"><canvas id="c" width="320" height="240"></canvas>
+<script>
+// The smallest game that passes every hard check: catch 5 falling dots, miss 3 and you lose.
+const GOAL = 5, MISSES = 3, FALL = 200, SPEED = 260, REACH = 30, W = 320, H = 240;
+const ctx = c.getContext('2d'), keys = {}, seed = Number(new URLSearchParams(location.search).get('seed')) || 1;
+let phase = 'title', s, rng, last = 0, audio;
+const random = () => (rng = (rng * 48271) % 2147483647) / 2147483647;
+const drop = () => { s.dx = 20 + random() * (W - 40); s.dy = 0; };
+function start() { rng = seed; s = { time: 0, x: W / 2, got: 0, missed: 0 }; drop(); phase = 'playing'; audio ??= new AudioContext(); }
+function beep() { const o = audio.createOscillator(); o.connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.1); }
+addEventListener('keydown', (e) => { if (phase !== 'playing') { if (e.key === 'Enter') { start(); beep(); } } else keys[e.key] = true; });
+addEventListener('keyup', (e) => { keys[e.key] = false; });
+addEventListener('touchstart', (e) => { if (phase !== 'playing') start(); else s.x = e.touches[0].clientX; });
+function update(dt) {
+  s.time += dt; s.x += ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * SPEED * dt; s.dy += FALL * dt;
+  if (s.dy > H) { if (Math.abs(s.dx - s.x) < REACH) { s.got++; beep(); } else s.missed++; drop(); }
+  if (s.got >= GOAL) phase = 'won'; else if (s.missed >= MISSES) phase = 'lost';
+}
+requestAnimationFrame(function frame(t) {
+  if (phase === 'playing') update(Math.min(0.05, (t - last) / 1000));
+  last = t; ctx.clearRect(0, 0, W, H); ctx.fillText(phase, 10, 10); if (s) { ctx.fillRect(s.x - 20, H - 10, 40, 8); ctx.fillRect(s.dx, s.dy, 6, 6); }
+  requestAnimationFrame(frame);
+});
+window.__game = { get phase() { return phase; }, snapshot: () => ({ ...s }),
+  bot: (kind) => kind === 'lose' ? { keys: [s.dx > W / 2 ? 'ArrowLeft' : 'ArrowRight'] } : { keys: Math.abs(s.dx - s.x) < 8 ? [] : [s.dx < s.x ? 'ArrowLeft' : 'ArrowRight'] } };
+</script>

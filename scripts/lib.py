@@ -14,7 +14,6 @@ import datetime as dt
 import re
 from pathlib import Path
 
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -92,6 +91,7 @@ STALE_DAYS = 365
 
 
 def load_yaml(name: str):
+    import yaml  # here, so query.py works without PyYAML
     with open(DATA / name, encoding="utf-8") as fh:
         return yaml.safe_load(fh) or []
 

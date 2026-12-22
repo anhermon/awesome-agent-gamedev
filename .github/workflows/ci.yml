@@ -26,6 +26,17 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest discover -s tests
 
+  grader:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: The game grader passes a good game and fails each planted defect
+        run: node evals/selftest.mjs
+
   link-check:
     runs-on: ubuntu-latest
     steps:

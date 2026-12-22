@@ -8,8 +8,7 @@ Examples:
   python3 scripts/query.py --kind mcp --search godot
   python3 scripts/query.py --search "pixel art" --format json
 
-Reads data/entries.yaml directly, so it works in a fresh clone with only
-PyYAML installed. --search matches name, description, licence, and agent notes.
+Reads the generated data/entries.json, so it needs only Python. --search matches name, description, licence, and agent notes.
 """
 from __future__ import annotations
 
@@ -17,7 +16,7 @@ import argparse
 import json
 import sys
 
-from lib import KINDS, TIERS, load
+from lib import DATA, KINDS, TIERS
 
 
 def main(argv) -> int:
@@ -31,21 +30,20 @@ def main(argv) -> int:
     p.add_argument("--format", choices=("text", "json"), default="text")
     a = p.parse_args(argv)
 
-    sections, entries, _ = load()
-    by_id = {s["id"]: s for s in sections}
+    entries = json.loads((DATA / "entries.json").read_text(encoding="utf-8"))["entries"]
     if a.sections:
         counts: dict[str, int] = {}
         for e in entries:
             counts[e["section"]] = counts.get(e["section"], 0) + 1
-        for s in sections:
-            print(f"{s['id']:<28} {counts.get(s['id'], 0):>3}  {s['group']} / {s['title']}")
+        titles = {e["section"]: f"{e['group']} / {e['section_title']}" for e in entries}
+        for section, title in titles.items():
+            print(f"{section:<28} {counts[section]:>3}  {title}")
         return 0
 
     def keep(e) -> bool:
-        s = by_id.get(e["section"], {})
         if a.section and e["section"] != a.section:
             return False
-        if a.group and a.group.lower() not in s.get("group", "").lower():
+        if a.group and a.group.lower() not in e["group"].lower():
             return False
         if a.tier and e["tier"] != a.tier:
             return False
