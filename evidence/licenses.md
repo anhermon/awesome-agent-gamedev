@@ -957,7 +957,7 @@ on; this file is a starting point, not legal advice.
 - **vLLM** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/vllm-project/vllm/HEAD/LICENSE), read 2026-12-06: "Apache License Version 2.0"
 - **llama-cpp-python** (free, MIT) - [source](https://raw.githubusercontent.com/abetlen/llama-cpp-python/HEAD/LICENSE.md), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **node-llama-cpp** (free, MIT) - [source](https://raw.githubusercontent.com/withcatai/node-llama-cpp/HEAD/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
-- **llama-cpp-rs** (free, MIT/Apache-2.0) - [source](https://raw.githubusercontent.com/utilityai/llama-cpp-rs/HEAD/LICENSE-MIT), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
+- **llama-cpp-rs** (free, MIT/Apache-2.0) - [source](https://raw.githubusercontent.com/dialai-ca/llama-cpp-rs/HEAD/LICENSE-MIT), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"
 - **LiteRT-LM** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/google-ai-edge/LiteRT-LM/HEAD/LICENSE), read 2026-12-06: "Apache License Version 2.0"
 - **MediaPipe** (free, Apache-2.0) - [source](https://raw.githubusercontent.com/google-ai-edge/mediapipe/HEAD/LICENSE), read 2026-12-06: "Apache License Version 2.0"
 - **MLX LM** (free, MIT) - [source](https://raw.githubusercontent.com/ml-explore/mlx-lm/HEAD/LICENSE), read 2026-12-06: "Permission is hereby granted, free of charge, to any person obtaining a copy of this software"

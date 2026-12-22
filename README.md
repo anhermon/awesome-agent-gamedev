@@ -1321,7 +1321,7 @@ Runtimes for running language models inside a game, and hosted NPC platforms. Th
 - [vLLM](https://github.com/vllm-project/vllm) - High-throughput LLM inference server with an OpenAI-compatible API, for hosting NPC dialogue backends. _Apache-2.0 · Apache-2.0; permissive, commercial use allowed._
 - [llama-cpp-python](https://github.com/abetlen/llama-cpp-python) - Python bindings for llama.cpp with an OpenAI-compatible server and grammar-constrained output. _MIT · MIT; permissive, commercial use allowed._
 - [node-llama-cpp](https://github.com/withcatai/node-llama-cpp) - Node.js bindings for llama.cpp with JSON-schema enforcement and function calling, for Electron or server games. _MIT · MIT; permissive, commercial use allowed._
-- [llama-cpp-rs](https://github.com/utilityai/llama-cpp-rs) - Rust bindings for llama.cpp, usable from Bevy or other Rust engines. _MIT/Apache-2.0 · MIT/Apache-2.0; permissive, commercial use allowed._
+- [llama-cpp-rs](https://github.com/dialai-ca/llama-cpp-rs) - Rust bindings for llama.cpp, usable from Bevy or other Rust engines. _MIT/Apache-2.0 · MIT/Apache-2.0; permissive, commercial use allowed._
 - [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) - Google's on-device LLM runtime (C++/Kotlin) for running Gemma-class models on Android, iOS, desktop and web. _Apache-2.0 · Apache-2.0; permissive, commercial use allowed._
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe) - Cross-platform on-device ML pipelines: LLM inference, face/hand/pose tracking and audio classification for player input. _Apache-2.0 · Apache-2.0; permissive, commercial use allowed._
 - [MLX LM](https://github.com/ml-explore/mlx-lm) - Run and fine-tune LLMs on Apple silicon with MLX. _MIT · MIT; permissive, commercial use allowed._
