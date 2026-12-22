@@ -12,6 +12,7 @@ Each line reads: `name - what it does. licence · commercial conditions.`
 
 ## For agents
 
+- **Making a small game from an idea:** follow [FACTORY.md](FACTORY.md), from a one-page design to a game that passes [`evals/grade.mjs`](evals/grade.mjs).
 - One file with everything: [`llms.txt`](llms.txt). Structured: [`data/entries.json`](data/entries.json).
 - Filter from a clone: `python3 scripts/query.py --kind mcp --search godot`, `--group audio --tier free`, `--sections`.
 - As a Claude Code plugin: `/plugin marketplace add anhermon/awesome-agent-gamedev`, then `/plugin install gamedev-resources@awesome-agent-gamedev`. Its skill queries the data on demand.

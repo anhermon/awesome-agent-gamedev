@@ -7,3 +7,12 @@
 # 3 retries, 2026-12-09) while the site is live. scripts/audit.py still checks it
 # weekly and lists it as `check` (not actionable).
 ^https://www\.roguebasin\.com/
+# www.red3d.com resets connections from command-line clients but loads with a browser
+# user agent (checked 2026-12-22). scripts/audit.py still checks it weekly.
+^https://www\.red3d\.com/
+# mocap.cs.cmu.edu timed out from GitHub runners and elsewhere on 2026-12-21 and 22; it was
+# archived working on 2026-11-25. scripts/audit.py still checks it weekly: remove the
+# entry if it stays down.
+^http://mocap\.cs\.cmu\.edu/?
+# www.cgtrader.com answers 202 with a bot check to command-line clients (checked 2026-12-22).
+^https://www\.cgtrader\.com/?$
