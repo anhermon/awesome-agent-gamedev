@@ -203,6 +203,8 @@ def render_scopes(scopes) -> str:
         "RUNS": table(["Run", "Step", "Minutes", *(SCOPE_ESTIMATE[k] for k in keys[:4]), "Checks", "Quality", "Passed"],
                       [[r[k] for k in ("name", "step", "minutes", "output", "fresh", "written", "read", "checks", "quality", "passed")]
                        for r in scopes["runs"]]),
+        "GUESSES": table(["", "Micro, guess", "Micro, measured", "Tiny, guess", "Tiny, measured"],
+                         [[g["what"], *g["micro"], *g["tiny"]] for g in scopes["guesses"]]),
     }
     for name, lines in parts.items():
         body = body.replace("{{" + name + "}}", "\n".join(lines).rstrip())
