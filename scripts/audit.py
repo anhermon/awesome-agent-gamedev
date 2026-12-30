@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import http.client
 import json
 import re
 import os
@@ -122,7 +123,12 @@ def http_status(url: str) -> tuple[int | None, str | None]:
         except TimeoutError:
             # The total deadline passed; a GET would only wait again.
             return None, None
-        except (urllib.error.URLError, OSError) as err:
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as err:
+            # HTTPException is a reply Python cannot parse, such as one with
+            # more than 100 headers; it is not an OSError. One odd server must
+            # not stop the audit of every other entry.
+            if isinstance(err, http.client.HTTPException):
+                print(f"{method} {url}: {type(err).__name__}: {err}", file=sys.stderr)
             reason = getattr(err, "reason", err)
             if isinstance(reason, TimeoutError) or "timed out" in str(reason):
                 # A connect timeout: the server is not answering, GET would not either.
@@ -146,7 +152,7 @@ def github(owner: str, repo: str):
         return with_deadline(fetch)
     except urllib.error.HTTPError as err:
         return err.code, None
-    except (urllib.error.URLError, TimeoutError, OSError):
+    except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
         return None, None
 
 

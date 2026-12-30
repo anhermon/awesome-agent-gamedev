@@ -1,4 +1,8 @@
+import contextlib
 import copy
+import http.client
+import http.server
+import io
 import sys
 import threading
 import time
@@ -132,6 +136,37 @@ class HttpAuditTest(unittest.TestCase):
             raise TimeoutError("deadline")
         with mock.patch.object(audit, "with_deadline", side_effect=hang):
             self.assertEqual(audit.http_status("https://example.com/"), (None, None))
+
+    def test_unparsable_reply_does_not_stop_the_audit(self):
+        # Python refuses a reply with more than 100 headers with an
+        # HTTPException, which is not an OSError.
+        class ManyHeaders(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(200)
+                for i in range(150):
+                    self.send_header(f"X-Extra-{i}", "1")
+                self.end_headers()
+            do_HEAD = do_GET
+
+            def log_message(self, *args):
+                pass
+
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), ManyHeaders)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        url = f"http://127.0.0.1:{server.server_port}/"
+        entry = {**copy.deepcopy(WEB), "url": url,
+                 "evidence": {**WEB["evidence"], "url": url, "checked": str(audit.TODAY)}}
+        with contextlib.redirect_stderr(io.StringIO()) as log:
+            self.assertEqual(audit.check(entry), [("check", "HTTP no response")])
+        self.assertIn(url, log.getvalue())
+        self.assertIn("more than 100 headers", log.getvalue())
+
+    def test_unparsable_github_reply_is_unreachable(self):
+        with mock.patch.object(audit, "with_deadline",
+                               side_effect=http.client.IncompleteRead(b"")):
+            self.assertEqual(audit.github("owner", "repo"), (None, None))
 
     def test_help_exits_cleanly(self):
         with self.assertRaises(SystemExit) as cm, mock.patch("sys.stdout"):
